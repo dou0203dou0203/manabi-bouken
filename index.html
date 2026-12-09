@@ -316,7 +316,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 window.addEventListener('error',function(e){try{var d=document.getElementById('boot');if(!d)return;d.textContent='うまく はじまりませんでした。この画面を写真にとって送ってください。（'+(e.message||'エラー')+' '+(e.lineno||'')+'）'}catch(x){}});
 </script>
 <script>
-{
+(function(){
 /* ---------- 基本 ---------- */
 const $=s=>document.querySelector(s);
 const KEY='manabi-bouken-v2';
@@ -1323,7 +1323,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 show('sel');
 {const b=document.getElementById('boot');if(b)b.remove()}
 if(window.PWA){try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}}
-}
+})();
 
 </script>
 </body>
