@@ -16,7 +16,8 @@
 <meta name="claude:search" content="5〜9歳（年長〜小3）向けの学習ゲームの試作版。算数・国語それぞれ18段階の一本道で、はじめのテストで開始段階を決め、正解で習熟ゲージがたまると段階クリア。キャラクターが育ち、9つのエリアの地図、たからばこ・なぞとき・ボス、サブクエスト、ミッション、れんぞくボーナス、1日15分、課金なしのガチャ。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" media="print" id="zf"><script>(function(){var l=document.getElementById('zf');function on(){l.media='all'}if(l.sheet)on();else{l.addEventListener('load',on)}})()</script>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet"></noscript>
 <style>
 /*
 VOICE: 子どもの毎日の小さな冒険。明るく、やさしく、大きなボタン。責めない。
@@ -26,6 +27,7 @@ COLOUR and TYPE: 空色の地、草の緑、たいようの黄、さんご色の
 LAYOUT: 横向きタブレット=左に舞台、右に操作。600px以下は縦に積む。
 */
 :root{color-scheme:light dark;--bg:light-dark(#bfe7ff,#16204a);--bg2:light-dark(#e6f6ff,#22306a);--panel:light-dark(#ffffff,#27326f);--ink:light-dark(#2b2350,#f6f3ff);--soft:light-dark(#6c6592,#bdb8e6);--line:light-dark(#e3ddf4,#3b468c);--sun:#ffb627;--sun2:#e08f00;--go:#ff6b5b;--go2:#d9473a;--ok:#22b36b;--ok2:#178a50;--sky2:#5aa9e6;--grass:light-dark(#8edb7a,#2f7350);--grass2:light-dark(#5fbf55,#235a3e);--pur:#8a6cf0}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#bfe7ff;--bg2:#e6f6ff;--panel:#ffffff;--ink:#2b2350;--soft:#6c6592;--line:#e3ddf4;--sun:#ffb627;--sun2:#e08f00;--go:#ff6b5b;--go2:#d9473a;--ok:#22b36b;--ok2:#178a50;--sky2:#5aa9e6;--grass:#8edb7a;--grass2:#5fbf55;--pur:#8a6cf0}.scene{background:linear-gradient(#9fd8ff,#d9f2ff 62%,var(--grass) 62%,var(--grass2))}.scene .cl{background:#fff}.title h1{color:#2b2350;text-shadow:0 4px 0 #fff}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -306,8 +308,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
   <section class="scr" id="gacha"></section>
   <section class="scr par" id="parent"></section>
 </div>
+<noscript><p style="margin:40px;font-size:20px">このゲームを遊ぶには、ブラウザのJavaScriptをオンにしてください。</p></noscript>
 <div id="ov"><div class="ovb" id="ovb"></div></div>
 
+<script>
+window.addEventListener('error',function(e){try{if(document.querySelector('.scr.on'))return;var d=document.getElementById('bootErr');if(!d){d=document.createElement('div');d.id='bootErr';d.style.cssText='margin:40px auto;max-width:640px;padding:20px;border-radius:16px;background:#fff;color:#2b2350;font:16px/1.6 sans-serif';document.body.appendChild(d)}d.textContent='うまく はじまりませんでした。この画面を写真にとって送ってください。（'+(e.message||'エラー')+' '+(e.lineno||'')+'）'}catch(x){}});
+</script>
 <script>
 {
 /* ---------- 基本 ---------- */
