@@ -296,6 +296,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 </defs>
 </svg>
 
+<p id="boot" style="text-align:center;margin:30vh 20px 0;font:700 22px/1.6 sans-serif;color:#2b2350">よみこみちゅう…</p>
 <div id="app">
   <section class="scr on" id="sel"></section>
   <section class="scr" id="egg"></section>
@@ -312,7 +313,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 <div id="ov"><div class="ovb" id="ovb"></div></div>
 
 <script>
-window.addEventListener('error',function(e){try{if(document.querySelector('.scr.on'))return;var d=document.getElementById('bootErr');if(!d){d=document.createElement('div');d.id='bootErr';d.style.cssText='margin:40px auto;max-width:640px;padding:20px;border-radius:16px;background:#fff;color:#2b2350;font:16px/1.6 sans-serif';document.body.appendChild(d)}d.textContent='うまく はじまりませんでした。この画面を写真にとって送ってください。（'+(e.message||'エラー')+' '+(e.lineno||'')+'）'}catch(x){}});
+window.addEventListener('error',function(e){try{var d=document.getElementById('boot');if(!d)return;d.textContent='うまく はじまりませんでした。この画面を写真にとって送ってください。（'+(e.message||'エラー')+' '+(e.lineno||'')+'）'}catch(x){}});
 </script>
 <script>
 {
@@ -1320,6 +1321,7 @@ document.addEventListener('change',e=>{const s=e.target.closest('[data-set]');if
   if(k==='vname'){DB.vname=s.value;loadV();save();say('この声で読むよ。',true);return}if(k==='rate'){DB.rate=+s.value;save();say('この速さで読むよ。',true);return}if(k==='sfxVol'||k==='bgmVol'||k==='voiceVol'){DB[k]=+s.value;save();ac();applyVol();if(k==='sfxVol')SFX.ok();else if(k==='voiceVol')say('この大きさで読むよ。',true);else if(DB.bgm&&!bgm.on)bgmPlay(bgm.th||'home');return}save();R.parent()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){save();if(AC)AC.suspend().catch(()=>{})}else if(AC&&(DB.sound||DB.bgm))AC.resume().catch(()=>{})});
 show('sel');
+{const b=document.getElementById('boot');if(b)b.remove()}
 if(window.PWA){try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}}
 }
 

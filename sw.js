@@ -1,5 +1,5 @@
 // まなびの ぼうけん: ネットがなくても動くための仕組み
-const V='manabi-0b3ade6a4b';
+const V='manabi-5d06f97be6';
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=='manabi-fonts').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
