@@ -517,7 +517,7 @@ const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matc
 const CODEP='MANABI1:';
 function expCode(){const b=new TextEncoder().encode(JSON.stringify(DB));let bin='';for(let i=0;i<b.length;i+=0x8000)bin+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return CODEP+btoa(bin)}
 function readCode(t){t=String(t||'').replace(/\s+/g,'');if(t.indexOf(CODEP)!==0)return null;try{const bin=atob(t.slice(CODEP.length)),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const d=JSON.parse(new TextDecoder().decode(u));if(!d||d.v!==2||!Array.isArray(d.ps)||d.ps.length!==2||!d.ps.every(p=>p&&typeof p==='object'&&p.days&&p.st))return null;return d}catch(e){return null}}
-function useCode(d){const keep={voice:DB.voice,sound:DB.sound,vname:DB.vname,rate:DB.rate,bgm:DB.bgm,sfxVol:DB.sfxVol,bgmVol:DB.bgmVol,voiceVol:DB.voiceVol};DB=Object.assign({v:2},keep,d);DB.ps=d.ps.map((p,i)=>Object.assign(newP(i),p));DB.ps.forEach(p=>{p.name=String(p.name||'').slice(0,8)||'なまえ'});DB.ps.forEach(mig);save()}
+function useCode(d){const keep={vvOff:DB.vvOff,voice:DB.voice,sound:DB.sound,vname:DB.vname,rate:DB.rate,bgm:DB.bgm,sfxVol:DB.sfxVol,bgmVol:DB.bgmVol,voiceVol:DB.voiceVol};DB=Object.assign({v:2},keep,d);DB.ps=d.ps.map((p,i)=>Object.assign(newP(i),p));DB.ps.forEach(p=>{p.name=String(p.name||'').slice(0,8)||'なまえ'});DB.ps.forEach(mig);save()}
 load();
 let P=null; // いまの子
 const day=(p=P,t=today())=>{if(!p.days[t])p.days[t]={n:0,c:0,secs:0,sets:0,run:0,maxRun:0,wr:{},blk:{},okaeri:false,limit:false,claimed:false,gc:0,gf:0,math:0,kana:0};return p.days[t]};
@@ -767,10 +767,10 @@ const BOSSD=[
  /* 大魔王 */ ()=>`${mSh(90)}<path d="M20 190Q30 90 100 86Q170 90 180 190Q150 176 130 190Q110 176 100 190Q90 176 70 190Q50 176 20 190z" fill="#4a2f8a" stroke="#2b1a5c" stroke-width="5"/><path d="M60 100Q100 140 140 100L150 190H50z" fill="#7a2f5e"/>${[-1,1].map(s=>`<path d="M${100+s*30} 46Q${100+s*70} 30 ${100+s*74} -6Q${100+s*56} 20 ${100+s*36} 30z" fill="#f3e3c4" stroke="#8a6a4a" stroke-width="3"/>`).join('')}<circle cx="100" cy="66" r="38" fill="#8a6cf0" stroke="#4a2f8a" stroke-width="5"/><path d="M62 70Q100 96 138 70" fill="none" stroke="#4a2f8a" stroke-width="3"/><ellipse cx="84" cy="62" rx="10" ry="7" fill="#ffe25a"/><ellipse cx="116" cy="62" rx="10" ry="7" fill="#ffe25a"/><circle cx="86" cy="63" r="3.5" fill="#2b2350"/><circle cx="118" cy="63" r="3.5" fill="#2b2350"/><path d="M72 50l20 6M128 50l-20 6" stroke="#2b1a5c" stroke-width="5" stroke-linecap="round"/>${mM.fang(100,82,16)}<circle cx="100" cy="122" r="12" fill="#ff5b7a" stroke="#ffcf3a" stroke-width="4"/><path d="M28 150q-10-30 8-50M172 150q10-30-8-50" stroke="#4a2f8a" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="34" cy="96" r="12" fill="#b48cff" opacity=".8"/><circle cx="166" cy="96" r="12" fill="#b48cff" opacity=".8"/>`];
 function bossSVG(a){return `<svg viewBox="0 0 200 200">${BOSSD[a]()}</svg>`}
 /* ---------- 音 ---------- */
-let AC=null,MG=null,SG=null,BG=null,jaV=null,duck=false;
+let AC=null,MG=null,SG=null,BG=null,VG=null,jaV=null,duck=false;
 const vl=(k,d)=>typeof DB[k]==='number'?DB[k]:d;
-function ac(){if(!DB.sound&&!DB.bgm)return null;if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.connect(AC.destination);SG=AC.createGain();SG.connect(MG);BG=AC.createGain();BG.gain.value=0;BG.connect(MG);applyVol()}catch(e){AC=null;return null}}if(AC.state==='suspended')AC.resume().catch(()=>{});return AC}
-function applyVol(){if(!AC)return;const t=AC.currentTime;SG.gain.setTargetAtTime(DB.sound?vl('sfxVol',.8):0,t,.03);BG.gain.setTargetAtTime(DB.bgm&&bgm.on?vl('bgmVol',.5)*(duck?.3:1):0,t,duck?.08:.4)}
+function ac(f){if(!DB.sound&&!DB.bgm&&!f)return null;if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.connect(AC.destination);SG=AC.createGain();SG.connect(MG);BG=AC.createGain();BG.gain.value=0;BG.connect(MG);VG=AC.createGain();VG.connect(MG);applyVol()}catch(e){AC=null;return null}}if(AC.state==='suspended')AC.resume().catch(()=>{});return AC}
+function applyVol(){if(!AC)return;const t=AC.currentTime;if(VG)VG.gain.setTargetAtTime(vl('voiceVol',1),t,.03);SG.gain.setTargetAtTime(DB.sound?vl('sfxVol',.8):0,t,.03);BG.gain.setTargetAtTime(DB.bgm&&bgm.on?vl('bgmVol',.5)*(duck?.3:1):0,t,duck?.08:.4)}
 function tone(f,d=.15,type='sine',vol=.14,when=0,out){const c=ac();if(!c||(!out&&!DB.sound))return;try{const t=c.currentTime+when,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(out||SG);o.start(t);o.stop(t+d+.05)}catch(e){}}
 function sweep(f1,f2,d=.3,type='sine',vol=.1,when=0){const c=ac();if(!c||!DB.sound)return;try{const t=c.currentTime+when,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(SG);o.start(t);o.stop(t+d+.05)}catch(e){}}
 const ARP=(fs,gap,d,type,vol,w=0)=>fs.forEach((f,i)=>tone(f,d,type,vol,w+i*gap));
@@ -818,9 +818,46 @@ const vScore=v=>{const n=v.name;let s=0;if(/natural/i.test(n))s+=60;if(/enhanced
 let jaList=[];
 function loadV(){try{jaList=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang)).sort((a,b)=>vScore(b)-vScore(a));jaV=jaList.find(v=>v.name===DB.vname)||jaList[0]||null}catch(e){}}
 if('speechSynthesis' in window){loadV();try{speechSynthesis.onvoiceschanged=()=>{loadV();if(SCR==='parent')R.parent()}}catch(e){}}
-function say(t,force){if((!DB.voice&&!force)||!('speechSynthesis' in window))return;try{const ss=speechSynthesis;if(!jaV)loadV();const u=new SpeechSynthesisUtterance(String(t).replace(/[ 　]+/g,''));u.lang='ja-JP';if(jaV)u.voice=jaV;u.rate=DB.rate||1;u.pitch=1;u.volume=vl('voiceVol',1);
+function say(t,force){if(!DB.voice&&!force)return;if(vvSeq([[0,t]]))return;sayDev(t,force)}
+function sayDev(t,force){vvHush();if((!DB.voice&&!force)||!('speechSynthesis' in window))return;try{const ss=speechSynthesis;if(!jaV)loadV();const u=new SpeechSynthesisUtterance(String(t).replace(/[ 　]+/g,''));u.lang='ja-JP';if(jaV)u.voice=jaV;u.rate=DB.rate||1;u.pitch=1;u.volume=vl('voiceVol',1);
   u.onstart=()=>{duck=true;applyVol()};u.onend=u.onerror=()=>{duck=false;applyVol()};
   if(ss.speaking||ss.pending){ss.cancel();setTimeout(()=>{try{ss.speak(u)}catch(e){}},90)}else ss.speak(u)}catch(e){}}
+
+/* ---------- 録音の声（VOICEVOX:春日部つむぎ）：前もって作った音声を鳴らす。ない文は端末の声 ---------- */
+const VV={idx:null,st:0,fail:0,pk:{},pw:{},buf:{},bufK:[],tok:0,src:null,base:'voice/v1/',name:'春日部つむぎ'};
+const vvOn=()=>!DB.vvOff;
+const vvHas=t=>!!(VV.idx&&VV.idx.t[nsay(String(t))]);
+function vvLoad(){if(VV.st||Date.now()-VV.fail<20000||!window.fetch)return;VV.st=1;
+ try{fetch(VV.base+'index.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{if(!j||!j.t||!j.p)throw 0;VV.idx=j;VV.st=2;vvPack(0).catch(()=>{});vvSW();if(SCR==='parent')R.parent()}).catch(()=>{VV.st=0;VV.fail=Date.now()})}catch(e){VV.st=0;VV.fail=Date.now()}}
+function vvSW(){try{if(window.PWA&&navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(r=>{if(r&&r.active)r.active.postMessage({t:'vv',base:VV.base,p:VV.idx.p})}).catch(()=>{})}catch(e){}}
+function vvPack(i){if(VV.pk[i])return Promise.resolve(VV.pk[i]);if(VV.pw[i])return VV.pw[i];
+ const p=fetch(VV.base+VV.idx.p[i]).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{VV.pk[i]=b;delete VV.pw[i];return b},e=>{delete VV.pw[i];throw e});VV.pw[i]=p;return p}
+function vvBuf(k){const e=VV.idx&&VV.idx.t[k];if(!e)return Promise.reject(0);if(VV.buf[k])return Promise.resolve(VV.buf[k]);
+ return vvPack(e[0]).then(b=>new Promise((res,rej)=>{const c=ac(true);if(!c)return rej(0);let dn=0;
+  const ok=x=>{if(dn)return;dn=1;if(!VV.buf[k]){VV.buf[k]=x;VV.bufK.push(k);if(VV.bufK.length>60)delete VV.buf[VV.bufK.shift()]}res(x)},ng=()=>{if(!dn){dn=1;rej(0)}};
+  try{const pr=c.decodeAudioData(b.slice(e[1],e[1]+e[2]),ok,ng);if(pr&&pr.then)pr.then(ok,ng)}catch(er){ng()}}))}
+function vvHush(){VV.tok++;if(VV.src){const s=VV.src;VV.src=null;try{s.onended=null;s.stop()}catch(e){}}}
+/* list: [[0=にほんご/1=えいご, もじ], ...]。録音の文が1つも無いときは false（端末の声にまかせる） */
+function vvSeq(list){if(!vvOn())return false;if(!VV.idx){vvLoad();return false}
+ const its=list.filter(x=>x&&x[1]).map(x=>{const en=x[0]===1,t=String(x[1]),k=en?t:nsay(t);return {en,t,k,rec:!en&&!!VV.idx.t[k]}});
+ if(!its.some(x=>x.rec))return false;const c0=ac(true);if(!c0||!VG)return false;
+ vvHush();try{if(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel()}catch(e){}
+ const tok=VV.tok;let i=0;duck=true;applyVol();
+ const next=()=>{if(tok!==VV.tok)return;if(i>=its.length){duck=false;applyVol();return}const it=its[i++];if(it.rec)rec(it);else dev(it)};
+ const once=f=>{let d=0;return()=>{if(d)return;d=1;f()}};
+ const dev=it=>{if(tok!==VV.tok)return;if(!('speechSynthesis' in window))return next();const go=once(next);
+  try{if(!jaV)loadV();if(it.en&&!enV)loadEnV();const u=new SpeechSynthesisUtterance(it.k);u.lang=it.en?((enV&&enV.lang)||'en-US'):'ja-JP';const v=it.en?enV:jaV;if(v)u.voice=v;u.rate=(DB.rate||1)*(it.en?.85:1);u.pitch=1;u.volume=vl('voiceVol',1);
+   u.onend=u.onerror=()=>setTimeout(go,120);speechSynthesis.speak(u);setTimeout(go,it.t.length*450+4000)}catch(e){go()}};
+ const rec=it=>{let gone=0;const tm=setTimeout(()=>{if(!gone){gone=1;dev(it)}},2500);
+  vvBuf(it.k).then(b=>{if(gone||tok!==VV.tok)return;gone=1;clearTimeout(tm);const c=ac(true);
+   const play=()=>{if(tok!==VV.tok)return;try{const s=c.createBufferSource(),go=once(()=>{if(VV.src===s)VV.src=null;next()});s.buffer=b;s.connect(VG);s.onended=go;VV.src=s;s.start(0);setTimeout(go,b.duration*1000+1500)}catch(e){dev(it)}};
+   if(c.state==='running')play();else{let pd=0;const pf=()=>{if(!pd){pd=1;c.state==='running'?play():dev(it)}};try{c.resume().then(pf,pf)}catch(e){pf()}setTimeout(pf,600)}},
+  ()=>{if(gone)return;gone=1;clearTimeout(tm);dev(it)})};
+ next();return true}
+let vvUnl=false;
+function vvUnlock(){if(vvUnl||!DB.voice||!vvOn())return;const c=ac(true);if(!c)return;try{const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0);vvUnl=true}catch(e){}}
+document.addEventListener('touchend',vvUnlock,{passive:true});document.addEventListener('pointerup',vvUnlock,{passive:true});
+vvLoad();
 
 /* ---------- 画面きりかえ ---------- */
 const R={};let SCR='sel';
@@ -1646,7 +1683,7 @@ function startBattle(o){o=o||{};const a=o.a||0,kind=o.kind||'adv',ar=AREAS[a];re
    hp:n*10,max:n*10,res:[],exp:0,coin:0,ups:[],forms:[],clears:[],msgs:[],lock:false,pin:''};
   if(kind==='test')B.tp={m:{pr:1,c:0,done:0,start:1},k:{pr:1,c:0,done:0,start:1}};
   exStart(o);show('battle');if(B.kind==='boss'||B.kind==='sib')SFX.boss();askQ()}
-function askQ(){const co=coopTurn();B.q=nextQ();B.lock=false;B.pin='';B.shown=Date.now();R.battle();if(co)say(P.name+'の ばん！');if(B.q.ek||B.q.rd||(!isX(B.q.s)&&B.q.st<=6)){const q0=B.q;setTimeout(()=>{if(SCR==='battle'&&B&&!B.lock&&B.q===q0)qSay(q0)},co?1500:350)}}
+function askQ(){const co=coopTurn();B.q=nextQ();B.lock=false;B.pin='';B.shown=Date.now();R.battle();if(co){if(vvOn()&&vvHas('交代！つぎの人の番だよ！'))say('交代！つぎの人の番だよ！');else say(P.name+'の ばん！')};if(B.q.ek||B.q.rd||(!isX(B.q.s)&&B.q.st<=6)){const q0=B.q;setTimeout(()=>{if(SCR==='battle'&&B&&!B.lock&&B.q===q0)qSay(q0)},co?1500:350)}}
 function chestArt(g){return `<svg viewBox="0 0 200 160"><g class="${g?'':'wob'}"><rect x="40" y="70" width="120" height="70" rx="10" fill="${g?'#ffcf3a':'#c9853b'}" stroke="${g?'#d89b00':'#8a5a2b'}" stroke-width="5"/><path d="M40 72Q40 30 100 30Q160 30 160 72z" fill="${g?'#ffe27a':'#e0a95a'}" stroke="${g?'#d89b00':'#8a5a2b'}" stroke-width="5"/><rect x="90" y="62" width="20" height="26" rx="4" fill="#fff4d6" stroke="#8a5a2b" stroke-width="3"/></g></svg>`}
 function stoneArt(t){return `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="190" rx="60" ry="7" fill="rgba(0,0,0,.14)"/><path d="M44 186V70Q44 24 100 24Q156 24 156 70V186z" fill="${t?'#bfe3ff':'#b9b2cf'}" stroke="${t?'#5aa9e6':'#7d7699'}" stroke-width="6"/><text x="100" y="128" text-anchor="middle" font-size="76" font-weight="900" fill="${t?'#2f74d0':'#5d5a73'}">${t?'★':'？'}</text><ellipse cx="100" cy="100" rx="60" ry="70" fill="url(#gShine)"/></svg>`}
 function foeArt(){if(B.kind==='sib')return sbSVG(B.sv);if(B.kind==='event')return evSVG(B.ev);if(B.kind==='chest')return chestArt(0);if(B.kind==='riddle')return stoneArt(0);if(B.kind==='world')return worldArt(B.subj);if(B.kind==='lab')return labArt(B.subj);if(B.kind==='test')return stoneArt(1);return B.kind==='boss'?bossSVG(B.a):foeSVG(B.name)}
@@ -1692,7 +1729,7 @@ function answer(k){if(!B||B.lock)return;const q=B.q;let ok;if(q.num){if(B.pin===
   setTimeout(()=>{if(!mon)return;mon.classList.add(ok?'bighit':'hit');const dm=document.createElement('div');dm.className='dmg'+(ok?'':' s');dm.textContent=ok?(5+atk(P)):(1+Math.floor(atk(P)/4));mon.appendChild(dm);if(ok)sparks(mon);const hb=$('#hpb');if(hb)hb.style.width=(B.hp/B.max*100)+'%';if(remain<=0&&B.hp<=0)setTimeout(()=>mon.classList.add('down'),350)},220);
   const msg=$('#msg');
   if(ok){SFX.ok();msg.className='msg ok';const pr=pick([['やったね！','やったね！'],['すごい！','すごい！'],['せいかい！','正解！'],['その ちょうし！','その調子！']]);msg.textContent=pr[0];if(q.ek&&q.s==='e')ekSeq([[0,pr[1]],[1,q.en]]);else if(q.rd||(!isX(q.s)&&!isW(q.s)&&q.st<=6))say(pr[1])}
-  else{SFX.soft();msg.className='msg ng';msg.textContent=`おしい！ こたえは ${q.ansT}`;if(q.ek&&q.s==='e')ekSeq([[0,'惜しい！答えは、'],[1,q.en],[0,q.ansS+'だよ。']]);else say(`惜しい！答えは、${q.ansS!==undefined?q.ansS:q.ansT}だよ。`)}
+  else{SFX.soft();msg.className='msg ng';msg.textContent=`おしい！ こたえは ${q.ansT}`;if(q.ek&&q.s==='e')ekSeq([[0,'惜しい！答えは、'],[1,q.en],[0,q.ansS+'だよ。']]);else{const an=q.ansS!==undefined?q.ansS:q.ansT;if(vvOn()&&VV.idx){if(vvHas(an+'だよ。'))ekSeq([[0,'惜しい！答えは、'],[0,an+'だよ。']]);else say('惜しい！正しい答えは、これだよ。')}else say(`惜しい！答えは、${an}だよ。`)}}
   save();
   setTimeout(()=>{if(SCR!=='battle')return;if(B.i>=B.n)endBattle();else askQ()},ok?1300:2600)}
 function gainExp(e){P.exp+=e;while(P.lv<50&&P.exp>=need(P.lv)){P.exp-=need(P.lv);P.lv++;if(B)B.ups.push(P.lv)}}
@@ -1929,7 +1966,7 @@ R.home=()=>{ensureDay(P);evoWake(P);const p=P,d=day(p),ms=missions(p),all=ms.eve
 
 /* ---------- えらぶ ---------- */
 R.sel=()=>{$('#sel').innerHTML=`<div class="title"><h1>まなびの ぼうけん</h1><p>だれが あそぶ？</p></div><div class="profs">${DB.ps.map((p,i)=>`<button class="prof" data-act="pick" data-v="${i}">${p.color?avatarSVG(p):`<div class="av"><svg viewBox="0 0 200 200"><g class="wob"><ellipse cx="100" cy="118" rx="58" ry="74" fill="#fff" stroke="#c9c1ea" stroke-width="4" stroke-dasharray="10 8"/><text x="100" y="132" text-anchor="middle" font-size="44" font-weight="900" fill="#b1a8d6">？</text></g></svg></div>`}<b>${esc(p.name)}</b><span class="small">${!p.color?'たまごを えらぼう':!p.tested?'ちからだめしを しよう':`Lv ${p.lv}・れんぞく ${streakNow(p)}にち`}</span></button>`).join('')}</div>
-  ${selSb()}<p style="text-align:center;margin-top:26px"><button class="btn sm" data-act="gate">おうちの ひと</button></p>`};
+  ${selSb()}<p style="text-align:center;margin-top:26px"><button class="btn sm" data-act="gate">おうちの ひと</button></p><p class="small" style="text-align:center;margin:14px 0 0;opacity:.75">こえ：VOICEVOX:春日部つむぎ</p>`};
 R.egg=()=>{$('#egg').innerHTML=`<div class="bar"><button class="btn sm" data-act="sel">← もどる</button></div><div class="title"><h1>すきな たまごを えらんでね</h1><p>もんだいを とくと たまごが かえるよ</p></div><div class="eggs">${['pink','mint','sky'].map(c=>`<button data-act="egg" data-v="${c}">${avatarSVG(Object.assign({},P,{color:c,lv:1,eq:{},best:0,hatched:false}))}</button>`).join('')}</div>`};
 function testIntro(){say('はじめに、力だめし！わかるところまで、答えてね。');ov(`<div class="burst">${avatarSVG(P)}</div><h2>はじめに ちからだめし！</h2><p>さんすうと こくごの もんだいを すこし だすよ。<br>わかる ところまで こたえてね。<br>まちがえても だいじょうぶ！</p>`,[{t:'はじめる',c:'go'}]).then(()=>startBattle({a:0,kind:'test'}))}
 
@@ -1996,9 +2033,10 @@ R.parent=()=>{DB.ps.forEach(migW);const p=DB.ps[parTab],t=today(),d=p.days[t]||{
   <p class="small" style="margin:4px 0 0">段階を手で変えると、その教科のゲージと直近の記録はリセットされます。</p>
   <div class="set"><span>おやすみチケット</span><button class="btn sm" data-act="addrest">1枚追加</button></div>
   <div class="set"><span>音声の読み上げ</span><button class="btn sm ${DB.voice?'ok':''}" data-act="voice">${DB.voice?'オン':'オフ'}</button></div>
-  <div class="set"><span>読み上げの声</span><select data-set="vname"><option value="">おまかせ（自然な声を自動で選ぶ）</option>${jaList.map(v=>`<option value="${esc(v.name)}" ${v.name===DB.vname?'selected':''}>${esc(v.name)}</option>`).join('')}</select><button class="btn sm" data-act="vtest">試しに聞く</button></div>${ekParent()}
+  <div class="set"><span>読み上げの声の種類</span><span class="vrow"><button class="btn sm ${vvOn()?'ok':''}" data-act="vvon">録音の声</button><button class="btn sm ${vvOn()?'':'ok'}" data-act="vvoff">端末の声</button></span></div><p class="small" style="margin:4px 0 0">録音の声：VOICEVOX:春日部つむぎ。前もって作った音声で、自然な読み方になります。${VV.idx?'':'（いま音声データを読みこみ中か、ネットにつながっていません）'}用意のない文（算数の大きな数の問題を「もういちど きく」で聞いたときなど）と英語は、端末の声で読みます。</p>
+  <div class="set"><span>端末の声</span><select data-set="vname"><option value="">おまかせ（自然な声を自動で選ぶ）</option>${jaList.map(v=>`<option value="${esc(v.name)}" ${v.name===DB.vname?'selected':''}>${esc(v.name)}</option>`).join('')}</select><button class="btn sm" data-act="vtest">試しに聞く</button></div>${ekParent()}
   <div class="set"><span>読み上げの音量</span><input type="range" min="0" max="1" step="0.1" value="${vl('voiceVol',1)}" data-set="voiceVol" aria-label="読み上げの音量"></div>
-  <div class="set"><span>読み上げの速さ</span><select data-set="rate">${[[.85,'ゆっくり'],[1,'ふつう'],[1.1,'少し速い']].map(([r,l])=>`<option value="${r}" ${r===(DB.rate||1)?'selected':''}>${l}</option>`).join('')}</select></div>
+  <div class="set"><span>読み上げの速さ（端末の声）</span><select data-set="rate">${[[.85,'ゆっくり'],[1,'ふつう'],[1.1,'少し速い']].map(([r,l])=>`<option value="${r}" ${r===(DB.rate||1)?'selected':''}>${l}</option>`).join('')}</select></div>
   ${jaList.length?'':'<p class="small">この端末のブラウザでは日本語の声が見つかりません。端末の設定で日本語の音声を追加すると読み上げが使えます。</p>'}
   <div class="set"><span>効果音</span><span class="vrow"><input type="range" min="0" max="1" step="0.1" value="${vl('sfxVol',.8)}" data-set="sfxVol" aria-label="効果音の音量"><button class="btn sm ${DB.sound?'ok':''}" data-act="sound">${DB.sound?'オン':'オフ'}</button></span></div>
   <div class="set"><span>BGM（音楽）</span><span class="vrow"><input type="range" min="0" max="1" step="0.1" value="${vl('bgmVol',.4)}" data-set="bgmVol" aria-label="BGMの音量"><button class="btn sm ${DB.bgm?'ok':''}" data-act="bgm">${DB.bgm?'オン':'オフ'}</button></span></div>
@@ -2290,7 +2328,9 @@ const A={
  addrest:()=>{const p=DB.ps[parTab];p.rest++;save();R.parent()},
  retest:()=>{const p=DB.ps[parTab];p.tested=false;save();toast('次に遊ぶときに、はじめのテストをやり直します');R.parent()},
  voice:()=>{DB.voice=!DB.voice;save();R.parent()},
- vtest:()=>say('今日も、いっしょに冒険しよう！りんごは、いくつあるかな？',true),
+ vvon:()=>{DB.vvOff=false;save();vvLoad();vvUnlock();R.parent();say('今日も、いっしょに冒険しよう！りんごは、いくつあるかな？',true)},
+ vvoff:()=>{DB.vvOff=true;save();vvHush();R.parent();sayDev('今日も、いっしょに冒険しよう！りんごは、いくつあるかな？',true)},
+ vtest:()=>sayDev('今日も、いっしょに冒険しよう！りんごは、いくつあるかな？',true),
  sound:()=>{DB.sound=!DB.sound;save();if(DB.sound){ac();applyVol();SFX.ok()}else applyVol();R.parent()},
  bgm:()=>{DB.bgm=!DB.bgm;save();if(DB.bgm)bgmPlay(bgm.th||'home');else bgmStop();R.parent()},
  reset:()=>{const i=parTab;ov(`<h2 style="font-size:26px">${esc(DB.ps[i].name)}の記録を消しますか？</h2><p>レベル・段階・コイン・きせかえ・記録がすべて消え、元に戻せません。</p>`,[{t:'消す',c:'go',v:1},{t:'やめる'}]).then(v=>{if(v){const nm=DB.ps[i].name;DB.ps[i]=newP(i);DB.ps[i].name=nm;save();toast('消しました')}R.parent()})}
@@ -2362,15 +2402,15 @@ const A_evo={
 
 function evoWake(p){try{const f=formOf(p);const nd=f>=4&&!(p.fz&&p.fz[fKey(4,typeOf(p),elOf(p))]);evoMark(p);if(nd&&!evoBusy)setTimeout(()=>{if(SCR==='home'&&P===p&&!evoBusy)evoScene(p,f,{wake:1,from:3}).then(()=>{if(SCR==='home')R.home()})},700)}catch(e){}}
 Object.assign(A,A_map,A_ex,A_evo);
-document.addEventListener('click',e=>{lastAct=Date.now();ac();if(DB.bgm&&AC&&!bgm.on&&bgm.th)bgmPlay(bgm.th);const a=e.target.closest('[data-act]');if(!a||e.target.closest('#ov')&&!a.closest('#ovb'))return;const f=A[a.dataset.act];if(f){if(a.dataset.act!=='ans')SFX.pop();f(a.dataset.v)}});
+document.addEventListener('click',e=>{lastAct=Date.now();ac(DB.voice&&vvOn());if(DB.bgm&&AC&&!bgm.on&&bgm.th)bgmPlay(bgm.th);const a=e.target.closest('[data-act]');if(!a||e.target.closest('#ov')&&!a.closest('#ovb'))return;const f=A[a.dataset.act];if(f){if(a.dataset.act!=='ans')SFX.pop();f(a.dataset.v)}});
 function ovClose(){ovQ=[];ovBusy=false;$('#ov').classList.remove('on');$('#ovb').onclick=null}
 $('#ov').addEventListener('click',e=>{const t=e.target.closest('[data-tr]');if(t&&P){const k=t.dataset.tr;if(P.shards<10||P.owned[k])return;P.shards-=10;P.owned[k]=1;save();SFX.up();ovClose();toast(IT[k].n+' を もらったよ！');show('gacha');return}
   const b=e.target.closest('[data-pad]');if(!b)return;SFX.pop();const k=b.dataset.pad;if(k==='けす')gateIn=gateIn.slice(0,-1);else if(k==='OK'){if(+gateIn===gateA){ovClose();show('parent');return}gateIn='';toast('ちがいます')}else if(gateIn.length<4)gateIn+=k;const pn=$('#pin');if(pn)pn.textContent=gateIn});
 document.addEventListener('pointerdown',()=>{lastAct=Date.now()},{passive:true});
 document.addEventListener('change',e=>{const s=e.target.closest('[data-set]');if(!s)return;const p=DB.ps[parTab],k=s.dataset.set;if(k==='minutes'){p.minutes=+s.value;const d=p.days[today()];if(d&&d.secs<p.minutes*60)d.limit=false}
   if(k==='st_m'||k==='st_k'||k==='st_r'||k==='st_h'){const sb=k.slice(3);p.st[sb]=+s.value;p.gg[sb]=0;p.hh[sb]=[];p.fin[sb]=0;p.hint[sb]=0;p.start[sb]=Math.min(p.start[sb],p.st[sb]);p.tested=true;if(!p.hatched&&p.color)p.hatched=true}
-  if(k==='vname'){DB.vname=s.value;loadV();save();say('この声で読むよ。',true);return}if(k==='rate'){DB.rate=+s.value;save();say('この速さで読むよ。',true);return}if(k==='sfxVol'||k==='bgmVol'||k==='voiceVol'){DB[k]=+s.value;save();ac();applyVol();if(k==='sfxVol')SFX.ok();else if(k==='voiceVol')say('この大きさで読むよ。',true);else if(DB.bgm&&!bgm.on)bgmPlay(bgm.th||'home');return}save();R.parent()});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){save();if(AC)AC.suspend().catch(()=>{})}else if(AC&&(DB.sound||DB.bgm))AC.resume().catch(()=>{})});
+  if(k==='vname'){DB.vname=s.value;loadV();save();sayDev('この声で読むよ。',true);return}if(k==='rate'){DB.rate=+s.value;save();sayDev('この速さで読むよ。',true);return}if(k==='sfxVol'||k==='bgmVol'||k==='voiceVol'){DB[k]=+s.value;save();ac();applyVol();if(k==='sfxVol')SFX.ok();else if(k==='voiceVol')say('この大きさで読むよ。',true);else if(DB.bgm&&!bgm.on)bgmPlay(bgm.th||'home');return}save();R.parent()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){save();if(AC)AC.suspend().catch(()=>{})}else if(AC)AC.resume().catch(()=>{})});
 /* ---------- えいご と こっき：がめん・こえ（12-09） ---------- */
 Object.assign(SUBN,{e:'えいご',f:'こっき'});Object.assign(SUBK,{e:'英語',f:'国旗'});Object.assign(STN,STNW);Object.assign(TYPEN,TYPENW);
 Object.assign(KINDN,{world:'せかいの ひろば'});Object.assign(SCRTH,{world:'home'});
@@ -2389,7 +2429,8 @@ let enList=[],enV=null;
 function loadEnV(){try{enList=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)&&!EKNOV.test(v.name)).sort((a,b)=>enScore(b)-enScore(a));enV=enList.find(v=>v.name===DB.evname)||enList[0]||null}catch(e){}}
 if('speechSynthesis' in window){loadEnV();try{speechSynthesis.addEventListener('voiceschanged',()=>{loadEnV();if(SCR==='parent')R.parent()})}catch(e){}}
 /* list: [[0=にほんご/1=えいご, もじ], ...] を つづけて よむ */
-function ekSeq(list,force){if((!DB.voice&&!force)||!('speechSynthesis' in window))return;try{const ss=speechSynthesis;if(!jaV)loadV();if(!enV)loadEnV();
+function ekSeq(list,force){if(!DB.voice&&!force)return;if(vvSeq(list))return;ekSeqDev(list,force)}
+function ekSeqDev(list,force){vvHush();if((!DB.voice&&!force)||!('speechSynthesis' in window))return;try{const ss=speechSynthesis;if(!jaV)loadV();if(!enV)loadEnV();
  const us=list.filter(x=>x&&x[1]).map(x=>{const en=x[0]===1,u=new SpeechSynthesisUtterance(en?String(x[1]):String(x[1]).replace(/[ 　]+/g,''));u.lang=en?((enV&&enV.lang)||'en-US'):'ja-JP';const v=en?enV:jaV;if(v)u.voice=v;u.rate=(DB.rate||1)*(en?.85:1);u.pitch=1;u.volume=vl('voiceVol',1);return u});
  if(!us.length)return;us[0].onstart=()=>{duck=true;applyVol()};us.forEach(u=>{u.onerror=()=>{duck=false;applyVol()}});us[us.length-1].onend=()=>{duck=false;applyVol()};
  const go=()=>us.forEach(u=>{try{ss.speak(u)}catch(e){}});if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,90)}else go()}catch(e){}}
