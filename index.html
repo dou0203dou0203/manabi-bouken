@@ -953,7 +953,7 @@ function sayDev(t,force){vvHush();if((!DB.voice&&!force)||!('speechSynthesis' in
   if(ss.speaking||ss.pending){ss.cancel();setTimeout(()=>{try{ss.speak(u)}catch(e){}},90)}else ss.speak(u)}catch(e){}}
 
 /* ---------- 録音の声（VOICEVOX:春日部つむぎ）：前もって作った音声を鳴らす。ない文は端末の声 ---------- */
-const VV={idx:null,st:0,fail:0,pk:{},pw:{},buf:{},bufK:[],rng:{},tok:0,ss:[],base:'voice/v4/',name:'春日部つむぎ'};
+const VV={idx:null,st:0,fail:0,pk:{},pw:{},buf:{},bufK:[],rng:{},tok:0,ss:[],base:'voice/v5/',name:'春日部つむぎ'};
 /* 数の入った文は、数の読み（せん・ひゃく…）と文の部品に分けて、録音をつなげて鳴らす */
 /* 数の入った文を、録音の部品（数＋助数詞／ことば）に分ける */
 const VVCT=['キロメートル','キログラム','ミリリットル','デシリットル','メートル','リットル','センチ','グラム','ミリ','キロ','km','mm','cm','kg','mL','dL','m','g','L','番目','分の','時','分','秒','個','本','枚','台','人','冊','円','羽','回','日','列','きゃく','ふくろ','はこ','くみ','さら','まい','にん','だい','さつ','えん','ほん','ぽん','ぼん','こ','わ'];
@@ -992,7 +992,7 @@ function vvRng(k,b){if(VV.rng[k])return VV.rng[k];const d=b.getChannelData(0),n=
 const vvGap=(k,nx)=>/[。？！?!]$/.test(k)?.3:/、$/.test(k)||(nx&&/^、/.test(nx))?.15:.01;
 /* list: [[0=にほんご/1=えいご, もじ], ...]。録音の文が1つも無いときは false（端末の声にまかせる） */
 function vvSeq(list){if(!vvOn())return false;if(!VV.idx){vvLoad();return false}
- const its=list.filter(x=>x&&x[1]).map(x=>{const en=x[0]===1,t=String(x[1]),k=en?t:nsay(t),ks=en?null:vvKeys(t);return {en,t,k,ks,rec:!!ks}});
+ const its=list.filter(x=>x&&x[1]).map(x=>{const en=x[0]===1,t=String(x[1]),k=en?t:nsay(t),ks=en?(VV.idx.t['en:'+t]?['en:'+t]:null):vvKeys(t);return {en,t,k,ks,rec:!!ks}});
  if(!its.some(x=>x.rec))return false;const c0=ac(true);if(!c0||!VG)return false;
  vvHush();try{if(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel()}catch(e){}
  const tok=VV.tok;let i=0;duck=true;applyVol();
@@ -2195,7 +2195,7 @@ R.parent=()=>{DB.ps.forEach(migW);const p=DB.ps[parTab],t=today(),d=p.days[t]||{
   <p class="small" style="margin:4px 0 0">段階を手で変えると、その教科のゲージと直近の記録はリセットされます。</p>
   <div class="set"><span>おやすみチケット</span><button class="btn sm" data-act="addrest">1枚追加</button></div>
   <div class="set"><span>音声の読み上げ</span><button class="btn sm ${DB.voice?'ok':''}" data-act="voice">${DB.voice?'オン':'オフ'}</button></div>
-  <div class="set"><span>読み上げの声の種類</span><span class="vrow"><button class="btn sm ${vvOn()?'ok':''}" data-act="vvon">録音の声</button><button class="btn sm ${vvOn()?'':'ok'}" data-act="vvoff">端末の声</button></span></div><p class="small" style="margin:4px 0 0">録音の声：VOICEVOX:春日部つむぎ。前もって作った音声で、自然な読み方になります。${VV.idx?'':'（いま音声データを読みこみ中か、ネットにつながっていません）'}用意のない文と英語の単語は、端末の声で読みます。</p>
+  <div class="set"><span>読み上げの声の種類</span><span class="vrow"><button class="btn sm ${vvOn()?'ok':''}" data-act="vvon">録音の声</button><button class="btn sm ${vvOn()?'':'ok'}" data-act="vvoff">端末の声</button></span></div><p class="small" style="margin:4px 0 0">録音の声：VOICEVOX:春日部つむぎ。前もって作った音声で、自然な読み方になります。${VV.idx?'':'（いま音声データを読みこみ中か、ネットにつながっていません）'}英語の単語も録音の声で読みます（英語の録音はSVOX Pico）。用意のない文は端末の声で読みます。</p>
   <div class="set"><span>端末の声</span><select data-set="vname"><option value="">おまかせ（自然な声を自動で選ぶ）</option>${jaList.map(v=>`<option value="${esc(v.name)}" ${v.name===DB.vname?'selected':''}>${esc(v.name)}</option>`).join('')}</select><button class="btn sm" data-act="vtest">試しに聞く</button></div>${ekParent()}
   <div class="set"><span>読み上げの音量</span><input type="range" min="0" max="1" step="0.1" value="${vl('voiceVol',1)}" data-set="voiceVol" aria-label="読み上げの音量"></div>
   <div class="set"><span>読み上げの速さ（端末の声）</span><select data-set="rate">${[[.85,'ゆっくり'],[1,'ふつう'],[1.1,'少し速い']].map(([r,l])=>`<option value="${r}" ${r===(DB.rate||1)?'selected':''}>${l}</option>`).join('')}</select></div>
