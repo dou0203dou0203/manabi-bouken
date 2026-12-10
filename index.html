@@ -824,9 +824,27 @@ function sayDev(t,force){vvHush();if((!DB.voice&&!force)||!('speechSynthesis' in
   if(ss.speaking||ss.pending){ss.cancel();setTimeout(()=>{try{ss.speak(u)}catch(e){}},90)}else ss.speak(u)}catch(e){}}
 
 /* ---------- 録音の声（VOICEVOX:春日部つむぎ）：前もって作った音声を鳴らす。ない文は端末の声 ---------- */
-const VV={idx:null,st:0,fail:0,pk:{},pw:{},buf:{},bufK:[],tok:0,src:null,base:'voice/v1/',name:'春日部つむぎ'};
+const VV={idx:null,st:0,fail:0,pk:{},pw:{},buf:{},bufK:[],rng:{},tok:0,ss:[],base:'voice/v2/',name:'春日部つむぎ'};
+/* 数の入った文は、数の読み（せん・ひゃく…）と文の部品に分けて、録音をつなげて鳴らす */
+/* 数の入った文を、録音の部品（数＋助数詞／ことば）に分ける */
+const VVCT=['キロメートル','キログラム','ミリリットル','デシリットル','メートル','リットル','センチ','グラム','ミリ','キロ','km','mm','cm','kg','mL','dL','m','g','L','番目','分の','時','分','秒','個','本','枚','台','人','冊','円','羽','回','日','列','きゃく','ふくろ','はこ','くみ','さら','まい','にん','だい','さつ','えん','ほん','ぽん','ぼん','こ','わ'];
+function vvNum(n,c){const o=[],T=n-n%1000,H=n%1000-n%100,R=n%100;
+ if(T)o.push(String(T)+(H||R?'':c));if(H)o.push(String(H)+(R?'':c));if(R||!(T||H))o.push(String(R)+c);return o}
+function vvTok(t){const o=[];const re=/\d+(?:\.\d+)?/g;let m,last=0;
+ while(m=re.exec(t)){if(m.index>last)o.push(t.slice(last,m.index));let c='',j=m.index+m[0].length;
+  for(const x of VVCT){if(t.startsWith(x,j)){c=x;break}}
+  if(m[0].indexOf('.')>=0)o.push(m[0]+c);else{const n=+m[0];if(n>9999||m[0].length>1&&m[0][0]==='0')o.push(m[0]+c);else o.push(...vvNum(n,c))}
+  last=j+c.length;re.lastIndex=last}
+ if(last<t.length)o.push(t.slice(last));
+ /* 数のすぐ後の短い助詞（が・と・は・で・に・を・、）は数にくっつける */
+ const r=[];for(const k of o){const p=r.length?r[r.length-1]:'';if(/^\d/.test(p)&&/^(?:[がとはでにを][、？]?|、)$/.test(k))r[r.length-1]=p+k;else r.push(k)}return r}
 const vvOn=()=>!DB.vvOff;
-const vvHas=t=>!!(VV.idx&&VV.idx.t[nsay(String(t))]);
+function vvKeys(t){if(!VV.idx)return null;const k=nsay(String(t));if(VV.idx.t[k])return [k];if(!/\d/.test(k))return null;
+ const ks=[];for(const x of vvTok(k)){const p=ks.length?ks[ks.length-1]:'';
+  /* 「50」＋「だよ。」のように、つなげた形の録音があればそちらを使う */
+  if(p&&/^\d/.test(p)&&!/^\d/.test(x)&&VV.idx.t[p+x])ks[ks.length-1]=p+x;else ks.push(x)}
+ for(const x of ks)if(!VV.idx.t[x])return null;return ks}
+const vvHas=t=>!!vvKeys(t);
 function vvLoad(){if(VV.st||Date.now()-VV.fail<20000||!window.fetch)return;VV.st=1;
  try{fetch(VV.base+'index.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{if(!j||!j.t||!j.p)throw 0;VV.idx=j;VV.st=2;vvPack(0).catch(()=>{});vvSW();if(SCR==='parent')R.parent()}).catch(()=>{VV.st=0;VV.fail=Date.now()})}catch(e){VV.st=0;VV.fail=Date.now()}}
 function vvSW(){try{if(window.PWA&&navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(r=>{if(r&&r.active)r.active.postMessage({t:'vv',base:VV.base,p:VV.idx.p})}).catch(()=>{})}catch(e){}}
@@ -836,10 +854,16 @@ function vvBuf(k){const e=VV.idx&&VV.idx.t[k];if(!e)return Promise.reject(0);if(
  return vvPack(e[0]).then(b=>new Promise((res,rej)=>{const c=ac(true);if(!c)return rej(0);let dn=0;
   const ok=x=>{if(dn)return;dn=1;if(!VV.buf[k]){VV.buf[k]=x;VV.bufK.push(k);if(VV.bufK.length>60)delete VV.buf[VV.bufK.shift()]}res(x)},ng=()=>{if(!dn){dn=1;rej(0)}};
   try{const pr=c.decodeAudioData(b.slice(e[1],e[1]+e[2]),ok,ng);if(pr&&pr.then)pr.then(ok,ng)}catch(er){ng()}}))}
-function vvHush(){VV.tok++;if(VV.src){const s=VV.src;VV.src=null;try{s.onended=null;s.stop()}catch(e){}}}
+function vvHush(){VV.tok++;const a=VV.ss;VV.ss=[];a.forEach(s=>{try{s.onended=null;s.stop()}catch(e){}})}
+/* 声の始まりと終わり（前後の無音をのぞく） */
+function vvRng(k,b){if(VV.rng[k])return VV.rng[k];const d=b.getChannelData(0),n=d.length,sr=b.sampleRate,th=.006;let a=0,z=n-1;
+ while(a<n&&Math.abs(d[a])<th)a++;while(z>a&&Math.abs(d[z])<th)z--;if(a>=z){a=0;z=n-1}
+ return VV.rng[k]=[Math.max(0,a/sr-.025),Math.min(b.duration,z/sr+.045)]}
+/* 部品と部品のあいだの間（ま） */
+const vvGap=(k,nx)=>/[。？！?!]$/.test(k)?.3:/、$/.test(k)||(nx&&/^、/.test(nx))?.15:.01;
 /* list: [[0=にほんご/1=えいご, もじ], ...]。録音の文が1つも無いときは false（端末の声にまかせる） */
 function vvSeq(list){if(!vvOn())return false;if(!VV.idx){vvLoad();return false}
- const its=list.filter(x=>x&&x[1]).map(x=>{const en=x[0]===1,t=String(x[1]),k=en?t:nsay(t);return {en,t,k,rec:!en&&!!VV.idx.t[k]}});
+ const its=list.filter(x=>x&&x[1]).map(x=>{const en=x[0]===1,t=String(x[1]),k=en?t:nsay(t),ks=en?null:vvKeys(t);return {en,t,k,ks,rec:!!ks}});
  if(!its.some(x=>x.rec))return false;const c0=ac(true);if(!c0||!VG)return false;
  vvHush();try{if(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel()}catch(e){}
  const tok=VV.tok;let i=0;duck=true;applyVol();
@@ -849,8 +873,11 @@ function vvSeq(list){if(!vvOn())return false;if(!VV.idx){vvLoad();return false}
   try{if(!jaV)loadV();if(it.en&&!enV)loadEnV();const u=new SpeechSynthesisUtterance(it.k);u.lang=it.en?((enV&&enV.lang)||'en-US'):'ja-JP';const v=it.en?enV:jaV;if(v)u.voice=v;u.rate=(DB.rate||1)*(it.en?.85:1);u.pitch=1;u.volume=vl('voiceVol',1);
    u.onend=u.onerror=()=>setTimeout(go,120);speechSynthesis.speak(u);setTimeout(go,it.t.length*450+4000)}catch(e){go()}};
  const rec=it=>{let gone=0;const tm=setTimeout(()=>{if(!gone){gone=1;dev(it)}},2500);
-  vvBuf(it.k).then(b=>{if(gone||tok!==VV.tok)return;gone=1;clearTimeout(tm);const c=ac(true);
-   const play=()=>{if(tok!==VV.tok)return;try{const s=c.createBufferSource(),go=once(()=>{if(VV.src===s)VV.src=null;next()});s.buffer=b;s.connect(VG);s.onended=go;VV.src=s;s.start(0);setTimeout(go,b.duration*1000+1500)}catch(e){dev(it)}};
+  Promise.all(it.ks.map(vvBuf)).then(bs=>{if(gone||tok!==VV.tok)return;gone=1;clearTimeout(tm);const c=ac(true);
+   const play=()=>{if(tok!==VV.tok)return;try{const go=once(()=>{VV.ss=[];next()});let t=c.currentTime+.03,s=null;
+     if(bs.length===1){s=c.createBufferSource();s.buffer=bs[0];s.connect(VG);VV.ss=[s];s.start(0);t+=bs[0].duration}
+     else{VV.ss=[];t+=.03;bs.forEach((b,j)=>{const k=it.ks[j],r=vvRng(k,b),d=r[1]-r[0];s=c.createBufferSource();s.buffer=b;s.connect(VG);s.start(t,r[0],d);VV.ss.push(s);t+=d+(j<bs.length-1?vvGap(k,it.ks[j+1]):0)})}
+     s.onended=go;setTimeout(go,(t-c.currentTime)*1000+1500)}catch(e){VV.ss.forEach(x=>{try{x.onended=null;x.stop()}catch(_){}});VV.ss=[];dev(it)}};
    if(c.state==='running')play();else{let pd=0;const pf=()=>{if(!pd){pd=1;c.state==='running'?play():dev(it)}};try{c.resume().then(pf,pf)}catch(e){pf()}setTimeout(pf,600)}},
   ()=>{if(gone)return;gone=1;clearTimeout(tm);dev(it)})};
  next();return true}
@@ -858,7 +885,6 @@ let vvUnl=false;
 function vvUnlock(){if(vvUnl||!DB.voice||!vvOn())return;const c=ac(true);if(!c)return;try{const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0);vvUnl=true}catch(e){}}
 document.addEventListener('touchend',vvUnlock,{passive:true});document.addEventListener('pointerup',vvUnlock,{passive:true});
 vvLoad();
-
 /* ---------- 画面きりかえ ---------- */
 const R={};let SCR='sel';
 function show(id){SCR=id;document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));R[id]();window.scrollTo(0,0);const th=bgmFor(id);if(th)bgmPlay(th)}
@@ -2033,7 +2059,7 @@ R.parent=()=>{DB.ps.forEach(migW);const p=DB.ps[parTab],t=today(),d=p.days[t]||{
   <p class="small" style="margin:4px 0 0">段階を手で変えると、その教科のゲージと直近の記録はリセットされます。</p>
   <div class="set"><span>おやすみチケット</span><button class="btn sm" data-act="addrest">1枚追加</button></div>
   <div class="set"><span>音声の読み上げ</span><button class="btn sm ${DB.voice?'ok':''}" data-act="voice">${DB.voice?'オン':'オフ'}</button></div>
-  <div class="set"><span>読み上げの声の種類</span><span class="vrow"><button class="btn sm ${vvOn()?'ok':''}" data-act="vvon">録音の声</button><button class="btn sm ${vvOn()?'':'ok'}" data-act="vvoff">端末の声</button></span></div><p class="small" style="margin:4px 0 0">録音の声：VOICEVOX:春日部つむぎ。前もって作った音声で、自然な読み方になります。${VV.idx?'':'（いま音声データを読みこみ中か、ネットにつながっていません）'}用意のない文（算数の大きな数の問題を「もういちど きく」で聞いたときなど）と英語は、端末の声で読みます。</p>
+  <div class="set"><span>読み上げの声の種類</span><span class="vrow"><button class="btn sm ${vvOn()?'ok':''}" data-act="vvon">録音の声</button><button class="btn sm ${vvOn()?'':'ok'}" data-act="vvoff">端末の声</button></span></div><p class="small" style="margin:4px 0 0">録音の声：VOICEVOX:春日部つむぎ。前もって作った音声で、自然な読み方になります。${VV.idx?'':'（いま音声データを読みこみ中か、ネットにつながっていません）'}用意のない文と英語の単語は、端末の声で読みます。</p>
   <div class="set"><span>端末の声</span><select data-set="vname"><option value="">おまかせ（自然な声を自動で選ぶ）</option>${jaList.map(v=>`<option value="${esc(v.name)}" ${v.name===DB.vname?'selected':''}>${esc(v.name)}</option>`).join('')}</select><button class="btn sm" data-act="vtest">試しに聞く</button></div>${ekParent()}
   <div class="set"><span>読み上げの音量</span><input type="range" min="0" max="1" step="0.1" value="${vl('voiceVol',1)}" data-set="voiceVol" aria-label="読み上げの音量"></div>
   <div class="set"><span>読み上げの速さ（端末の声）</span><select data-set="rate">${[[.85,'ゆっくり'],[1,'ふつう'],[1.1,'少し速い']].map(([r,l])=>`<option value="${r}" ${r===(DB.rate||1)?'selected':''}>${l}</option>`).join('')}</select></div>
