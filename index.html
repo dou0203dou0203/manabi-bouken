@@ -871,7 +871,7 @@ function vvSeq(list){if(!vvOn())return false;if(!VV.idx){vvLoad();return false}
  const once=f=>{let d=0;return()=>{if(d)return;d=1;f()}};
  const dev=it=>{if(tok!==VV.tok)return;if(!('speechSynthesis' in window))return next();const go=once(next);
   try{if(!jaV)loadV();if(it.en&&!enV)loadEnV();const u=new SpeechSynthesisUtterance(it.k);u.lang=it.en?((enV&&enV.lang)||'en-US'):'ja-JP';const v=it.en?enV:jaV;if(v)u.voice=v;u.rate=(DB.rate||1)*(it.en?.85:1);u.pitch=1;u.volume=vl('voiceVol',1);
-   u.onend=u.onerror=()=>setTimeout(go,120);speechSynthesis.speak(u);setTimeout(go,it.t.length*450+4000)}catch(e){go()}};
+   let on=0;u.onstart=()=>{on=1};u.onend=u.onerror=()=>setTimeout(go,120);const ss=speechSynthesis;try{if(ss.paused)ss.resume()}catch(_){}ss.speak(u);setTimeout(()=>{if(!on&&!ss.speaking)go()},2500);setTimeout(go,it.t.length*450+4000)}catch(e){go()}};
  const rec=it=>{let gone=0;const tm=setTimeout(()=>{if(!gone){gone=1;dev(it)}},2500);
   Promise.all(it.ks.map(vvBuf)).then(bs=>{if(gone||tok!==VV.tok)return;gone=1;clearTimeout(tm);const c=ac(true);
    const play=()=>{if(tok!==VV.tok)return;try{const go=once(()=>{VV.ss=[];next()});let t=c.currentTime+.03,s=null;
@@ -881,6 +881,13 @@ function vvSeq(list){if(!vvOn())return false;if(!VV.idx){vvLoad();return false}
    if(c.state==='running')play();else{let pd=0;const pf=()=>{if(!pd){pd=1;c.state==='running'?play():dev(it)}};try{c.resume().then(pf,pf)}catch(e){pf()}setTimeout(pf,600)}},
   ()=>{if(gone)return;gone=1;clearTimeout(tm);dev(it)})};
  next();return true}
+/* iPad（Safari）は、指でさわった時に一度でも端末の声を使わないと、そのあと端末の声（英語など）が鳴らない。
+   日本語は録音の声になって端末の声を使う場面が減ったので、さわった時に音の出ない読み上げをして、使えるようにしておく */
+let vvSsOk=false;
+function vvSsUnlock(){if(vvSsOk||!('speechSynthesis' in window))return;vvSsOk=true;
+ try{const ss=speechSynthesis;if(ss.speaking||ss.pending)return;const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.rate=2;u.lang='en-US';ss.speak(u)}catch(e){}}
+function vvSsTap(){if(DB.voice)vvSsUnlock()}
+document.addEventListener('touchend',vvSsTap,{passive:true});document.addEventListener('click',vvSsTap,true);
 let vvUnl=false;
 function vvUnlock(){if(vvUnl||!DB.voice||!vvOn())return;const c=ac(true);if(!c)return;try{const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0);vvUnl=true}catch(e){}}
 document.addEventListener('touchend',vvUnlock,{passive:true});document.addEventListener('pointerup',vvUnlock,{passive:true});
