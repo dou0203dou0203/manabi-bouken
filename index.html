@@ -552,6 +552,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 .ykuc .small{color:#e3dcff}
 @media (max-width:700px){.ykrw{grid-template-columns:repeat(2,minmax(0,1fr))}.ykbig span{width:76px}.ykbig svg{width:50px;height:50px}}
 @media (prefers-reduced-motion:reduce){.ykbig span.nw svg,.yknkb .nkm.hop{animation:none}}
+#tpb{position:fixed;left:10px;bottom:10px;z-index:45;display:flex;align-items:center;gap:8px;background:#ff7a59;color:#fff;font-weight:900;font-size:15px;padding:5px 6px 5px 14px;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.18);pointer-events:auto}
+#tpb .tpx{background:#fff;color:#c2462a;font-weight:900;font-size:15px;border:0;border-radius:999px;padding:6px 12px;min-height:0}
+.tpcard{border:3px dashed #ff7a59}
 </style>
 </head>
 <body>
@@ -608,10 +611,10 @@ window.addEventListener('error',function(e){try{var d=document.getElementById('b
 (function(){
 /* ---------- 基本 ---------- */
 const $=s=>document.querySelector(s);
-const KEY='manabi-bouken-v2';
+let KEY='manabi-bouken-v2',TMODE=false,TOFF=0;
 const pad2=n=>String(n).padStart(2,'0');
 const dstr=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
-const today=()=>dstr(new Date());
+const today=()=>dstr(TMODE&&TOFF?new Date(Date.now()+TOFF*864e5):new Date());
 const dayNum=s=>{const a=s.split('-').map(Number);return Math.round(Date.UTC(a[0],a[1]-1,a[2])/86400000)};
 const offDay=(s,k)=>{const a=s.split('-').map(Number);return dstr(new Date(a[0],a[1]-1,a[2]+k))};
 const weekNum=s=>Math.floor((dayNum(s)+3)/7);
@@ -3075,6 +3078,57 @@ Object.assign(A,{
   ov(`<div class="mon boss ykn" style="margin:0 auto;max-width:180px">${bossSVG(a)}</div><h2>${uboss(a)}</h2><p>20もんの つよい ぼす。8わり いじょう せいかいで たおせるよ。<br>${p.ura[a].b?'もう いちど たたかう？':'たおすと こいん 60まい と かけら 2こ。'}</p>`,[{t:'たたかう！',c:'go',v:1},{t:'やめておく'}]).then(v=>{if(v)startBattle({a,kind:'uboss'})})},
  srw:()=>{const p=P,tot=starTot(p);ov(`<h2>ほしの ごほうび</h2><p>いま ${tot}こ</p><div class="ykrw">${SRW.map(([k,r])=>`<div class="${p.srw[k]?'got':''}"><b>★${k}</b><span class="small">${rwText(r)}</span>${p.srw[k]?'<b class="ck">✓</b>':''}</div>`).join('')}</div>`,[{t:'とじる'}])}});
 {const ar0=A.area;A.area=v=>{if(URA&&uraOpen(P)){const a=+v;if(!uraAreaOpen(P,a)){toast(`よるの ${AREAS[a-1].n}の ぼすを たおすと ひらくよ`);return}uA=a;show('ura');return}ar0(v)}}
+
+/* ---------- テストプレイ用のアカウント（12-11） ---------- */
+const TPRK='manabi-bouken-v2',TPTK='manabi-bouken-test';
+const TPSET=['voice','sound','vname','rate','bgm','sfxVol','bgmVol','voiceVol','vvOff','evname'];
+function tpBadge(){let b=document.getElementById('tpb');if(!TMODE){if(b)b.remove();return}
+ if(!b){b=document.createElement('div');b.id='tpb';document.body.appendChild(b)}
+ b.innerHTML=`<span>テストプレイちゅう${TOFF?`（ひづけ +${TOFF}にち）`:''}</span><button class="tpx" data-act="tpOff">おわる</button>`}
+/* on=true でテスト用の記録へ、false で子どもの記録へ。子どもの記録へ戻るときは読むだけで書かない */
+function tpSwitch(on,fresh){if(!fresh)save();const keep={};TPSET.forEach(k=>{if(DB[k]!==undefined)keep[k]=DB[k]});
+ TMODE=!!on;KEY=on?TPTK:TPRK;TOFF=0;
+ DB={v:2,ps:[newP(0),newP(1)],voice:true,sound:true,vname:'',rate:1,bgm:true,sfxVol:.8,bgmVol:.4,voiceVol:1};
+ let had=false;try{had=!!localStorage.getItem(KEY)}catch(e){}
+ load();
+ if(on){if(!had||!DB.tp){Object.assign(DB,keep);DB.tp=1;DB.tOff=0;DB.ps=[newP(0),newP(1)];DB.ps.forEach((p,i)=>{p.name='テスト'+(i+1);p.minutes=60})}TOFF=+DB.tOff||0}
+ DB.ps.forEach(p=>{p.name=String(p.name||'').slice(0,8)||'なまえ'});DB.ps.forEach(mig);DB.ps.forEach(migW);
+ if(on)save();P=null;parTab=0;try{if(typeof loadV==='function')loadV()}catch(e){}tpBadge()}
+function tpMaxAll(p){SUBJ.forEach(s=>{p.st[s]=MAXST;p.fin[s]=1;p.gg[s]=0;p.hh[s]=[];p.hint[s]=0;p.start[s]=Math.min(p.start[s]||1,MAXST)});
+ SUBX.forEach(s=>{p.st[s]=MAXX;p.fin[s]=1;p.gg[s]=0;p.hh[s]=[];p.hint[s]=0;p.start[s]=Math.min(p.start[s]||1,MAXX)});
+ SUBW.forEach(s=>{p.st[s]=MAXW[s];p.fin[s]=1;p.gg[s]=0;p.hh[s]=[];p.hint[s]=0;p.start[s]=Math.min(p.start[s]||1,MAXW[s])});
+ p.tested=true;p.hatched=true;p.ar.forEach(a=>{a.p=a.p.map(()=>1)})}
+{const rp0=R.parent;R.parent=()=>{rp0();const g=$('#parent .pgrid');if(!g)return;const p=DB.ps[parTab];
+ if(TMODE){const h=Array.prototype.find.call(g.querySelectorAll('h3'),x=>x.textContent==='記録のひきこし・控え');
+  if(h){h.textContent='記録のひきこし・控え';let n=h.nextElementSibling;while(n&&!(n.dataset&&n.dataset.act==='reset')){const nx=n.nextElementSibling;n.remove();n=nx}
+   const q=document.createElement('p');q.className='small';q.style.margin='0 0 8px';q.textContent='テストプレイ中は使えません（子どもの記録と混ざらないようにするため）。';h.after(q)}}
+ const c=document.createElement('div');c.className='card tpcard';
+ c.innerHTML=TMODE?`<h3 style="margin-top:0">テストプレイ中（${esc(p.name)}）</h3>
+  <p class="small" style="margin:0">ここでの変更はテスト用の記録だけに入り、子ども2人の記録には入りません。アプリを開き直すか「テストをおわる」で子どもの記録に戻ります。テストの日付：${today()}${TOFF?`（今日から${TOFF}日後）`:''}</p>
+  <div class="set"><span>コイン</span><button class="btn sm" data-act="tpCoin">1000枚ふやす</button></div>
+  <div class="set"><span>ガチャの無料券</span><button class="btn sm" data-act="tpFree">5枚ふやす</button></div>
+  <div class="set"><span>レベル</span><button class="btn sm" data-act="tpLv">5上げる</button></div>
+  <div class="set"><span>ぜんぶひらく</span><button class="btn sm" data-act="tpAll">全段階クリア・ボス全部たおした状態に</button></div>
+  <div class="set"><span>今日の時間とガチャ</span><button class="btn sm" data-act="tpToday">0にもどす</button></div>
+  <div class="set"><span>テストの日付</span><button class="btn sm" data-act="tpDay">1日すすめる</button></div>
+  <p class="small" style="margin:4px 0 0">日付をすすめると、連続日数・ごほうびカレンダー・おかえりボーナス・週末イベント・きょうだいボスの週がわりを試せます（テストの中だけ）。テスト用の1日の時間の上限は60分にしてあり、上の「1日の時間の上限」で15分などに変えられます。</p>
+  <div class="set"><span>テストの記録</span><button class="btn sm" data-act="tpReset">ぜんぶ消して最初から</button></div>
+  <div class="set"><span></span><button class="btn sm ok" data-act="tpOff">テストをおわる（子どもの記録へ）</button></div>`
+ :`<h3 style="margin-top:0">テストプレイ</h3>
+  <p class="small" style="margin:0">おうちの人が試しに遊ぶための、別のアカウントです。テスト用の2人（テスト1・テスト2）で遊べ、きょうだいの機能も試せます。記録は子どもの記録とは別の場所に保存し、子ども2人の進み具合・コイン・図鑑・連続日数・ガチャ回数には影響しません。テストの記録は次にテストプレイを始めたときに続きから遊べます。</p>
+  <div class="set"><span>テスト用アカウント</span><button class="btn sm pur" data-act="tpOn">テストプレイをはじめる</button></div>`;
+ g.appendChild(c)}}
+Object.assign(A,{
+ tpOn:()=>{tpSwitch(true);toast('テストプレイを はじめました（子どもの記録には はいりません）');show('sel')},
+ tpOff:()=>{if(!TMODE)return;tpSwitch(false);toast('子どもの記録に もどりました');show('sel')},
+ tpCoin:()=>{if(!TMODE)return;DB.ps[parTab].coins+=1000;save();toast('コインを1000枚ふやしました');R.parent()},
+ tpFree:()=>{if(!TMODE)return;const p=DB.ps[parTab];p.free=(p.free||0)+5;save();toast('無料券を5枚ふやしました');R.parent()},
+ tpLv:()=>{if(!TMODE)return;const p=DB.ps[parTab];p.lv=Math.min(50,p.lv+5);p.exp=0;save();toast('レベルを '+p.lv+' にしました');R.parent()},
+ tpAll:()=>{if(!TMODE)return;const p=DB.ps[parTab];if(!p.color){toast('先に子どもの画面で、このテストのキャラクターをつくってください');return}tpMaxAll(p);save();toast('ぜんぶ ひらきました');R.parent()},
+ tpToday:()=>{if(!TMODE)return;const d=day(DB.ps[parTab]);d.secs=0;d.limit=false;d.gc=0;d.gf=0;save();toast('今日の時間とガチャの回数を0にしました');R.parent()},
+ tpDay:()=>{if(!TMODE)return;DB.tOff=(+DB.tOff||0)+1;TOFF=DB.tOff;save();tpBadge();toast('テストの日付を '+today()+' にしました');R.parent()},
+ tpReset:()=>{if(!TMODE)return;ov('<h2 style="font-size:26px">テストの記録をぜんぶ消しますか？</h2><p>テスト1・テスト2の記録が消えます。子ども2人の記録はそのままです。</p>',[{t:'消す',c:'go',v:1},{t:'やめる'}]).then(v=>{if(!v)return;try{localStorage.removeItem(TPTK)}catch(e){}tpSwitch(true,true);toast('テストを最初からにしました');R.parent()})}
+});
 
 show('sel');
 {const b=document.getElementById('boot');if(b)b.remove()}
