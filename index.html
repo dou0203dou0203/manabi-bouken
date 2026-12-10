@@ -510,6 +510,48 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 .kfish{animation:kfs 3s ease-in-out infinite}
 @keyframes kfs{0%,100%{transform:translateX(-4px)}50%{transform:translateX(6px)}}
 
+/* やりこみ（12-10） */
+.ykst{display:inline-flex;gap:2px;vertical-align:middle}
+.ykst svg{display:block}
+.ykres{display:flex;flex-direction:column;align-items:center;gap:4px;margin:2px 0 4px}
+.ykbig{display:flex;gap:10px;justify-content:center}
+.ykbig span{display:flex;flex-direction:column;align-items:center;width:92px;opacity:.55}
+.ykbig span.on{opacity:1}
+.ykbig span.nw svg{animation:ykpop .7s both}
+.ykbig svg{width:62px;height:62px}
+.ykbig i{font-style:normal;font-size:12px;font-weight:700;text-align:center;line-height:1.3;color:#6c6592}
+@keyframes ykpop{0%{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.3) rotate(10deg)}100%{transform:scale(1)}}
+.ykt{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
+.ykrw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ykrw>div{background:var(--bg2);border-radius:12px;padding:6px 8px;display:flex;flex-direction:column;position:relative}
+.ykrw>div.got{background:#fff1b8}
+.ykrw .ck{position:absolute;right:6px;top:4px;color:var(--ok)}
+.yknk{position:relative;border:none;cursor:pointer;font:inherit;color:inherit}
+.yknk.on{background:#fff1b8;box-shadow:0 0 0 3px #ffcf3a inset}
+.yknk .xp{height:8px;margin-top:2px}
+.ykin{position:absolute;top:4px;right:4px;background:var(--go);color:#fff;font-size:11px;border-radius:999px;padding:1px 7px}
+.ykpt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ykpt>div{background:var(--bg2);border-radius:18px;padding:6px;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:150px}
+.ykpt>div svg{width:96px;height:96px}
+.ykpt>div.em{justify-content:center;border:3px dashed var(--line);background:transparent}
+.ykpt>div.em span:first-child{font-size:40px;font-weight:900;color:#b1a8d6}
+.mon.ykn svg{filter:hue-rotate(200deg) saturate(1.4) brightness(.85) drop-shadow(0 0 16px #8a6cf0)}
+.mon.ykiro svg{filter:drop-shadow(0 0 14px #9fd3ff)}
+.scene.yknsc{filter:brightness(.62) saturate(.85) hue-rotate(15deg)}
+.yknkb{position:absolute;left:0;top:-8px;display:flex;gap:2px;z-index:3}
+.yknkb .nkm{width:50px;position:relative}
+.yknkb .nkm svg{width:100%;height:auto;display:block}
+.yknkb .nkm.hop{animation:ykhop .6s}
+@keyframes ykhop{40%{transform:translateY(-22px)}}
+.ykc{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-weight:900;color:#d89b00;font-size:20px;-webkit-text-stroke:1px #fff;animation:dmg 1s forwards}
+.ykmiss i{font-style:normal;color:#d9d4ea;font-size:18px}
+.ykmiss i.on{color:#ff5b7a}
+.ykura{position:relative}
+.ykub{position:absolute;right:6%;bottom:8%;width:42%}
+.ykuc{background:#3d3566;color:#fff}
+.ykuc .small{color:#e3dcff}
+@media (max-width:700px){.ykrw{grid-template-columns:repeat(2,minmax(0,1fr))}.ykbig span{width:76px}.ykbig svg{width:50px;height:50px}}
+@media (prefers-reduced-motion:reduce){.ykbig span.nw svg,.yknkb .nkm.hop{animation:none}}
 </style>
 </head>
 <body>
@@ -551,6 +593,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
   <section class="scr" id="gear"></section>
   <section class="scr" id="kichi"></section>
   <section class="scr" id="book"></section>
+  <section class="scr" id="tower"></section>
+  <section class="scr" id="nakama"></section>
+  <section class="scr" id="ura"></section>
   <section class="scr par" id="parent"></section>
 </div>
 <noscript><p style="margin:40px;font-size:20px">このゲームを遊ぶには、ブラウザのJavaScriptをオンにしてください。</p></noscript>
@@ -905,7 +950,7 @@ function sayDev(t,force){vvHush();if((!DB.voice&&!force)||!('speechSynthesis' in
   if(ss.speaking||ss.pending){ss.cancel();setTimeout(()=>{try{ss.speak(u)}catch(e){}},90)}else ss.speak(u)}catch(e){}}
 
 /* ---------- 録音の声（VOICEVOX:春日部つむぎ）：前もって作った音声を鳴らす。ない文は端末の声 ---------- */
-const VV={idx:null,st:0,fail:0,pk:{},pw:{},buf:{},bufK:[],rng:{},tok:0,ss:[],base:'voice/v3/',name:'春日部つむぎ'};
+const VV={idx:null,st:0,fail:0,pk:{},pw:{},buf:{},bufK:[],rng:{},tok:0,ss:[],base:'voice/v4/',name:'春日部つむぎ'};
 /* 数の入った文は、数の読み（せん・ひゃく…）と文の部品に分けて、録音をつなげて鳴らす */
 /* 数の入った文を、録音の部品（数＋助数詞／ことば）に分ける */
 const VVCT=['キロメートル','キログラム','ミリリットル','デシリットル','メートル','リットル','センチ','グラム','ミリ','キロ','km','mm','cm','kg','mL','dL','m','g','L','番目','分の','時','分','秒','個','本','枚','台','人','冊','円','羽','回','日','列','きゃく','ふくろ','はこ','くみ','さら','まい','にん','だい','さつ','えん','ほん','ぽん','ぼん','こ','わ'];
@@ -2829,6 +2874,207 @@ xoRun=async function(m){if(typeof m==='string'&&m.indexOf('kst:')===0){const i=+
 /* ホームの ぼたん */
 function kHomeRow(p){const nw=kStNew(p),k=kMig(p),vis=kVisitor(p),vn=!!vis&&k.vd!==today();
  return `<div class="khrow"><button class="btn pur" data-act="kichi"><span style="font-size:26px">🏠</span> ひみつきち${vn?'<span class="knew">!</span>':''}</button><button class="btn sun" data-act="book"><span style="font-size:26px">📖</span> おはなし${nw?`<span class="knew">${nw}</span>`:''}</button></div>`}
+
+/* ---------- やりこみ：ほし・むげんの とう・いろちがい・なかま・うらの せかい（12-10） ---------- */
+Object.assign(KINDN,{tower:'むげんの とう',uboss:'よるの ぼす'});Object.assign(SCRTH,{tower:'map',nakama:'home',ura:'map'});
+function ykMig(p){if(!p)return;['stars','srw','iro','irw','nk','yf'].forEach(k=>{if(!p[k]||typeof p[k]!=='object'||Array.isArray(p[k]))p[k]={}});
+ if(!Array.isArray(p.pt))p.pt=[];p.pt=p.pt.filter(n=>p.nk[n]).slice(0,3);
+ if(!p.tw||typeof p.tw!=='object')p.tw={best:0,rw:{}};if(!p.tw.rw)p.tw.rw={};if(typeof p.tw.best!=='number')p.tw.best=0;
+ if(!Array.isArray(p.ura)||p.ura.length!==AREAS.length)p.ura=AREAS.map((_,i)=>({b:p.ura&&p.ura[i]&&p.ura[i].b?1:0}))}
+DB.ps.forEach(ykMig);
+{const m0=mig;mig=function(p){m0(p);ykMig(p)}}
+/* ===== 1. ほし 3つ ===== */
+const STK=(a,k)=>a+'-'+k;
+const starN=(p,key)=>{const m=p.stars[key]||0;return (m&1)+(m>>1&1)+(m>>2&1)};
+const starTot=p=>Object.keys(p.stars).reduce((s,k)=>s+starN(p,k),0);
+const starMax=p=>AREAS.length*7*3+(uraOpen(p)?AREAS.length*2*3:0);
+const SRW=[[15,{c:30}],[30,{f:1}],[60,{s:5}],[100,{c:100}],[150,{f:2}],[200,{s:10}],[240,{c:200}]];
+function starRow(m,sz){sz=sz||26;return `<span class="ykst">${[0,1,2].map(i=>`<svg viewBox="0 0 40 40" width="${sz}" height="${sz}">${STARP(20,21,18,m>>i&1?'#ffcf3a':'#d9d4ea',m>>i&1?'#d89b00':'#b8b1d4')}</svg>`).join('')}</span>`}
+function starSvgRow(x,y,m,r){r=r||13;return [0,1,2].map(i=>STARP(x+(i-1)*r*2.1,y,r,m>>i&1?'#ffcf3a':'#ece8f7',m>>i&1?'#d89b00':'#b8b1d4')).join('')}
+/* 1もんの めやすの じかん（びょう） */
+function parOf(q){const t=String(q.prompt||'').replace(/<[^>]*>/g,'').replace(/\s/g,'');let s=7+Math.min(8,Math.max(0,t.length-8)*.3);if(q.num)s+=4;if(q.ek||q.rd||(!isX(q.s)&&!isW(q.s)&&q.st<=6))s+=3;if(q.pic)s+=2;return s}
+const STKIND={adv:1,chest:1,riddle:1,boss:1,uboss:1};
+function stageKey(){if(!B||!STKIND[B.kind]||B.co)return null;if(B.kind==='uboss')return STK('u'+B.a,'b');if(B.kind==='adv')return STK(B.ura?'u'+B.a:B.a,'adv');if(B.pt===undefined)return null;return STK(B.a,B.pt)}
+function starCalc(){const key=stageKey();if(!key)return;const n=B.res.length;if(!n)return;const ok=B.res.filter(Boolean).length,rate=ok/n;
+ const pass=B.kind==='uboss'?rate>=.8:rate>=.6;let m=0;if(pass)m|=1;if(ok===n)m|=2;if(pass&&(B.ytm||0)<=(B.ypar||0))m|=4;
+ const p=P,prev=p.stars[key]||0,nw=m&~prev;p.stars[key]=prev|m;const nn=(nw&1)+(nw>>1&1)+(nw>>2&1);
+ B.yst={m,prev,nw,key};if(nn){B.yst.c=nn*3;p.coins+=nn*3;B.coin+=nn*3}
+ const tot=starTot(p);SRW.forEach(([k,r])=>{if(tot>=k&&!p.srw[k]){p.srw[k]=1;const g=giveR2(p,r);B.msgs.push(xo(`<div class="burst">${ico('star',90)}</div><h2>ほし ${k}こ たっせい！</h2><p>あつめた ほしの ごほうびに <b>${rwText(g)}</b> を もらったよ。</p>`,[{t:'やったー！',c:'go'}],'星のごほうび！','fanfare'))}})}
+function starResHtml(){const s=B&&B.yst;if(!s)return '';const why=[['6わり いじょう せいかい',B.kind==='uboss'?'8わり いじょう せいかい':'6わり いじょう せいかい'],['ぜんもん せいかい'],['はやく くりあ']];
+ return `<div class="ykres"><div class="ykbig">${[0,1,2].map(i=>`<span class="${s.m>>i&1?'on':''}${s.nw>>i&1?' nw':''}" style="animation-delay:${.2+i*.25}s"><svg viewBox="0 0 40 40">${STARP(20,21,18,(s.m|s.prev)>>i&1?'#ffcf3a':'#d9d4ea',(s.m|s.prev)>>i&1?'#d89b00':'#b8b1d4')}</svg><i>${i===0?why[0][B.kind==='uboss'?1:0]:why[i][0]}</i></span>`).join('')}</div>${s.c?`<div class="small" style="font-weight:900;color:var(--sun2)">あたらしい ほし ${s.c/3}こ！ こいん +${s.c}</div>`:''}</div>`}
+/* ===== 2. むげんの とう ===== */
+const towerOpen=p=>!!p.ar[0].p[5];
+let twF=1,twStart=1;
+const twAllow=f=>f<=20?2:f<=40?1:0;
+function twFoe(f){if(f%10===0){const a=(f/10-1)%AREAS.length;return {n:AREAS[a].boss,b:a}}return {n:ZK_M[(f*7+3)%ZK_M.length]}}
+const twCoin=f=>(f<=10?2:3)+(f%10===0?10:0);
+function twRw(k){return k===5?{c:20}:k===10?{f:1}:k===15?{s:3}:k===20?{c:50}:k===30?{f:1}:k===40?{s:5}:k===50?{c:100}:k>50&&k%25===0?{s:5}:null}
+const TWK=[5,10,15,20,30,40,50,75,100];
+function towerSVG(p,f){const best=p.tw.best,top=Math.max(10,Math.ceil((best+1)/10)*10);const fl=[];for(let i=0;i<10;i++){const n=top-9+i;fl.push(n)}
+ return `<svg viewBox="0 0 220 300" class="ykt"><defs><linearGradient id="ykSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6247c9"/><stop offset="1" stop-color="#c9b8ff"/></linearGradient></defs><rect width="220" height="300" rx="20" fill="url(#ykSky)"/>${[[30,30],[190,50],[40,120],[180,150],[110,18]].map(([x,y],k)=>`<g class="twk" style="animation-delay:${k*.3}s">${STARP(x,y,5,'#fff6b0','#ffcf3a')}</g>`).join('')}
+ <ellipse cx="110" cy="290" rx="100" ry="16" fill="#8edb7a"/>${fl.map((n,i)=>{const y=262-i*24,w=96-i*3,on=n<=best,cur=n===f;return `<g><rect x="${110-w/2}" y="${y}" width="${w}" height="24" fill="${on?'#ffe27a':'#e9e4f7'}" stroke="#6247c9" stroke-width="3"/><rect x="${110-6}" y="${y+6}" width="12" height="14" rx="6" fill="${cur?'#ff5b5b':on?'#d89b00':'#b8b1d4'}"/><text x="${110-w/2+8}" y="${y+17}" font-size="12" font-weight="900" fill="#2b2350">${n}</text>${n%10===0?`<text x="${110+w/2-8}" y="${y+17}" text-anchor="end" font-size="13">👑</text>`:''}</g>`}).join('')}
+ <path d="M68 46L110 10L152 46z" fill="#ff6b8a" stroke="#d94a6d" stroke-width="3"/></svg>`}
+R.tower=()=>{const p=P,b=p.tw.best,cp=Math.floor(b/10)*10+1;const nx=TWK.find(k=>!p.tw.rw[k]&&k>b)||(Math.floor(b/25)+1)*25;
+ $('#tower').innerHTML=`<div class="bar">${hdr('home')}</div><div class="mapw"><div class="card" style="text-align:center">${towerSVG(p,0)}</div>
+ <div class="side"><div class="card"><h3 style="font-size:26px;margin:0 0 4px">むげんの とう</h3><p class="small" style="margin:0 0 8px">1かい 5もん。のぼるほど すこしずつ むずかしく なるよ。まちがいが おおいと そこで おしまい。どこまで のぼれるかな？</p>
+ <div class="rrow"><span>さいこう きろく</span><b style="font-size:28px">${b}かい</b></div>
+ <div style="display:grid;gap:10px;margin-top:10px"><button class="btn go big" data-act="tws" data-v="1">1かいから のぼる</button>${cp>1?`<button class="btn ok big" data-act="tws" data-v="${cp}">${cp}かいから のぼる</button>`:''}</div>
+ <p class="small" style="margin:8px 0 0">10かいごとに ちぇっくぽいんと。つぎは そこから はじめられるよ。</p></div>
+ <div class="card"><h3>きろくの ごほうび</h3><div class="ykrw">${TWK.map(k=>{const r=twRw(k)||{s:5},got=p.tw.rw[k];return `<div class="${got?'got':''}"><b>${k}かい</b><span class="small">${rwText(r)}</span>${got?'<b class="ck">✓</b>':''}</div>`}).join('')}</div><p class="small" style="margin:6px 0 0">つぎの もくひょう：${nx}かい</p></div></div></div>`};
+function twGo(f){twF=f;startBattle({a:topArea(P),kind:'tower'})}
+/* ===== 3. いろちがい ===== */
+function hx2(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255)}
+function rot(hex,deg){try{const [r,g,b]=hx2(hex),mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}
+ h=(h+deg)%360;s=Math.min(1,s*1.1+.08);const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs(h/60%2-1)),m=l-c/2;const [a,bb,cc]=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];
+ return '#'+[a,bb,cc].map(v=>('0'+Math.round((v+m)*255).toString(16)).slice(-2)).join('')}catch(e){return hex}}
+function iroSVG(name){const d=MDES[name];if(!d)return monsterSVG(9);const [a,b]=MCOLS[name];return `<svg viewBox="0 0 200 200"><circle cx="100" cy="112" r="92" fill="url(#gAura)" opacity=".7"/>${d(rot(a,150),rot(b,150))}${[[26,36],[176,44],[20,150],[182,136],[100,8]].map(([x,y],k)=>`<g class="twk" style="animation-delay:${k*.35}s">${STARP(x,y,9,'#ffffff','#7ab4ff')}</g>`).join('')}</svg>`}
+const IRW=[[5,{c:50}],[10,{s:5}],[15,{f:2}],[20,{c:150}],[25,{med:3}]];
+const iroN=p=>ZK_M.filter(n=>p.iro[n]).length;
+/* ===== 4. なかま ===== */
+const nkNeed=lv=>10+5*lv,NKMAX=10;
+const nkBase=n=>n.indexOf('いろちがい ')===0?n.slice(6):n;
+function nkSVG(n){return n.indexOf('いろちがい ')===0?iroSVG(nkBase(n)):foeSVG(n)}
+const nkPow=p=>p.pt.reduce((s,n)=>s+(p.nk[n]?p.nk[n].lv:0),0);
+function nkGain(p){const ups=[];p.pt.forEach(n=>{const k=p.nk[n];if(!k||k.lv>=NKMAX)return;k.x++;if(k.x>=nkNeed(k.lv)){k.x=0;k.lv++;ups.push(n)}});return ups}
+function nkJoin(p,n){if(p.nk[n])return;p.nk[n]={lv:1,x:0,d:today()};if(p.pt.length<3)p.pt.push(n)}
+R.nakama=()=>{const p=P,all=Object.keys(p.nk);
+ const card=(n,inPt)=>{const k=p.nk[n];return `<button class="zc yknk${inPt?' on':''}" data-act="nkt" data-v="${esc(n)}">${nkSVG(n)}<span class="n">${n}</span><span class="small">Lv ${k.lv}${k.lv>=NKMAX?'（さいだい）':''}</span><div class="xp" style="width:90%"><i style="width:${k.lv>=NKMAX?100:k.x/nkNeed(k.lv)*100}%"></i></div>${inPt?'<b class="ykin">いっしょ</b>':''}</button>`};
+ const near=ZK_M.filter(n=>!p.nk[n]&&(p.zk[n]||0)>0).map(n=>`<span class="chip" style="font-size:14px">${n} ${Math.min(3,p.zk[n])}/3</span>`).join(' ');
+ $('#nakama').innerHTML=`<div class="bar">${hdr('home')}</div><div class="card" style="margin-bottom:14px"><h3 style="margin:0 0 6px">いっしょに たたかう なかま（${p.pt.length}/3）</h3>
+ <div class="ykpt">${[0,1,2].map(i=>{const n=p.pt[i];return n?`<div>${nkSVG(n)}<b>${n}</b><span class="small">Lv ${p.nk[n].lv}</span></div>`:`<div class="em"><span>？</span><span class="small">あいて いるよ</span></div>`}).join('')}</div>
+ <p class="small" style="margin:8px 0 0">せいかい すると なかまも そだつよ。なかまの れべるが たかいほど、せいかいの とき こいんを ひろって くれるよ（いまの ちから ${nkPow(p)}）。</p></div>
+ <div class="card"><h3>なかま ${all.length}たい</h3>${all.length?`<div class="zkg">${all.map(n=>card(n,p.pt.indexOf(n)>=0)).join('')}</div><p class="small">おすと、いっしょに いく なかまを いれかえられるよ。</p>`:'<p class="small">おなじ もんすたーを 3かい たおすと、なかまに なりたがるよ。いろちがいは 1かいで なかまに なるよ。</p>'}
+ ${near?`<h3 class="zkh">もうすこしで なかま</h3><div style="display:flex;flex-wrap:wrap;gap:6px">${near}</div>`:''}</div>`};
+/* ===== 5. うらの せかい ===== */
+const uraOpen=p=>AREAS.every((_,a)=>p.ar[a].p[5]);
+const uraAreaOpen=(p,a)=>uraOpen(p)&&(a===0||!!p.ura[a-1].b);
+let URA=false,uA=0;
+const LAND='M90 530Q20 400 80 260Q110 110 260 100Q380 40 520 80Q640 40 760 60Q950 80 960 250Q990 420 920 520Q830 590 640 560Q520 600 380 570Q220 600 90 530z';
+function uraMapSVG(p){let path='';for(let i=0;i<AREAS.length-1;i++){const a=AREAS[i],b=AREAS[i+1];path+=`<path d="M${a.x} ${a.y}Q${(a.x+b.x)/2+(i%2?30:-30)} ${(a.y+b.y)/2+(i%2?-30:30)} ${b.x} ${b.y}" stroke="${p.ura[i].b?'#ffe27a':'rgba(255,255,255,.35)'}" stroke-width="9" stroke-dasharray="4 16" stroke-linecap="round" fill="none"/>`}
+ const nd=AREAS.map((f,i)=>{const lock=!uraAreaOpen(p,i),beat=p.ura[i].b,st=starN(p,STK('u'+i,'adv'))+starN(p,STK('u'+i,'b'));
+  return `<g data-act="area" data-v="${i}" style="cursor:pointer" transform="translate(${f.x},${f.y})"><circle r="70" fill="#1d1830" opacity=".35"/><g class="${!lock&&!beat?'bob':''}" opacity="${lock?.45:1}">${fieldIcon(i,lock)}<ellipse rx="66" ry="46" fill="#1d1a3a" opacity=".32"/></g>
+  ${lock?'<g transform="translate(0,-4)"><rect x="-14" y="-6" width="28" height="22" rx="5" fill="#8d8aa3"/><path d="M-8 -6v-8a8 8 0 0 1 16 0v8" stroke="#8d8aa3" stroke-width="5" fill="none"/></g>':''}
+  ${beat?'<g transform="translate(44,-34)"><circle r="16" fill="#ffe27a" stroke="#d89b00" stroke-width="3"/><path d="M4 -9a10 10 0 1 0 6 16a8 8 0 1 1 -6 -16z" fill="#6247c9"/></g>':''}
+  <text y="58" text-anchor="middle" font-size="21" font-weight="900" fill="${lock?'#8d8aa3':'#fff'}" stroke="#2b2350" stroke-width="6" paint-order="stroke">${lock?'？？？':'よるの '+f.n}</text>
+  ${lock?'':`<text y="80" text-anchor="middle" font-size="16" font-weight="900" fill="#ffe27a" stroke="#2b2350" stroke-width="5" paint-order="stroke">★ ${st}/6</text>`}</g>`}).join('');
+ return `<svg class="mapsvg" viewBox="0 0 1000 600"><rect width="1000" height="600" fill="#1d1a3a"/>${Array.from({length:40},(_,k)=>{const x=(k*157)%1000,y=(k*89)%600;return `<circle cx="${x}" cy="${y}" r="${k%3?1.6:2.6}" fill="#fff" opacity="${k%2?.5:.85}"/>`}).join('')}
+ <path d="${LAND}" fill="#3d4a6b" stroke="#5a6a94" stroke-width="18" stroke-linejoin="round"/><g opacity=".35">${mapDeco()}</g>
+ <g transform="translate(900,80)"><circle r="40" fill="#ffe27a"/><circle cx="16" cy="-10" r="36" fill="#1d1a3a"/></g>${path}${nd}</svg>`}
+function uboss(a){return 'よるの '+AREAS[a].boss}
+R.ura=()=>{const p=P,a=uA,ar=AREAS[a],sa=p.stars[STK('u'+a,'adv')]||0,sb=p.stars[STK('u'+a,'b')]||0,bok=sa&1||p.ura[a].b;
+ $('#ura').innerHTML=`<div class="bar"><button class="btn sm" data-act="map">← ちず</button><span class="chip" style="background:#3d3566;color:#fff">🌙 よるの ${ar.n}</span><span class="sp"></span><span class="chip">${ico('coin')}${p.coins}</span></div>
+ <div class="mapw"><div class="card ykura" style="padding:10px"><svg class="mapsvg" viewBox="0 0 200 120"><rect width="200" height="120" fill="#1d1a3a"/>${Array.from({length:14},(_,k)=>`<circle cx="${(k*37)%200}" cy="${(k*23)%60}" r="1.2" fill="#fff" opacity=".8"/>`).join('')}${fieldArt(a)}<rect width="200" height="120" fill="#1d1a3a" opacity=".42"/><g transform="translate(176,22)"><circle r="12" fill="#ffe27a"/><circle cx="5" cy="-3" r="11" fill="#1d1a3a"/></g></svg>
+ <div class="ykub"><div class="mon boss ykn" style="max-width:180px">${bossSVG(a)}</div></div></div>
+ <div class="side"><div class="card"><h3 style="font-size:24px;margin:0 0 4px">よるの ぼうけん</h3><p class="small" style="margin:0 0 8px">ひるより 1だん むずかしい もんだい。いろちがいも でやすいよ。</p>${starRow(sa)}<button class="btn go big" style="width:100%;margin-top:8px" data-act="uadv">よるの ぼうけんに でる</button></div>
+ <div class="card"><h3 style="font-size:24px;margin:0 0 4px">${uboss(a)}</h3><p class="small" style="margin:0 0 8px">20もんの つよい ぼす。8わり いじょう せいかいで たおせるよ。${p.ura[a].b?'<b>たおした！</b>':''}</p>${starRow(sb)}<button class="btn ${bok?'sun':''} big" style="width:100%;margin-top:8px" data-act="uboss" ${bok?'':'disabled'}>${bok?'たたかう':'よるの ぼうけんで ほしを とると でてくるよ'}</button></div></div></div>`};
+/* ===== たたかいへの くみこみ ===== */
+{const exS0=exStart;exStart=function(o){exS0(o);o=o||{};B.ytm=0;B.ypar=0;
+ if(B.kind==='tower'){retryQ=[];B.tf=twF;const fo=twFoe(twF);B.name=fo.n;B.tb=fo.b;B.n=5;B.hp=B.max=50;B.miss=0;B.allow=twAllow(twF);B.order=0}
+ if(B.kind==='uboss'){B.name=uboss(B.a);B.n=20;B.hp=B.max=200;B.order=ri(0,9)}
+ if(o.ura){B.ura=1;B.n=10;B.hp=B.max=100}
+ if(B.kind==='adv'&&!B.co&&Math.random()<(B.ura?1/6:1/12)){B.iro=1;B.base=B.name;B.name='いろちがい '+B.name}}}
+{const fa0=foeArt;foeArt=function(){if(B.kind==='tower')return B.tb!==undefined?bossSVG(B.tb):foeSVG(B.name);if(B.kind==='uboss')return bossSVG(B.a);if(B.iro)return iroSVG(B.base);return fa0()}}
+{const nq0=nextQ;nextQ=function(){
+ if(B.kind==='tower'){const s=B.order++%2?'k':'m',cur=P.st[s],cap=Math.min(maxOf(s),P.fin[s]?maxOf(s):cur+3);let st=Math.max(1,Math.min(cap,cur-1+Math.floor((B.tf-1)/5)));const d=day();let q;for(let k=0;k<10;k++){q=gen(s,st,false);if(!d.blk[q.type])break}q.ch=st>cur;q.cur=st===cur&&!P.fin[s];return q}
+ if(B.kind==='uboss'||B.ura){const i=retryQ.findIndex(r=>r.at<=B.cnt);if(i>=0){const r=retryQ.splice(i,1)[0];const q=r.q;q.choices=shuffle(q.choices);q.retry=true;q.ch=false;return q}
+  const s=B.order++%2?'k':'m',cur=P.st[s],a=B.a,mx=maxOf(s);let st=Math.min(mx,pick([2*a+2,2*a+3]),P.fin[s]?mx:cur+1);st=Math.max(1,st);const d=day();let q;for(let k=0;k<10;k++){q=gen(s,st,false);if(!d.blk[q.type])break}q.ch=st>cur;q.cur=st===cur&&!P.fin[s];return q}
+ return nq0()}}
+{const an0=answer;answer=function(k){if(!B||B.lock||!B.q)return an0(k);const q=B.q;if(q.num&&B.pin==='')return an0(k);
+ const t=(Date.now()-B.shown)/1000,par=parOf(q),c0=B.res.length;an0(k);if(!B||B.res.length===c0)return;const ok=B.res[B.res.length-1];
+ B.ytm=(B.ytm||0)+Math.min(t,par*2);B.ypar=(B.ypar||0)+par;
+ if(B.kind!=='test'&&!B.co&&P&&ok&&P.pt.length){const ups=nkGain(P);B.nkup=(B.nkup||[]).concat(ups);const pw=nkPow(P);if(Math.random()<pw*.015){P.coins++;B.coin++;nkHop()}save()}
+ if(B.kind==='tower'&&!ok){B.miss++;if(B.miss>B.allow){B.tfail=1;B.n=B.i;const mg=$('#msg');if(mg)setTimeout(()=>{if(SCR==='battle'&&mg)mg.textContent='ここで おしまい…'},900)}}
+ if(B.kind==='tower'){const tl=$('#ykmiss');if(tl)tl.innerHTML=twMissHtml()}}}
+function twMissHtml(){const n=B.allow+1;return Array.from({length:n},(_,i)=>`<i class="${i<n-(B.miss||0)?'on':''}">♥</i>`).join('')}
+function nkHop(){const w=$('#yknkb');if(!w)return;const els=w.querySelectorAll('.nkm');if(!els.length)return;const e=els[Math.floor(Math.random()*els.length)];e.classList.remove('hop');void e.offsetWidth;e.classList.add('hop');const c=document.createElement('b');c.className='ykc';c.textContent='+1';e.appendChild(c);setTimeout(()=>c.remove(),1100);SFX.coin()}
+{const rb0=R.battle;R.battle=()=>{rb0();if(!B)return;const mon=$('#mon');
+ if(B.kind==='uboss'&&mon)mon.classList.add('boss','ykn');if(B.ura&&mon)mon.classList.add('ykn');if(B.iro&&mon)mon.classList.add('ykiro');if(B.kind==='tower'&&B.tb!==undefined&&mon)mon.classList.add('boss');
+ const bar=$('#battle .bar .sp');
+ if(bar&&B.kind==='tower')bar.insertAdjacentHTML('beforebegin',`<span class="chip" style="background:#e3dcff">🗼 ${B.tf}かい</span><span class="chip ykmiss" id="ykmiss">${twMissHtml()}</span>`);
+ if(bar&&(B.ura||B.kind==='uboss'))bar.insertAdjacentHTML('beforebegin','<span class="chip" style="background:#3d3566;color:#fff">🌙 よる</span>');
+ if(bar&&B.iro)bar.insertAdjacentHTML('beforebegin','<span class="chip" style="background:#d6ecff">✨ いろちがい</span>');
+ const sc=$('#battle .btl .scene');if(sc&&(B.ura||B.kind==='uboss'))sc.classList.add('yknsc');
+ if(P&&P.pt.length&&!B.co&&B.kind!=='test'){const f=$('#battle .fight');if(f)f.insertAdjacentHTML('beforeend',`<div class="yknkb" id="yknkb">${P.pt.map(n=>`<div class="nkm">${nkSVG(n)}</div>`).join('')}</div>`)}}}
+{const sb0=startBattle;startBattle=function(o){sb0(o);if(B&&B.iro&&B.i===0){setTimeout(()=>{if(SCR==='battle'&&B&&B.iro){SFX.reveal();toast('いろちがいの もんすたーだ！')}},250);}
+ if(B&&B.kind==='uboss')SFX.boss()}}
+{const eb0=endBattle;endBattle=function(){if(!B||B.co)return eb0();const p=P;
+ if(B.iro){B.coin0=B.coin;p.coins+=B.coin;B.coin*=2}
+ starCalc();
+ if(B.kind==='tower'){const f=B.tf;if(!B.tfail){const c=twCoin(f);p.coins+=c;B.coin+=c;B.twc=c;if(f>p.tw.best){B.twnew=p.tw.best>0||f>=1;p.tw.best=f}
+   const r=twRw(f);if(r&&!p.tw.rw[f]&&p.tw.best>=f){p.tw.rw[f]=1;const g=giveR2(p,r);B.msgs.push(xo(`<div class="burst" style="max-width:200px;margin:0 auto">${towerSVG(p,f)}</div><h2>むげんの とう ${f}かい たっせい！</h2><p>きろくの ごほうびに <b>${rwText(g)}</b> を もらったよ。</p>`,[{t:'やったー！',c:'go'}],'塔のごほうび！','fanfare'))}}}
+ if(B.kind==='uboss'){const win=B.res.filter(Boolean).length>=Math.ceil(B.n*.8);B.uwin=win;if(win){zkAdd(p,AREAS[B.a].boss,null);if(!p.ura[B.a].b){p.ura[B.a].b=1;B.rw={c:60,s:2};giveR(B.rw);const nx=B.a+1;B.msgs.push(xo(`<div class="burst" style="max-width:200px;margin:0 auto">${bossSVG(B.a)}</div><h2>${uboss(B.a)}を たおした！</h2><p>${nx<AREAS.length?`つぎは「よるの ${AREAS[nx].n}」へ いけるよ。`:'うらの せかいも ぜんぶ くりあ！ ほんとうの ゆうしゃだ！'}</p>`,[{t:'やったー！',c:'go'}],nx<AREAS.length?'次の夜のエリアが、ひらいたよ！':'裏の世界も、ぜんぶクリア！本当の勇者だ！','fanfare'))}}}
+ if(B.iro){const n=B.base,first=!p.iro[n];p.iro[n]=(p.iro[n]||0)+1;zkAdd(p,n,B.msgs);
+  if(first){p.shards+=1;B.msgs.push(xo(`<div class="burst" style="max-width:200px;margin:0 auto">${iroSVG(n)}</div><h2>いろちがいを みつけた！</h2><p>「いろちがい ${n}」を ずかんに とうろく（${iroN(p)}/${ZK_M.length}）。<br>ごほうびに かけら 1こ。こいんも 2ばい！</p>`,[{t:'やったー',c:'ok'}],'色ちがいを見つけた！','chest'))}
+  IRW.forEach(([k,r])=>{if(iroN(p)>=k&&!p.irw[k]){p.irw[k]=1;const g=giveR2(p,r);B.msgs.push(xo(`<div class="burst">${ico('star',90)}</div><h2>いろちがい ${k}たい！</h2><p>ごほうびに <b>${rwText(g)}</b> を もらったよ。</p>`,[{t:'やったー！',c:'go'}],'色ちがいのごほうび！','fanfare'))}})
+  if(!p.nk['いろちがい '+n])B.msgs.push('yk:nk:いろちがい '+n)}
+ eb0();
+ if(B.kind==='adv'&&!B.iro&&ZK_M.indexOf(B.name)>=0&&!p.nk[B.name]&&(p.zk[B.name]||0)>=3)B.msgs.push('yk:nk:'+B.name);
+ if(B.kind==='boss'&&uraOpen(p)&&!p.yf.ura){p.yf.ura=1;B.msgs.push('yk:ura')}
+ if(B.kind==='boss'&&B.a===0&&!p.yf.tw){p.yf.tw=1;B.msgs.push('yk:tw')}
+ (B.nkup||[]).forEach(n=>{const k=p.nk[n];if(k)B.msgs.push(xo(`<div class="burst" style="max-width:170px;margin:0 auto">${nkSVG(n)}</div><h2>なかまが れべる ${k.lv}に！</h2><p>「${n}」が つよく なったよ。</p>`,[{t:'やったー',c:'ok'}],'仲間がレベルアップ！','up'))});B.nkup=[];save()}}
+/* しらせ（celebrate の なかで ながす） */
+{const xr0=xoRun;xoRun=async function(m){if(typeof m!=='string'||m.indexOf('yk:')!==0)return xr0(m);const p=P;if(!p)return true;
+ if(m.indexOf('yk:nk:')===0){const n=m.slice(6);if(p.nk[n])return true;SFX.open();say('仲間になりたそうに、こっちを見ているよ！');
+  const v=await ov(`<div class="burst" style="max-width:200px;margin:0 auto">${nkSVG(n)}</div><h2>${n}が なかまに なりたそう！</h2><p>なかまに すると いっしょに たたかって、こいんを ひろって くれるよ。${p.pt.length>=3?'<br>いまは 3たい いっぱい。なかまの へやで いれかえられるよ。':''}</p>`,[{t:'なかまに する',c:'go',v:1},{t:'こんどに する',v:0}]);
+  if(v){nkJoin(p,n);save();SFX.fanfare();say('やったね！新しい仲間だ！')}return true}
+ if(m==='yk:ura'){SFX.fanfare();say('裏の世界が、ひらいたよ！');await ov(`<div class="burst" style="max-width:220px;margin:0 auto"><svg viewBox="-60 -60 120 120"><circle r="44" fill="#ffe27a"/><circle cx="18" cy="-12" r="40" fill="#3d3566"/></svg></div><h2>うらの せかいが ひらいた！</h2><p>ちずの「うらの せかい」ぼたんで いけるよ。<br>よるに なった せかいで、1だん むずかしい もんだいと、つよい よるの ぼすが まってるよ。</p>`,[{t:'いってみる',c:'go'}]);return true}
+ if(m==='yk:tw'){SFX.open();say('むげんの塔が、あらわれた！');await ov(`<div class="burst" style="max-width:200px;margin:0 auto">${towerSVG(p,0)}</div><h2>むげんの とうが あらわれた！</h2><p>おうちの「むげんの とう」から いけるよ。<br>どこまで のぼれるかな？</p>`,[{t:'わかった',c:'go'}]);return true}
+ return true}}
+/* けっか がめん */
+{const rr0=R.result;R.result=()=>{if(B&&B.kind==='tower'&&!B.co){twResult();return}rr0();if(!B||B.co)return;
+ const h=$('#result .card h3');if(h&&B.yst)h.insertAdjacentHTML('afterend',starResHtml());
+ if(B.kind==='uboss'){const bb=$('#result .bubble');const g=$('#result [data-act="area"]');if(g){g.dataset.act='ura';g.textContent='よるの えりあへ'}
+  if(!B.uwin){if(bb)bb.textContent='おしかった！';if(h)h.textContent='あと すこし！';say('おしかった！もう一回、ちょうせんしよう！')}else say('夜の'+AREAS[B.a].bs+'をやっつけた！')}
+ else if(B.ura){const g=$('#result [data-act="area"]');if(g){g.dataset.act='ura';g.textContent='よるの えりあへ'}}
+ if(B.iro&&B.kind==='adv')say('色ちがいの'+B.base.replace(/ /g,'')+'をやっつけた！')}}
+function twResult(){const p=P,f=B.tf,ok=B.res.filter(Boolean).length,win=!B.tfail;
+ const head=win?`${f}かい くりあ！`:`${f}かいで おしまい`;
+ $('#result').innerHTML=`<div class="bar"><span class="chip">🗼 むげんの とう</span><span class="sp"></span><span class="chip">${ico('coin')}${p.coins}</span></div>
+ <div class="res"><div>${sceneOpen(p,'stage',0)}<div class="bubble">${win?(B.twnew?'しんきろく！':'くりあ！'):'ここまで！'}</div>${avatarSVG(p)}<div class="namebar"><div class="r">${esc(p.name)} <span>Lv ${p.lv}</span></div><div class="xp"><i style="width:${p.exp/need(p.lv)*100}%"></i></div></div></div></div>
+ <div class="card" style="display:flex;flex-direction:column;gap:6px"><h3 style="font-size:30px">${head}</h3>
+ <div class="rrow"><span>せいかい</span><b>${ok}/${B.res.length}</b></div><div class="rrow"><span>さいこう きろく</span><b>${p.tw.best}かい</b></div>
+ <div class="rrow"><span>けいけんち</span><b>+<span data-cu="${B.exp}">0</span></b></div><div class="rrow"><span>こいん</span><b>+<span data-cu="${B.coin}">0</span></b></div>
+ <p class="small" style="margin:6px 0">${win?'つぎの かいは もっと つよい あいてが まってるよ。':'まちがえても だいじょうぶ。けいけんちと こいんは もらえたよ。また ちょうせん しよう！'}</p>
+ <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:auto">${win?`<button class="btn go big" data-act="twn">${f+1}かいへ のぼる</button><button class="btn big" data-act="tower">ここで やめる</button>`:`<button class="btn go big" data-act="tower">とうに もどる</button><button class="btn big" data-act="home">おうちへ</button>`}</div></div></div>`;
+ document.querySelectorAll('[data-cu]').forEach(el=>{const to=+el.dataset.cu,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(to*k);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)});
+ say(win?(B.twnew&&f>1?'すごい！新記録！':'クリア！次の階へ、すすもう！'):'ざんねん！また、ちょうせんしよう！');setTimeout(celebrate,1100)}
+/* ちず・えりあ */
+{const as0=areaSVG;areaSVG=function(p,a){let s=as0(p,a);const add=PTS.map(([x,y],i)=>{const m=p.stars[STK(a,i)]||0;return `<g transform="translate(${x},${y-(i===5?80:48)})">${starSvgRow(0,0,m,11)}</g>`}).join('');return s.replace(/<\/svg>$/,add+'</svg>')}}
+{const ra0=R.area;R.area=()=>{ra0();const p=P,a=mapA,b=$('#area [data-act="adv"]');if(b)b.insertAdjacentHTML('afterend',`<div style="text-align:center;margin-top:6px">${starRow(p.stars[STK(a,'adv')]||0)}</div>`);
+ let t=0;['adv',0,1,2,3,4,5].forEach(k=>{t+=starN(p,STK(a,k))});const h=$('#area .side .card h3');if(h)h.insertAdjacentHTML('beforeend',` <span class="small" style="color:var(--sun2)">★ ${t}/21</span>`)}}
+{const ms0=mapSVG;mapSVG=function(p){if(URA&&uraOpen(p))return uraMapSVG(p);let s=ms0(p);const add=AREAS.map((f,i)=>{if(!areaOpen(p,i))return '';let t=0;['adv',0,1,2,3,4,5].forEach(k=>{t+=starN(p,STK(i,k))});return `<text x="${f.x}" y="${f.y+100}" text-anchor="middle" font-size="16" font-weight="900" fill="#b77a00" stroke="#fff" stroke-width="5" paint-order="stroke">★ ${t}/21</text>`}).join('');return s.replace(/<g transform="translate\(70,60\)">/,add+'<g transform="translate(70,60)">')}}
+{const rm0=R.map;R.map=()=>{const p=P;if(!uraOpen(p))URA=false;rm0();const bar=$('#map .bar .sp');
+ if(bar&&uraOpen(p))bar.insertAdjacentHTML('beforebegin',`<button class="btn sm ${URA?'sun':'pur'}" data-act="uraT">${URA?'☀ おもての せかい':'🌙 うらの せかい'}</button>`);
+ const tot=starTot(p),nx=SRW.find(([k])=>!p.srw[k]);const side=$('#map .side');
+ if(side&&URA){let ta=0;AREAS.forEach((_,a)=>{if(uraAreaOpen(p,a))ta=a});const ub=p.ura.filter(x=>x.b).length;
+  side.innerHTML=`<div class="card ykuc"><h3 style="font-size:24px;margin:0 0 4px">🌙 うらの せかい</h3><p class="small" style="margin:0 0 10px">ひるより むずかしい もんだいと、つよい よるの ぼすが まっているよ。ぼすを たおすと つぎの えりあが ひらくよ（${ub}/${AREAS.length}）。</p><button class="btn go big" style="width:100%" data-act="area" data-v="${ta}">よるの ${AREAS[ta].n}へ</button></div>`}
+ if(side)side.insertAdjacentHTML('beforeend',`<div class="card"><h3 style="margin:0 0 6px">あつめた ほし <b style="font-size:30px;color:var(--sun2)">${tot}</b><span class="small">/${starMax(p)}</span></h3><p class="small" style="margin:0 0 8px">ぼうけん・たからばこ・なぞとき・ぼすで ほしが とれるよ。<br>★ 6わり せいかい　★ ぜんもん せいかい　★ はやく くりあ</p>${nx?`<p class="small" style="margin:0">あと ${nx[0]-tot}こで ごほうび（${rwText(nx[1])}）</p>`:''}<button class="btn sm" style="margin-top:8px" data-act="srw">ほしの ごほうび</button></div>`)}}
+/* ずかん：いろちがい */
+{const rz0=R.zukan;R.zukan=()=>{const p=P,cur=zkTab;if(cur==='i')zkTab='r';rz0();zkTab=cur;const tabs=$('#zukan .tabs');if(!tabs)return;
+ tabs.insertAdjacentHTML('beforeend',`<button class="btn sm ${cur==='i'?'cur':''}" data-act="zkt" data-v="i">✨ いろちがい ${iroN(p)}/${ZK_M.length}</button>`);
+ if(cur==='i'){tabs.querySelectorAll('.btn').forEach(b=>{if(b.dataset.v!=='i')b.classList.remove('cur')});const card=tabs.parentNode;while(tabs.nextSibling)card.removeChild(tabs.nextSibling);
+  card.insertAdjacentHTML('beforeend',`<div class="xp" style="margin:0 0 12px"><i style="width:${iroN(p)/ZK_M.length*100}%;background:linear-gradient(90deg,#7ab4ff,#b48cff)"></i></div><p class="small" style="margin:0 0 8px">ぼうけんで まれに でる いろちがい。うらの せかいでは でやすいよ。</p><div class="zkg">${ZK_M.map(n=>{const c=p.iro[n];return `<div class="zc${c?'':' sil'}">${c?iroSVG(n):foeSVG(n)}<span class="n">${c?'いろちがい '+n:'？？？'}</span>${c?`<span class="small">${c}かい</span>`:''}</div>`}).join('')}</div>
+  <div class="zkr" style="margin-top:12px">${IRW.map(([k,r])=>`<div class="${p.irw[k]?'got':''}"><span class="cn">${k}たい</span>${ico('star',36)}<span class="small">${rwText(r)}</span>${p.irw[k]?'<b class="ck">✓</b>':''}</div>`).join('')}</div>`)}}}
+/* おうち */
+{const kh0=kHomeRow;kHomeRow=function(p){const tw=towerOpen(p);return kh0(p)+`<div class="khrow"><button class="btn ${tw?'ok':''}" data-act="tower" ${tw?'':'style="opacity:.55"'}><span style="font-size:26px">🗼</span> むげんの とう${tw&&p.tw.best?` <small>${p.tw.best}かい</small>`:''}</button><button class="btn pur" data-act="nakama"><span style="font-size:26px">🤝</span> なかま <small>${Object.keys(p.nk).length}</small></button></div>`}}
+{const rh0=R.home;R.home=()=>{rh0();const p=P;if(!p||!p.tested)return;
+ if(!p.yf.new1){p.yf.new1=1;if(towerOpen(p))p.yf.tw=1;if(uraOpen(p))p.yf.ura=1;save();setTimeout(()=>{if(SCR!=='home'||P!==p)return;SFX.open();say('新しい遊びが、ふえたよ！');
+  ov(`<div class="burst">${starRow(7,60)}</div><h2>あたらしい あそびが ふえたよ！</h2><p style="text-align:left;line-height:1.8">★ <b>ほし</b>：ぜんぶ せいかい・はやく くりあで ほしが とれる<br>🗼 <b>むげんの とう</b>：どこまで のぼれるかな（ぼすを 1たい たおすと ひらく）<br>✨ <b>いろちがい</b>：まれに でる めずらしい もんすたー<br>🤝 <b>なかま</b>：おなじ もんすたーを 3かい たおすと なかまに<br>🌙 <b>うらの せかい</b>：ぼすを ぜんぶ たおすと ひらく</p>`,[{t:'わかった',c:'go'}])},700)}
+ else if(uraOpen(p)&&!p.yf.ura){p.yf.ura=1;save();setTimeout(()=>{if(SCR==='home'&&P===p)xoRun('yk:ura')},700)}
+ else if(towerOpen(p)&&!p.yf.tw){p.yf.tw=1;save();setTimeout(()=>{if(SCR==='home'&&P===p)xoRun('yk:tw')},700)}}}
+Object.assign(A,{
+ tower:()=>{if(!towerOpen(P)){toast('いたずら すらいむを たおすと ひらくよ');return}const f=SCR!=='tower'&&SCR!=='result';show('tower');if(f)say('むげんの塔だよ。どこまで、のぼれるかな？')},
+ tws:v=>{twStart=+v||1;twGo(twStart)},
+ twn:()=>{if(!B||B.kind!=='tower')return show('tower');twGo(B.tf+1)},
+ nakama:()=>{show('nakama');say('仲間の部屋だよ。')},
+ nkt:v=>{const p=P,i=p.pt.indexOf(v);if(!p.nk[v])return;if(i>=0)p.pt.splice(i,1);else{if(p.pt.length>=3){toast('3たいまで だよ。だれかを はずしてね');return}p.pt.push(v)}save();R.nakama()},
+ uraT:()=>{URA=!URA;if(URA)say('裏の世界へ、ようこそ！');R.map()},
+ ura:()=>show('ura'),
+ uadv:()=>startBattle({a:uA,kind:'adv',ura:1}),
+ uboss:()=>{const p=P,a=uA;if(!((p.stars[STK('u'+a,'adv')]||0)&1)&&!p.ura[a].b){toast('よるの ぼうけんで ほしを とると でてくるよ');return}
+  ov(`<div class="mon boss ykn" style="margin:0 auto;max-width:180px">${bossSVG(a)}</div><h2>${uboss(a)}</h2><p>20もんの つよい ぼす。8わり いじょう せいかいで たおせるよ。<br>${p.ura[a].b?'もう いちど たたかう？':'たおすと こいん 60まい と かけら 2こ。'}</p>`,[{t:'たたかう！',c:'go',v:1},{t:'やめておく'}]).then(v=>{if(v)startBattle({a,kind:'uboss'})})},
+ srw:()=>{const p=P,tot=starTot(p);ov(`<h2>ほしの ごほうび</h2><p>いま ${tot}こ</p><div class="ykrw">${SRW.map(([k,r])=>`<div class="${p.srw[k]?'got':''}"><b>★${k}</b><span class="small">${rwText(r)}</span>${p.srw[k]?'<b class="ck">✓</b>':''}</div>`).join('')}</div>`,[{t:'とじる'}])}});
+{const ar0=A.area;A.area=v=>{if(URA&&uraOpen(P)){const a=+v;if(!uraAreaOpen(P,a)){toast(`よるの ${AREAS[a-1].n}の ぼすを たおすと ひらくよ`);return}uA=a;show('ura');return}ar0(v)}}
 
 show('sel');
 {const b=document.getElementById('boot');if(b)b.remove()}
