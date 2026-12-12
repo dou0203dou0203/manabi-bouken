@@ -1915,7 +1915,7 @@ R.battle=()=>{const q=B.q;if(!q)return;const ar=AREAS[B.a];
   <div class="card qbox"><p class="qt${q.math?' math':''}${q.math&&q.prompt.length>11?' long':''}${q.wq?' wq':''}${!q.math&&String(q.prompt).replace(/<[^>]*>/g,'').length>34?' wq2':''}">${q.prompt}</p>${q.pic||''}</div>
   ${pad}
   <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><button class="btn sm" data-act="again">${ico('speaker',26)} もういちど きく</button><div class="msg" id="msg"></div></div></div></div>`;
-  if(q.glow)setTimeout(()=>{if(!B||B.q!==q||B.lock)return;const k=q.choices.findIndex(c=>c.val===q.ans);const b=document.querySelectorAll('.ch')[k];if(b)b.classList.add('glow')},3000)};
+  if(q.glow)setTimeout(()=>{if(!B||B.q!==q||B.lock)return;const k=q.choices.findIndex(c=>c.val===q.ans);const b=document.querySelectorAll('.ch')[k];if(b)b.classList.add('glow')},10000)};
 function npKey(k){if(!B||B.lock||!B.q||!B.q.num)return;if(k==='けす')B.pin=B.pin.slice(0,-1);else if(k==='こたえる'){if(B.pin!=='')answer(-1);return}else if(B.pin.length<5)B.pin+=k;const e=$('#npin');if(e)e.innerHTML=B.pin||'&nbsp;'}
 function sparks(el,n=14){const r=el.getBoundingClientRect(),host=el;for(let i=0;i<n;i++){const s=document.createElement('i');s.className='spark';s.style.left=(r.width/2)+'px';s.style.top=(r.height/2)+'px';const a=Math.random()*Math.PI*2,d=60+Math.random()*80;s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');host.appendChild(s);setTimeout(()=>s.remove(),900)}}
 function mastery(q,ok){const s=q.s;if(!q.cur||q.retry||P.fin[s]||q.st!==P.st[s])return;const st=q.st;
