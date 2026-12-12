@@ -81,6 +81,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 .scene.f5{background:linear-gradient(#2e2843,#4a4060 62%,#6b5a6e 62%,#4a3d4e)}.scene.f5 .sun,.scene.f5 .cl{display:none}
 .scene.f6{background:linear-gradient(#cfe2ff,#f2f7ff 62%,#ffffff 62%,#dfe8f7)}
 .scene.f7{background:linear-gradient(#ffd98a,#fff0c4 62%,#f0c46a 62%,#d8a640)}
+.scene.f9{background:linear-gradient(#e9e2c8,#fbf6e4 62%,#d8c48a 62%,#b99a5a)}
+.scene.f10{background:linear-gradient(#bfe9ff,#eaf9ff 62%,#7fd0e8 62%,#4fa8c8)}
+.scene.f11{background:linear-gradient(#efe3cf,#fbf4e6 62%,#b99a74 62%,#8a6a4a)}
+.scene.f12{background:linear-gradient(#ff9a6b,#ffd2b0 62%,#7a4a3a 62%,#4a2a20)}
+.scene.f13{background:linear-gradient(#1d1a4a,#3d3a8e 62%,#3d3a6e 62%,#2a274e)}
+.scene.f14{background:linear-gradient(#2f6f9f,#7fc0e0 62%,#1f4f7a 62%,#163a5c)}
+.scene.f15{background:linear-gradient(#2a1f3d,#4a3f78 62%,#3a2f5e 62%,#1d1830)}
 .scene.f8{background:linear-gradient(#7d6bd6,#c9b8ff 62%,#7a6aa8 62%,#5d4f8a)}.scene.f8 .sun{background:radial-gradient(circle,#fffbe0,#fff0a8 60%,transparent 62%)}
 .scene .bgart{pointer-events:none}
 @media(max-width:820px){.mapw{grid-template-columns:minmax(0,1fr)}}
@@ -168,6 +175,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 .qbox{text-align:center;padding:16px}
 .qt{font-size:clamp(26px,3.4vw,36px);font-weight:900;line-height:1.25;margin:0 0 10px}
 .qt.wq{font-size:clamp(22px,2.7vw,30px);line-height:1.5}
+.qt.wq2{font-size:clamp(20px,2.4vw,27px);line-height:1.45}
+.mxw{font-size:1.1em;margin-right:3px;vertical-align:middle}
 .qt.math{font-size:clamp(46px,6vw,68px);letter-spacing:.04em;white-space:nowrap}
 .qt.math.long{font-size:clamp(34px,4.4vw,52px);letter-spacing:0}
 .kata.roma{font-family:system-ui,sans-serif;font-size:clamp(54px,8vw,90px);letter-spacing:.06em}
@@ -636,10 +645,17 @@ const AREAS=[
  {n:'くくの どうくつ',s:'九九の洞窟',boss:'どうくつ どらごん',bs:'洞窟ドラゴン',em:'とびらの あんごう',ek:'かんじの せきひ',d:'くくの あんごうで とびらが ひらく どうくつ',x:650,y:140,mn:['こうもっち','いわごろん','がおっち']},
  {n:'こおりの ゆきやま',s:'氷の雪山',boss:'ゆきの じょおう',bs:'雪の女王',em:'ながさと かさの はし',ek:'はんたいことばの ゆきだるま',d:'さむい やまの うえ。ゆきだるまが まっている',x:840,y:140,mn:['ゆきぽん','こおりん','ふわもこ']},
  {n:'さばくの ぴらみっど',s:'砂漠のピラミッド',boss:'みいらの おうさま',bs:'ミイラの王さま',em:'わりざんの たから',ek:'かんじの こもんじょ',d:'すなの なかに たつ ふしぎな ぴらみっど',x:700,y:450,mn:['とげまる','さばくん','ちくちく']},
- {n:'そらの おしろ',s:'空のお城',boss:'だいまおう',bs:'大魔王',em:'おもさと ぶんすう',ek:'ろーまじの じゅもん',d:'くもの うえに うかぶ さいごの おしろ',x:890,y:330,mn:['もんばん','よろいん','かげまる']}];
+ {n:'そらの おしろ',s:'空のお城',boss:'だいまおう',bs:'大魔王',em:'おもさと ぶんすう',ek:'ろーまじの じゅもん',d:'くもの うえに うかぶ さいごの おしろ',x:890,y:330,mn:['もんばん','よろいん','かげまる']},
+ {n:'かぜの こうや',s:'風の荒野',boss:'あらしの ぐりふぉん',bs:'嵐のグリフォン',em:'ひつじを かぞえる',ek:'いしの ひょうしき',d:'うみを わたった さきの、つよい かぜが ふく あれの',x:130,y:470,mn:['つむじん','すなぼうず','たんぶるん']},
+ {n:'すいしょうの みずうみ',s:'水晶の湖',boss:'すいしょうの まじょ',bs:'水晶の魔女',em:'すいしょうの おもさ',ek:'みずうみの ことば',d:'すいしょうが きらきら ひかる しずかな みずうみ',x:330,y:420,mn:['みずたまん','きらりん','かっぱっぱ']},
+ {n:'こだいの としょかん',s:'古代の図書館',boss:'ちしきの すふぃんくす',bs:'知識のスフィンクス',em:'ほんだなの けいさん',ek:'ふるい ことわざ',d:'むかしの ほんが ねむる おおきな としょかん',x:200,y:240,mn:['ほんのむし','もじもじ','ふるまきもん']},
+ {n:'かざんの かじば',s:'火山の鍛冶場',boss:'ほのおの きょじん',bs:'炎の巨人',em:'けんの ながさ',ek:'けいごの てがみ',d:'ぐつぐつ にえる かざんと、かじやの まち',x:420,y:140,mn:['ほのおん','まぐまる','てっこつん']},
+ {n:'ほしみの とう',s:'星見の塔',boss:'ほしよみの せんにん',bs:'星読みの仙人',em:'ほしの わりあい',ek:'ほしの なまえ',d:'よぞらに いちばん ちかい たかい とう',x:600,y:280,mn:['ほしぴょん','ゆめくらげ','つきまる']},
+ {n:'かいていの しんでん',s:'海底神殿',boss:'しんかいの くらーけん',bs:'深海のクラーケン',em:'しんでんの とびら',ek:'よじじゅくごの いし',d:'うみの そこに しずむ ふしぎな しんでん',x:720,y:470,mn:['たこぴん','うみへびー','しんじゅん']},
+ {n:'やみの おうきゅう',s:'闇の王宮',boss:'やみの こうてい',bs:'闇の皇帝',em:'まほうじんの あんごう',ek:'やみの ことば',d:'だい2ぶ さいごの、くらやみに つつまれた おうきゅう',x:870,y:230,mn:['やみかげ','くろよろい','まどうし']}];
 const newP=i=>({name:i?'ふたりめ':'ひとりめ',color:null,lv:1,exp:0,coins:0,str:0,int:0,spd:0,st:{m:1,k:1,r:1,h:1},gg:{m:0,k:0,r:0,h:0},hh:{m:[],k:[],r:[],h:[]},fin:{m:0,k:0,r:0,h:0},start:{m:1,k:1,r:1,h:1},hint:{m:0,k:0,r:0,h:0},kset:{},tested:false,hatched:false,tc:0,owned:{},eq:{},shards:0,free:0,rest:1,restWeek:weekNum(today()),streak:0,best:0,lastPlay:null,days:{},stumble:{},minutes:15,stamps:0,ar:AREAS.map(()=>({p:[0,0,0,0,0,0],x:{}})),sq:{act:{},done:{}},cal:{ym:'',d:{},got:{}},zk:{},zr:{},sp:0,wl:{},med:0,spu:{}});
 let DB={v:2,ps:[newP(0),newP(1)],voice:true,sound:true,vname:'',rate:1,bgm:true,sfxVol:.8,bgmVol:.4,voiceVol:1};
-function load(){try{const s=localStorage.getItem(KEY);if(s){const d=JSON.parse(s);if(d&&d.ps&&d.ps.length===2){d.ps=d.ps.map((p,i)=>Object.assign(newP(i),p));DB=Object.assign(DB,d)}}
+function load(){try{const s=localStorage.getItem(KEY);if(s){const d=JSON.parse(s);if(d&&d.ps&&d.ps.length===2){d.ps=d.ps.map((p,i)=>arFix(Object.assign(newP(i),p)));DB=Object.assign(DB,d)}}
   else{const o=JSON.parse(localStorage.getItem('manabi-bouken-v1')||'null');if(o){['voice','sound','vname','rate'].forEach(k=>{if(o[k]!==undefined)DB[k]=o[k]});(o.ps||[]).forEach((p,i)=>{if(DB.ps[i]&&p&&p.name&&!/^[57]さい$/.test(p.name))DB.ps[i].name=String(p.name).slice(0,8)})}}}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
 const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
@@ -962,11 +978,11 @@ function vvNum(n,c){const o=[],T=n-n%1000,H=n%1000-n%100,R=n%100;
 function vvTok(t){const o=[];const re=/\d+(?:\.\d+)?/g;let m,last=0;
  while(m=re.exec(t)){if(m.index>last)o.push(t.slice(last,m.index));let c='',j=m.index+m[0].length;
   for(const x of VVCT){if(t.startsWith(x,j)){c=x;break}}
-  if(m[0].indexOf('.')>=0)o.push(m[0]+c);else{const n=+m[0];if(n>9999||m[0].length>1&&m[0][0]==='0')o.push(m[0]+c);else o.push(...vvNum(n,c))}
+  if(m[0].indexOf('.')>=0){const ip=m[0].split('.')[0];if(+ip>=1&&+ip<=9999&&!(VV.idx&&VV.idx.t[m[0]+c])){o.push(...vvNum(+ip,''));o.push(m[0].slice(ip.length)+c)}else o.push(m[0]+c)}else{const n=+m[0];if(n>9999||m[0].length>1&&m[0][0]==='0')o.push(m[0]+c);else o.push(...vvNum(n,c))}
   last=j+c.length;re.lastIndex=last}
  if(last<t.length)o.push(t.slice(last));
  /* 数のすぐ後の短い助詞（が・と・は・で・に・を・、）は数にくっつける */
- const r=[];for(const k of o){const p=r.length?r[r.length-1]:'';if(/^\d/.test(p)&&/^(?:[がとはでにを][、？]?|、)$/.test(k))r[r.length-1]=p+k;else r.push(k)}return r}
+ const r=[];for(const k of o){const p=r.length?r[r.length-1]:'';if(/^[\d.]/.test(p)&&/^(?:[がとはでにを][、？]?|、)$/.test(k))r[r.length-1]=p+k;else r.push(k)}return r}
 const vvOn=()=>!DB.vvOff;
 function vvKeys(t){if(!VV.idx)return null;const k=nsay(String(t));if(VV.idx.t[k])return [k];if(!/\d/.test(k))return null;
  const ks=[];for(const x of vvTok(k)){const p=ks.length?ks[ks.length-1]:'';
@@ -1314,7 +1330,7 @@ function genK0(st,hint){const r=Math.random();
 const SUBX=['r','h'],ALLS=['m','k','r','h'],MAXX=9;
 Object.assign(SUBN,{r:'りか',h:'しゃかい'});Object.assign(SUBK,{r:'理科',h:'社会'});
 const isX=s=>s==='r'||s==='h';
-const maxOf=s=>isW(s)?MAXW[s]:isX(s)?MAXX:MAXST;
+const maxOf=(s,p)=>{p=p||P;return isW(s)?MAXW[s]:isX(s)?(p2On(p)?16:MAXX):(p2On(p)?32:MAXST)};
 const gN=(s,st)=>isW(s)?(s==='f'?10:ekO(st)<=3?10:ekO(st)<=6?15:20):isX(s)?(st<=3?10:st<=5?20:30):gNeed(st);
 const hwOf=(s,st)=>isW(s)?(s==='f'||ekO(st)<=3?10:20):isX(s)&&st<=3?10:20;
 const xNm=t=>{const i=t.indexOf('|');return i>0?t.slice(i+1):t};
@@ -1716,7 +1732,7 @@ Object.assign(TYPEN,{r1naki:'なきごえ',r1body:'からだ',r1leg:'あしの�
 /* ならび：さ・こ・さ・こ・（りか/しゃかい） */
 const seqS=o=>o%5===4?(Math.floor(o/5)%2?'h':'r'):(o%2?'k':'m');
 function migX(p){if(!p)return;['st','gg','hh','fin','start','hint'].forEach(k=>{if(!p[k]||typeof p[k]!=='object')p[k]={}});
- SUBX.forEach(s=>{if(typeof p.st[s]!=='number'||p.st[s]<1||p.st[s]>MAXX){const t=p.tested?Math.min(MAXX,topArea(p)+1):1;p.st[s]=t;p.start[s]=t;p.gg[s]=0;p.hh[s]=[];p.fin[s]=0;p.hint[s]=0}
+ SUBX.forEach(s=>{if(typeof p.st[s]!=='number'||p.st[s]<1||p.st[s]>(p2On(p)?16:MAXX)){const t=p.tested?Math.min(MAXX,topArea(p)+1):1;p.st[s]=t;p.start[s]=t;p.gg[s]=0;p.hh[s]=[];p.fin[s]=0;p.hint[s]=0}
   if(typeof p.gg[s]!=='number')p.gg[s]=0;if(!Array.isArray(p.hh[s]))p.hh[s]=[];if(typeof p.fin[s]!=='number')p.fin[s]=0;if(typeof p.start[s]!=='number')p.start[s]=p.st[s];if(typeof p.hint[s]!=='number')p.hint[s]=0});
  if(Array.isArray(p.ar))p.ar.forEach(a=>{if(a&&(!a.x||typeof a.x!=='object'))a.x={}})}
 /* しらべもの（えりあの りか・しゃかい） */
@@ -1729,7 +1745,7 @@ async function xptOpen(s){const p=P,a=mapA,ar=p.ar[a],x=ar.x||(ar.x={}),st=xStag
  const v=await ov(`<div style="max-width:150px;margin:0 auto">${labArt(s)}</div><h2>${s==='r'?'りかの はっけん':'しゃかいの たんけん'}</h2><p>${SUBN[s]}の もんだいを 5もん。<br>${x[s]?'なんかいでも ちょうせん できるよ。':'はじめて くりあ すると こいん 15まい と かけら 1こ。'}<br><span class="small">だんかい ${st}「${STN[s][st-1]}」${p.st[s]>a+1||p.fin[s]?'（ふくしゅう）':''}</span></p>`,[{t:'ちょうせん',c:'go',v:1},{t:'やめておく'}]);
  if(v)startBattle({a,kind:'lab',subj:s})}
 
-function gen(s,st,hint){if(isW(s)){const q=genW(s,st,hint);q.s=s;q.subj=s==='e'?'eng':'flag';q.st=st;q.glow=!!hint;return q}if(isX(s)){const q=genX(s,st,hint);q.s=s;q.subj=s==='r'?'sci':'soc';q.st=st;q.glow=!!hint;return q}const q=s==='m'?genM(st,hint):genK(st,hint);q.s=s;q.subj=s==='m'?'math':'kana';q.st=st;if(s==='m'&&st>=11&&typeof q.ans==='number'&&!q.keep){q.num=1;q.choices=[]}q.glow=!!hint&&!q.num;return q}
+function gen(s,st,hint){if(p2Need(s,st)){const q0=p2Gen(s,st,hint);if(q0)return q0;st=isX(s)?MAXX:MAXST}if(isW(s)){const q=genW(s,st,hint);q.s=s;q.subj=s==='e'?'eng':'flag';q.st=st;q.glow=!!hint;return q}if(isX(s)){const q=genX(s,st,hint);q.s=s;q.subj=s==='r'?'sci':'soc';q.st=st;q.glow=!!hint;return q}const q=s==='m'?genM(st,hint):genK(st,hint);q.s=s;q.subj=s==='m'?'math':'kana';q.st=st;if(s==='m'&&st>=11&&typeof q.ans==='number'&&!q.keep){q.num=1;q.choices=[]}q.glow=!!hint&&!q.num;return q}
 
 /* えいたんご と こっき の データ（自動で つくる: tools/build_data.py） */
 /* 国旗の絵: flag-icons (https://github.com/lipis/flag-icons) MIT License, Copyright (c) 2013 Panayiotis Lipiridis。パスの桁を丸めて小さくしたもの */
@@ -1859,7 +1875,7 @@ R.battle=()=>{const q=B.q;if(!q)return;const ar=AREAS[B.a];
   <div class="btl"><div>${sceneOpen(P,'arena',B.kind==='test'?0:B.bg!==undefined?B.bg:B.a)}<div class="hp"><span>${B.name}</span><div class="xp"><i id="hpb" style="width:${B.hp/B.max*100}%"></i></div></div>
   <div class="fight"><div id="me">${avatarSVG(P)}</div><div class="mon${B.kind==='boss'||B.kind==='sib'?' boss':''}${B.kind==='event'?' gold':''}" id="mon">${foeArt()}</div></div></div></div>
   <div class="qp"><div class="dots">${Array.from({length:B.n},(_,k)=>`<i class="${k<B.i?(B.res[k]?'ok':'ng'):k===B.i?'now':''}"></i>`).join('')}</div>${spBar()}
-  <div class="card qbox"><p class="qt${q.math?' math':''}${q.math&&q.prompt.length>11?' long':''}${q.wq?' wq':''}">${q.prompt}</p>${q.pic||''}</div>
+  <div class="card qbox"><p class="qt${q.math?' math':''}${q.math&&q.prompt.length>11?' long':''}${q.wq?' wq':''}${!q.math&&String(q.prompt).replace(/<[^>]*>/g,'').length>34?' wq2':''}">${q.prompt}</p>${q.pic||''}</div>
   ${pad}
   <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><button class="btn sm" data-act="again">${ico('speaker',26)} もういちど きく</button><div class="msg" id="msg"></div></div></div></div>`;
   if(q.glow)setTimeout(()=>{if(!B||B.q!==q||B.lock)return;const k=q.choices.findIndex(c=>c.val===q.ans);const b=document.querySelectorAll('.ch')[k];if(b)b.classList.add('glow')},3000)};
@@ -1902,7 +1918,7 @@ function endTest(){const f0=formOf(P);SUBJ.forEach(s=>{const t=B.tp[s];P.start[s
 function endBattle(){if(B.co){endCoop();return}const d=day();d.sets++;
   if(B.kind==='test'){endTest();calStamp(P,B.msgs)}
   else{const ar=P.ar[B.a];
-    if(B.pt!==undefined&&!ar.p[B.pt]){ar.p[B.pt]=1;if(B.kind==='chest')B.rw={c:10};else if(B.kind==='riddle')B.rw={c:15,s:1};else if(B.kind==='boss'){B.rw={c:50,it:'bg'+B.a};B.msgs.push('boss','kst:'+(B.a+1));if(B.a===8&&formOf(P)===5&&!B.forms.includes(5))B.forms.push(5)}
+    if(B.pt!==undefined&&!ar.p[B.pt]){ar.p[B.pt]=1;if(B.kind==='chest')B.rw={c:10};else if(B.kind==='riddle')B.rw={c:15,s:1};else if(B.kind==='boss'){B.rw={c:50,it:'bg'+B.a};B.msgs.push('boss','kst:'+(B.a+1));if(B.a===8&&formOf(P)===5&&!B.forms.includes(5))B.forms.push(5);if(B.a===8&&p2Open(P))B.msgs.push('p2open')}
       if(B.rw){giveR(B.rw);if(B.rw.it)P.owned[B.rw.it]=1}}
     if(B.kind==='lab'){const x=ar.x||(ar.x={});if(!x[B.subj]&&B.res.filter(Boolean).length>=3){x[B.subj]=1;B.rw={c:15,s:1};giveR(B.rw)}}
     exEnd(d)}
@@ -1930,7 +1946,7 @@ async function celebrate(){if(!B)return;
   for(const m of B.msgs){if(await xoRun(m))continue;
     if(m.startsWith('sq:')){const Q=SQK[m.slice(3)];if(Q){SFX.up();say('お願い達成！'+Q.ws+'に、報告しよう！');await ov(`${giverSVG(Q)}<h2>おねがい たっせい！</h2><p>${AREAS[Q.a].n}の ${Q.who}に ほうこく しよう。</p>`,[{t:'わかった',c:'sun'}])}}
     if(m.startsWith('sqs:')){const Q=SQK[m.slice(4)],a=Q&&sqs(P).act[Q.id];if(Q&&a){const stp=Q.steps[a.step];SFX.pop();say(AREAS[stp.a].s+'へ、届けに行こう！');await ov(`${giverSVG(Q)}<h2>つぎは ${AREAS[stp.a].n}へ！</h2><p>${Q.who}の おとどけもの。<br>${goalText(Q,stp,a.gs[a.step])}</p>`,[{t:'わかった',c:'sun'}])}}
-    if(m==='boss'){const last=B.a===AREAS.length-1;SFX.fanfare();say(last?'大魔王をやっつけた！大冒険、クリア！':AREAS[B.a].bs+'をやっつけた！');await ov(`<div class="burst">${itemIcon('bg'+B.a)}</div><h2>${last?'だいぼうけん くりあ！':AREAS[B.a].boss+'を たおした！'}</h2><p>ごほうびは <b>こいん 50まい</b> と <b>「${IT['bg'+B.a].n}」</b>。<br>きせかえで つけられるよ。${last?'<br>さいごの まおうを たおしたよ。すごい！':''}</p>`,[{t:'やったー！',c:'go'}])}
+    if(m==='boss'){const fin2=B.a===AREAS.length-1,last=B.a===8||fin2;SFX.fanfare();say(last?(fin2?'闇の皇帝をやっつけた！第2部、クリア！':'大魔王をやっつけた！大冒険、クリア！'):AREAS[B.a].bs+'をやっつけた！');await ov(`<div class="burst">${itemIcon('bg'+B.a)}</div><h2>${last?(fin2?'だい2ぶ くりあ！':'だいぼうけん くりあ！'):AREAS[B.a].boss+'を たおした！'}</h2><p>ごほうびは <b>こいん 50まい</b> と <b>「${IT['bg'+B.a].n}」</b>。<br>きせかえで つけられるよ。${last?(fin2?'<br>やみの こうていを たおしたよ。ほんとうの ゆうしゃだ！':'<br>さいごの まおうを たおしたよ。すごい！'):''}</p>`,[{t:'やったー！',c:'go'}])}
     if(m==='rest')await ov(`<h2>おやすみちけっと</h2>${ico('ticket',90)}<p>おやすみ した ひの ぶん、ちけっとを つかったよ。れんぞく きろくは つづいて いるよ！</p>`,[{t:'わかった',c:'ok'}]);
     if(m==='okaeri')await ov(`<div class="burst">${avatarSVG(P)}</div><h2>ひさしぶり！ まってたよ</h2><p>きょうは けいけんちが 2ばい！</p>`,[{t:'やったー',c:'ok'}]);
     if(m==='badge'){await ov(`<div class="burst">${itemIcon('badge')}</div><h2>すたんぷ かーど かんせい！</h2><p>7にち れんぞくの ごほうび「ほしの ばっじ」を もらったよ。</p>`,[{t:'つける',c:'ok',v:1},{t:'あとで'}]).then(v=>{if(v){P.eq.badge='badge';save()}})}}
@@ -1991,8 +2007,8 @@ function mapDeco(){return `<g opacity=".95">
  <ellipse cx="700" cy="460" rx="120" ry="66" fill="#f3d48a"/><path d="M610 470q30-14 60 0M740 490q30-14 60 0" stroke="#e0b060" stroke-width="4" fill="none"/>
  ${cloudS(890,300,2.6,'#ffffffcc')}
  ${tree(80,330,1.2)}${tree(470,520,1.2)}${tree(560,250,1.1)}${tree(240,180,1.1)}</g>`}
-function mapSVG(p){const ta=topArea(p);let path='';for(let i=0;i<AREAS.length-1;i++){const a=AREAS[i],b=AREAS[i+1];path+=`<path d="M${a.x} ${a.y}Q${(a.x+b.x)/2+(i%2?30:-30)} ${(a.y+b.y)/2+(i%2?-30:30)} ${b.x} ${b.y}" stroke="${i<ta?'#ffcf3a':'rgba(255,255,255,.75)'}" stroke-width="9" stroke-dasharray="4 16" stroke-linecap="round" fill="none"/>`}
- const nd=AREAS.map((f,i)=>{const lock=!areaOpen(p,i),beat=p.ar[i].p[5],cur=i===ta,qb=sqBadge(p,i);return `<g data-act="area" data-v="${i}" style="cursor:pointer" transform="translate(${f.x},${f.y})"><g class="${cur?'bob':''}">${fieldIcon(i,lock)}</g>
+function mapSVG(p){const ta=topArea(p);let path='';for(let i=0;i<8;i++){const a=AREAS[i],b=AREAS[i+1];path+=`<path d="M${a.x} ${a.y}Q${(a.x+b.x)/2+(i%2?30:-30)} ${(a.y+b.y)/2+(i%2?-30:30)} ${b.x} ${b.y}" stroke="${i<ta?'#ffcf3a':'rgba(255,255,255,.75)'}" stroke-width="9" stroke-dasharray="4 16" stroke-linecap="round" fill="none"/>`}
+ const nd=AREAS.slice(0,9).map((f,i)=>{const lock=!areaOpen(p,i),beat=p.ar[i].p[5],cur=i===ta,qb=sqBadge(p,i);return `<g data-act="area" data-v="${i}" style="cursor:pointer" transform="translate(${f.x},${f.y})"><g class="${cur?'bob':''}">${fieldIcon(i,lock)}</g>
   ${lock?'<g transform="translate(0,-4)"><rect x="-14" y="-6" width="28" height="22" rx="5" fill="#8d8aa3"/><path d="M-8 -6v-8a8 8 0 0 1 16 0v8" stroke="#8d8aa3" stroke-width="5" fill="none"/></g>':''}
   ${beat?'<g transform="translate(44,-34)"><circle r="16" fill="#ffcf3a" stroke="#d89b00" stroke-width="3"/><path d="M-7 0l5 5 9-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></g>':''}
   ${!lock&&qb?`<g transform="translate(-44,-34)"><circle r="15" fill="${qb==='★'?'#ffcf3a':'#fff'}" stroke="#d89b00" stroke-width="3"/><text y="7" text-anchor="middle" font-size="20" font-weight="900" fill="#2b2350">${qb}</text></g>`:''}
@@ -2004,14 +2020,14 @@ function mapSVG(p){const ta=topArea(p);let path='';for(let i=0;i<AREAS.length-1;
   <path d="M90 530Q20 400 80 260Q110 110 260 100Q380 40 520 80Q640 40 760 60Q950 80 960 250Q990 420 920 520Q830 590 640 560Q520 600 380 570Q220 600 90 530z" fill="#cdeea0" stroke="#f3e3a8" stroke-width="18" stroke-linejoin="round"/>${mapDeco()}
   ${path}${nd}
   <g transform="translate(70,60)"><circle r="34" fill="#fff" opacity=".85"/><path d="M0 -26L6 0L0 26L-6 0z" fill="#ff5b5b"/><text y="-30" text-anchor="middle" font-size="16" font-weight="900" fill="#2b2350">N</text></g></svg>`}
-function learnCard(p){return `<div class="card"><h3>いまの だんかい</h3>${ALLS.map(s=>{const st=p.st[s],g=p.gg[s],n=gN(s,st),kj=s==='k'&&KJL[st]&&!p.fin[s];return `<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-weight:900"><span>${SUBN[s]}</span><span>${p.fin[s]?'ぜんぶ くりあ！':`だんかい ${st}/${maxOf(s)}`}</span></div><div class="xp gg"><i style="width:${p.fin[s]?100:g/n*100}%"></i></div>${kj?`<div class="small">かんじ ${kjN(p,st)}/${KJL[st].length}</div>`:''}</div>`}).join('')}<p class="small" style="margin:0">げーじが いっぱいに なって、たくさん せいかい すると だんかい くりあ！</p></div>`}
+function learnCard(p){return `<div class="card"><h3>いまの だんかい</h3>${ALLS.map(s=>{const st=p.st[s],g=p.gg[s],n=gN(s,st),kj=s==='k'&&KJL[st]&&!p.fin[s];return `<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-weight:900"><span>${SUBN[s]}</span><span>${p.fin[s]?'ぜんぶ くりあ！':`だんかい ${st}/${maxOf(s,p)}`}</span></div><div class="xp gg"><i style="width:${p.fin[s]?100:g/n*100}%"></i></div>${kj?`<div class="small">かんじ ${kjN(p,st)}/${KJL[st].length}</div>`:''}</div>`}).join('')}<p class="small" style="margin:0">げーじが いっぱいに なって、たくさん せいかい すると だんかい くりあ！</p></div>`}
 let mapA=0;const mapSaid={};
-R.map=()=>{const p=P,d=day(p),left=Math.max(0,Math.ceil((limitSec(p)-d.secs)/60)),ta=topArea(p),ar=AREAS[ta];
+R.map=()=>{const p=P,d=day(p),left=Math.max(0,Math.ceil((limitSec(p)-d.secs)/60)),ta=mapTop(p),ar=AREAS[ta];
  $('#map').innerHTML=`<div class="bar"><button class="btn sm" data-act="home">← おうち</button><span class="chip">たいりくの ちず</span>${qbChip(p)}<span class="sp"></span><span class="chip">${ico('clock')}${bonusOn(p)?`のこり ${left}ふん`:'また あした'}</span><span class="chip">${ico('coin')}${p.coins}</span></div>
  <div class="mapw"><div class="card" style="padding:10px">${mapSVG(p)}</div>
  <div class="side"><div class="card"><h3 style="font-size:24px;margin:0 0 4px">${ar.n}</h3><p class="small" style="margin:0 0 10px">${ar.d}</p><button class="btn go big" style="width:100%" data-act="area" data-v="${ta}">はいる</button></div>
  ${learnCard(p)}
- <div class="card small" style="line-height:1.7">ばしょを おすと はいれるよ。<br>だんかいが すすむと あたらしい えりあが ひらくよ（ひらいた ${openN(p)}/${AREAS.length}）。</div></div></div>`};
+ <div class="card small" style="line-height:1.7">ばしょを おすと はいれるよ。<br>だんかいが すすむと あたらしい えりあが ひらくよ（ひらいた ${openN(p)}/${p2On(p)?AREAS.length:9}）。</div></div></div>`};
 function giverInner(Q){return `<ellipse cx="0" cy="34" rx="22" ry="5" fill="rgba(0,0,0,.14)"/><path d="M-20 34Q-20 6 0 4Q20 6 20 34z" fill="${Q.col}"/><circle cx="0" cy="-10" r="18" fill="#ffe0bd" stroke="#e8b98f" stroke-width="2"/><circle cx="-6" cy="-10" r="2.6" fill="#2b2350"/><circle cx="6" cy="-10" r="2.6" fill="#2b2350"/><path d="M-5 -2q5 4 10 0" stroke="#2b2350" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M-19 -16Q-17 -32 0 -32Q17 -32 19 -16Q9 -22 0 -21Q-9 -22 -19 -16z" fill="${Q.col}"/>`}
 function giverSVG(Q){return `<svg viewBox="-40 -42 80 84" width="140">${giverInner(Q)}</svg>`}
 function areaSVG(p,a){const [sky,gr]=ACOL[a],r=p.ar[a].p,bo=bossOpen(p,a);let path='M'+PATHO.map(x=>x.join(' ')).join(' L');
@@ -2177,11 +2193,11 @@ const pctOf=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length*100)+'%':'-';
 R.parent=()=>{DB.ps.forEach(migW);const p=DB.ps[parTab],t=today(),d=p.days[t]||{n:0,c:0,secs:0};
   const rows=Array.from({length:7},(_,i)=>{const k=offDay(t,-i),x=p.days[k];const md=k.slice(5).replace('-','/');return x?`<tr><td>${md}</td><td>${x.n}</td><td>${x.n?Math.round(x.c/x.n*100)+'%':'-'}</td><td>${Math.round(x.secs/60)}分</td><td>${x.sets}</td></tr>`:`<tr><td>${md}</td><td>0</td><td>-</td><td>0分</td><td>0</td></tr>`}).join('');
   const st=Object.entries(p.stumble).sort((a,b)=>b[1].n-a[1].n);
-  const sub=ALLS.concat(SUBW).map(s=>{const x=p.st[s],kj=s==='k'&&KJL[x]?`${kjN(p,x)}/${KJL[x].length}字`:'-';return `<tr><td>${SUBK[s]}</td><td>${p.fin[s]?'全段階クリア':`${x}/${maxOf(s)}`}</td><td style="text-align:left;white-space:normal">${STN[s][x-1]}</td><td>${p.fin[s]?'-':`${p.gg[s]}/${gN(s,x)}`}</td><td>${pctOf(p.hh[s])}（${p.hh[s].length}問）</td><td>${kj}</td></tr>`}).join('');
+  const sub=ALLS.concat(SUBW).map(s=>{const x=p.st[s],kj=s==='k'&&KJL[x]?`${kjN(p,x)}/${KJL[x].length}字`:'-';return `<tr><td>${SUBK[s]}</td><td>${p.fin[s]?'全段階クリア':`${x}/${maxOf(s,p)}`}</td><td style="text-align:left;white-space:normal">${STN[s][x-1]}</td><td>${p.fin[s]?'-':`${p.gg[s]}/${gN(s,x)}`}</td><td>${pctOf(p.hh[s])}（${p.hh[s].length}問）</td><td>${kj}</td></tr>`}).join('');
   const clr=clearedN(p),tot=totalN(p),beat=p.ar.filter(a=>a.p[5]).length,flags=p.ar.reduce((a,x)=>a+x.p.filter(Boolean).length,0);
   $('#parent').innerHTML=`<div class="bar"><button class="btn sm" data-act="sel">← 子どもの画面へ</button><span class="sp"></span>${DB.ps.map((x,i)=>`<button class="btn sm ${i===parTab?'pur':''}" data-act="ptab" data-v="${i}">${esc(x.name)}</button>`).join('')}</div>
   <div class="pgrid par"><div class="card"><h2>${esc(p.name)}</h2><p class="small" style="margin:0">Lv ${p.lv}・${formName(p)}（クリアした段階 ${clr}/${tot}）・はじめのテスト：${p.tested?`済み（開始 算数${p.start.m}・国語${p.start.k}）`:'まだ'}</p>
-  <p class="small" style="margin:2px 0 0">地図：ひらいたエリア ${openN(p)}/${AREAS.length}・ボス ${beat}/${AREAS.length}・はた ${flags}/${AREAS.length*6}・サブクエスト ${Object.keys(sqs(p).done).length}/${SQ.length}</p>
+  <p class="small" style="margin:2px 0 0">地図：ひらいたエリア ${openN(p)}/${p2On(p)?AREAS.length:9}・ボス ${beat}/${p2On(p)?AREAS.length:9}・はた ${flags}/${(p2On(p)?AREAS.length:9)*6}・サブクエスト ${Object.keys(sqs(p).done).length}/${SQ.length}</p>
   <h3>段階と習熟ゲージ</h3><table><thead><tr><th>教科</th><th>段階</th><th style="text-align:left">内容</th><th>ゲージ</th><th>直近の正答率</th><th>漢字</th></tr></thead><tbody>${sub}</tbody></table>
   <h3>今日</h3><div class="kv"><div><b>${d.n}</b>解答数</div><div><b>${d.n?Math.round(d.c/d.n*100)+'%':'-'}</b>正答率</div><div><b>${Math.floor(d.secs/60)}分</b>遊んだ時間</div></div>
   <h3>直近7日</h3><table><thead><tr><th>日付</th><th>解答数</th><th>正答率</th><th>時間</th><th>ぼうけん</th></tr></thead><tbody>${rows}</tbody></table>
@@ -2573,7 +2589,7 @@ $('#ov').addEventListener('click',e=>{const t=e.target.closest('[data-tr]');if(t
   const b=e.target.closest('[data-pad]');if(!b)return;SFX.pop();const k=b.dataset.pad;if(k==='けす')gateIn=gateIn.slice(0,-1);else if(k==='OK'){if(+gateIn===gateA){ovClose();show('parent');return}gateIn='';toast('ちがいます')}else if(gateIn.length<4)gateIn+=k;const pn=$('#pin');if(pn)pn.textContent=gateIn});
 document.addEventListener('pointerdown',()=>{lastAct=Date.now()},{passive:true});
 document.addEventListener('change',e=>{const s=e.target.closest('[data-set]');if(!s)return;const p=DB.ps[parTab],k=s.dataset.set;if(k==='minutes'){p.minutes=+s.value;const d=p.days[today()];if(d&&d.secs<p.minutes*60)d.limit=false}
-  if(k==='st_m'||k==='st_k'||k==='st_r'||k==='st_h'){const sb=k.slice(3);p.st[sb]=+s.value;p.gg[sb]=0;p.hh[sb]=[];p.fin[sb]=0;p.hint[sb]=0;p.start[sb]=Math.min(p.start[sb],p.st[sb]);p.tested=true;if(!p.hatched&&p.color)p.hatched=true}
+  if(k==='st_m'||k==='st_k'||k==='st_r'||k==='st_h'){const sb=k.slice(3);p.st[sb]=+s.value;p.gg[sb]=0;p.hh[sb]=[];p.fin[sb]=0;p.hint[sb]=0;if(p.st[sb]>(isX(sb)?MAXX:MAXST))p2Open(p);p.start[sb]=Math.min(p.start[sb],p.st[sb]);p.tested=true;if(!p.hatched&&p.color)p.hatched=true}
   if(k==='vname'){DB.vname=s.value;loadV();save();sayDev('この声で読むよ。',true);return}if(k==='rate'){DB.rate=+s.value;save();sayDev('この速さで読むよ。',true);return}if(k==='sfxVol'||k==='bgmVol'||k==='voiceVol'){DB[k]=+s.value;save();ac();applyVol();if(k==='sfxVol')SFX.ok();else if(k==='voiceVol')say('この大きさで読むよ。',true);else if(DB.bgm&&!bgm.on)bgmPlay(bgm.th||'home');return}save();R.parent()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){save();if(AC)AC.suspend().catch(()=>{})}else if(AC)AC.resume().catch(()=>{})});
 /* ---------- えいご と こっき：がめん・こえ（12-09） ---------- */
@@ -2720,7 +2736,7 @@ function kRoomSVG(p,o){o=o||{};const k=kMig(p),ro=!!o.ro;let s=`<svg viewBox="0 
  s+=kWall(k.wp,400,176)+`<rect y="170" width="400" height="8" fill="#c98a4b"/>`+kFloor(k.fp,178,400,82)+`<rect y="178" width="400" height="10" fill="rgba(0,0,0,.06)"/>`;
  /* ぼすの とろふぃーの たな */
  s+=`<g ${ro?'':'class="kslot" data-act="ktro"'}><rect x="118" y="96" width="164" height="9" rx="3" fill="#c98a4b" stroke="#8a5a2b" stroke-width="2"/><path d="M128 105l-4 10M272 105l4 10" stroke="#8a5a2b" stroke-width="3"/>`;
- for(let a=0;a<AREAS.length;a++){const x=124+a*17.5;s+=kBeat(p,a)?`<g transform="translate(${x},70)"><path d="M2 4h12v6a6 6 0 0 1-12 0z" fill="#ffcf3a" stroke="#d89b00" stroke-width="1.5"/><path d="M5 16h6v4H5zM3 20h10v6H3z" fill="#e0a400"/><svg x="2" y="-6" width="12" height="12" viewBox="0 0 200 200">${BOSSD[a]()}</svg></g>`:`<g transform="translate(${x},82)"><rect x="3" y="4" width="10" height="10" rx="3" fill="rgba(0,0,0,.08)"/></g>`}
+ if(p2On(p))s+=`<rect x="118" y="62" width="164" height="7" rx="3" fill="#c98a4b" stroke="#8a5a2b" stroke-width="2"/>`;for(let a=0;a<(p2On(p)?AREAS.length:9);a++){const x=124+(a%9)*17.5,yo=a>=9?-34:0;s+=kBeat(p,a)?`<g transform="translate(${x},${70+yo})"><path d="M2 4h12v6a6 6 0 0 1-12 0z" fill="#ffcf3a" stroke="#d89b00" stroke-width="1.5"/><path d="M5 16h6v4H5zM3 20h10v6H3z" fill="#e0a400"/><svg x="2" y="-6" width="12" height="12" viewBox="0 0 200 200">${BOSSD[a]()}</svg></g>`:`<g transform="translate(${x},${82+yo})"><rect x="3" y="4" width="10" height="10" rx="3" fill="rgba(0,0,0,.08)"/></g>`}
  s+=`</g>`;
  const one=(sl,front)=>{const d=KSLOT[sl],id=k.put[sl];if(!!front!==(sl==='sl'||sl==='sr'))return '';
   const py=d.t==='rug'?d.y+d.h-22:d.y+d.h/2;const inner=id?`<svg x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" viewBox="0 0 100 100">${KIT[id].d}</svg>`:(ro?'':`<g class="kplus"><rect x="${d.x+d.w/2-20}" y="${py-20}" width="40" height="40" rx="12" fill="rgba(255,255,255,.7)" stroke="#8a6cf0" stroke-width="3" stroke-dasharray="6 4"/><path d="M${d.x+d.w/2-9} ${py}h18M${d.x+d.w/2} ${py-9}v18" stroke="#8a6cf0" stroke-width="4" stroke-linecap="round"/></g>`);
@@ -2769,8 +2785,8 @@ Object.assign(A,{
  kvisit:()=>{const p=P,k=kMig(p),vis=kVisitor(p);if(!vis)return;
   if(k.vd!==today()){k.vd=today();p.coins+=5;save();SFX.coin();say(kZs(vis)+'が、遊びに来たよ！');ov(`<div class="burst" style="max-width:200px;margin:0 auto">${zkArt(vis)}</div><h2>${esc(vis.n)}が あそびに きたよ！</h2><p>おみやげに <b>こいん 5まい</b> もらったよ。<br>あしたは だれが くるかな？</p>`,[{t:'ありがとう！',c:'go'}]).then(()=>{if(SCR==='kichi')R.kichi()})}
   else{SFX.pop();say(kZs(vis)+'が、遊びに来たよ！');toast(`${vis.n}「また あしたも くるね！」`)}},
- ktro:()=>{const p=P,n=AREAS.filter((a,i)=>kBeat(p,i)).length;say(n?'倒したボスの、トロフィーだよ。':'ボスを倒すと、トロフィーがかざられるよ。');
-  ov(`<h2>ぼすの とろふぃー</h2><div class="kch" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr))">${AREAS.map((a,i)=>`<div style="text-align:center;font-size:13px;font-weight:700;${kBeat(p,i)?'':'filter:brightness(0);opacity:.25'}"><svg viewBox="0 0 200 200" style="width:70px;height:70px">${BOSSD[i]()}</svg><br>${kBeat(p,i)?a.boss:'？？？'}</div>`).join('')}</div><p class="small">${n}/${AREAS.length}たい たおしたよ</p>`,[{t:'おはなしを よむ',c:'pur',v:'b'},{t:'とじる',c:'ok'}]).then(v=>{if(v==='b')show('book')})},
+ ktro:()=>{const p=P,n=AREAS.filter((a,i)=>kBeat(p,i)).length,tn=p2On(p)?AREAS.length:9;say(n?'倒したボスの、トロフィーだよ。':'ボスを倒すと、トロフィーがかざられるよ。');
+  ov(`<h2>ぼすの とろふぃー</h2><div class="kch" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr))">${AREAS.slice(0,tn).map((a,i)=>`<div style="text-align:center;font-size:13px;font-weight:700;${kBeat(p,i)?'':'filter:brightness(0);opacity:.25'}"><svg viewBox="0 0 200 200" style="width:70px;height:70px">${BOSSD[i]()}</svg><br>${kBeat(p,i)?a.boss:'？？？'}</div>`).join('')}</div><p class="small">${n}/${tn}たい たおしたよ</p>`,[{t:'おはなしを よむ',c:'pur',v:'b'},{t:'とじる',c:'ok'}]).then(v=>{if(v==='b')show('book')})},
  ksib:()=>{const sib=DB.ps[DB.ps.indexOf(P)?0:1];if(!sib||!sib.color)return;kMig(sib);say('きょうだいの基地を、見に行こう！');
   ov(`<h2>${esc(sib.name)}の ひみつきち</h2>${kRoomSVG(sib,{ro:true})}<p class="small">${KRANK[kRankOf(kScore(sib))].n}・すてき ぽいんと ${kScore(sib)}</p>`,[{t:'もどる',c:'ok'}])}
 });
@@ -2887,14 +2903,14 @@ Object.assign(KINDN,{tower:'むげんの とう',uboss:'よるの ぼす'});Obje
 function ykMig(p){if(!p)return;['stars','srw','iro','irw','nk','yf'].forEach(k=>{if(!p[k]||typeof p[k]!=='object'||Array.isArray(p[k]))p[k]={}});
  if(!Array.isArray(p.pt))p.pt=[];p.pt=p.pt.filter(n=>p.nk[n]).slice(0,3);
  if(!p.tw||typeof p.tw!=='object')p.tw={best:0,rw:{}};if(!p.tw.rw)p.tw.rw={};if(typeof p.tw.best!=='number')p.tw.best=0;
- if(!Array.isArray(p.ura)||p.ura.length!==AREAS.length)p.ura=AREAS.map((_,i)=>({b:p.ura&&p.ura[i]&&p.ura[i].b?1:0}))}
+ if(!Array.isArray(p.ura)||p.ura.length!==9)p.ura=AREAS.slice(0,9).map((_,i)=>({b:p.ura&&p.ura[i]&&p.ura[i].b?1:0}))}
 DB.ps.forEach(ykMig);
 {const m0=mig;mig=function(p){m0(p);ykMig(p)}}
 /* ===== 1. ほし 3つ ===== */
 const STK=(a,k)=>a+'-'+k;
 const starN=(p,key)=>{const m=p.stars[key]||0;return (m&1)+(m>>1&1)+(m>>2&1)};
 const starTot=p=>Object.keys(p.stars).reduce((s,k)=>s+starN(p,k),0);
-const starMax=p=>AREAS.length*7*3+(uraOpen(p)?AREAS.length*2*3:0);
+const starMax=p=>(p2On(p)?AREAS.length:9)*7*3+(uraOpen(p)?9*2*3:0);
 const SRW=[[15,{c:30}],[30,{f:1}],[60,{s:5}],[100,{c:100}],[150,{f:2}],[200,{s:10}],[240,{c:200}]];
 function starRow(m,sz){sz=sz||26;return `<span class="ykst">${[0,1,2].map(i=>`<svg viewBox="0 0 40 40" width="${sz}" height="${sz}">${STARP(20,21,18,m>>i&1?'#ffcf3a':'#d9d4ea',m>>i&1?'#d89b00':'#b8b1d4')}</svg>`).join('')}</span>`}
 function starSvgRow(x,y,m,r){r=r||13;return [0,1,2].map(i=>STARP(x+(i-1)*r*2.1,y,r,m>>i&1?'#ffcf3a':'#ece8f7',m>>i&1?'#d89b00':'#b8b1d4')).join('')}
@@ -2953,12 +2969,12 @@ R.nakama=()=>{const p=P,all=Object.keys(p.nk);
  <div class="card"><h3>なかま ${all.length}たい</h3>${all.length?`<div class="zkg">${all.map(n=>card(n,p.pt.indexOf(n)>=0)).join('')}</div><p class="small">おすと、いっしょに いく なかまを いれかえられるよ。</p>`:'<p class="small">おなじ もんすたーを 3かい たおすと、なかまに なりたがるよ。いろちがいは 1かいで なかまに なるよ。</p>'}
  ${near?`<h3 class="zkh">もうすこしで なかま</h3><div style="display:flex;flex-wrap:wrap;gap:6px">${near}</div>`:''}</div>`};
 /* ===== 5. うらの せかい ===== */
-const uraOpen=p=>AREAS.every((_,a)=>p.ar[a].p[5]);
+const uraOpen=p=>AREAS.slice(0,9).every((_,a)=>p.ar[a].p[5]);
 const uraAreaOpen=(p,a)=>uraOpen(p)&&(a===0||!!p.ura[a-1].b);
 let URA=false,uA=0;
 const LAND='M90 530Q20 400 80 260Q110 110 260 100Q380 40 520 80Q640 40 760 60Q950 80 960 250Q990 420 920 520Q830 590 640 560Q520 600 380 570Q220 600 90 530z';
-function uraMapSVG(p){let path='';for(let i=0;i<AREAS.length-1;i++){const a=AREAS[i],b=AREAS[i+1];path+=`<path d="M${a.x} ${a.y}Q${(a.x+b.x)/2+(i%2?30:-30)} ${(a.y+b.y)/2+(i%2?-30:30)} ${b.x} ${b.y}" stroke="${p.ura[i].b?'#ffe27a':'rgba(255,255,255,.35)'}" stroke-width="9" stroke-dasharray="4 16" stroke-linecap="round" fill="none"/>`}
- const nd=AREAS.map((f,i)=>{const lock=!uraAreaOpen(p,i),beat=p.ura[i].b,st=starN(p,STK('u'+i,'adv'))+starN(p,STK('u'+i,'b'));
+function uraMapSVG(p){let path='';for(let i=0;i<8;i++){const a=AREAS[i],b=AREAS[i+1];path+=`<path d="M${a.x} ${a.y}Q${(a.x+b.x)/2+(i%2?30:-30)} ${(a.y+b.y)/2+(i%2?-30:30)} ${b.x} ${b.y}" stroke="${p.ura[i].b?'#ffe27a':'rgba(255,255,255,.35)'}" stroke-width="9" stroke-dasharray="4 16" stroke-linecap="round" fill="none"/>`}
+ const nd=AREAS.slice(0,9).map((f,i)=>{const lock=!uraAreaOpen(p,i),beat=p.ura[i].b,st=starN(p,STK('u'+i,'adv'))+starN(p,STK('u'+i,'b'));
   return `<g data-act="area" data-v="${i}" style="cursor:pointer" transform="translate(${f.x},${f.y})"><circle r="70" fill="#1d1830" opacity=".35"/><g class="${!lock&&!beat?'bob':''}" opacity="${lock?.45:1}">${fieldIcon(i,lock)}<ellipse rx="66" ry="46" fill="#1d1a3a" opacity=".32"/></g>
   ${lock?'<g transform="translate(0,-4)"><rect x="-14" y="-6" width="28" height="22" rx="5" fill="#8d8aa3"/><path d="M-8 -6v-8a8 8 0 0 1 16 0v8" stroke="#8d8aa3" stroke-width="5" fill="none"/></g>':''}
   ${beat?'<g transform="translate(44,-34)"><circle r="16" fill="#ffe27a" stroke="#d89b00" stroke-width="3"/><path d="M4 -9a10 10 0 1 0 6 16a8 8 0 1 1 -6 -16z" fill="#6247c9"/></g>':''}
@@ -3009,7 +3025,7 @@ function nkHop(){const w=$('#yknkb');if(!w)return;const els=w.querySelectorAll('
  starCalc();
  if(B.kind==='tower'){const f=B.tf;if(!B.tfail){const c=twCoin(f);p.coins+=c;B.coin+=c;B.twc=c;if(f>p.tw.best){B.twnew=p.tw.best>0||f>=1;p.tw.best=f}
    const r=twRw(f);if(r&&!p.tw.rw[f]&&p.tw.best>=f){p.tw.rw[f]=1;const g=giveR2(p,r);B.msgs.push(xo(`<div class="burst" style="max-width:200px;margin:0 auto">${towerSVG(p,f)}</div><h2>むげんの とう ${f}かい たっせい！</h2><p>きろくの ごほうびに <b>${rwText(g)}</b> を もらったよ。</p>`,[{t:'やったー！',c:'go'}],'塔のごほうび！','fanfare'))}}}
- if(B.kind==='uboss'){const win=B.res.filter(Boolean).length>=Math.ceil(B.n*.8);B.uwin=win;if(win){zkAdd(p,AREAS[B.a].boss,null);if(!p.ura[B.a].b){p.ura[B.a].b=1;B.rw={c:60,s:2};giveR(B.rw);const nx=B.a+1;B.msgs.push(xo(`<div class="burst" style="max-width:200px;margin:0 auto">${bossSVG(B.a)}</div><h2>${uboss(B.a)}を たおした！</h2><p>${nx<AREAS.length?`つぎは「よるの ${AREAS[nx].n}」へ いけるよ。`:'うらの せかいも ぜんぶ くりあ！ ほんとうの ゆうしゃだ！'}</p>`,[{t:'やったー！',c:'go'}],nx<AREAS.length?'次の夜のエリアが、ひらいたよ！':'裏の世界も、ぜんぶクリア！本当の勇者だ！','fanfare'))}}}
+ if(B.kind==='uboss'){const win=B.res.filter(Boolean).length>=Math.ceil(B.n*.8);B.uwin=win;if(win){zkAdd(p,AREAS[B.a].boss,null);if(!p.ura[B.a].b){p.ura[B.a].b=1;B.rw={c:60,s:2};giveR(B.rw);const nx=B.a+1;B.msgs.push(xo(`<div class="burst" style="max-width:200px;margin:0 auto">${bossSVG(B.a)}</div><h2>${uboss(B.a)}を たおした！</h2><p>${nx<9?`つぎは「よるの ${AREAS[nx].n}」へ いけるよ。`:'うらの せかいも ぜんぶ くりあ！ ほんとうの ゆうしゃだ！'}</p>`,[{t:'やったー！',c:'go'}],nx<9?'次の夜のエリアが、ひらいたよ！':'裏の世界も、ぜんぶクリア！本当の勇者だ！','fanfare'))}}}
  if(B.iro){const n=B.base,first=!p.iro[n];p.iro[n]=(p.iro[n]||0)+1;zkAdd(p,n,B.msgs);
   if(first){p.shards+=1;B.msgs.push(xo(`<div class="burst" style="max-width:200px;margin:0 auto">${iroSVG(n)}</div><h2>いろちがいを みつけた！</h2><p>「いろちがい ${n}」を ずかんに とうろく（${iroN(p)}/${ZK_M.length}）。<br>ごほうびに かけら 1こ。こいんも 2ばい！</p>`,[{t:'やったー',c:'ok'}],'色ちがいを見つけた！','chest'))}
   IRW.forEach(([k,r])=>{if(iroN(p)>=k&&!p.irw[k]){p.irw[k]=1;const g=giveR2(p,r);B.msgs.push(xo(`<div class="burst">${ico('star',90)}</div><h2>いろちがい ${k}たい！</h2><p>ごほうびに <b>${rwText(g)}</b> を もらったよ。</p>`,[{t:'やったー！',c:'go'}],'色ちがいのごほうび！','fanfare'))}})
@@ -3049,12 +3065,12 @@ function twResult(){const p=P,f=B.tf,ok=B.res.filter(Boolean).length,win=!B.tfai
 {const as0=areaSVG;areaSVG=function(p,a){let s=as0(p,a);const add=PTS.map(([x,y],i)=>{const m=p.stars[STK(a,i)]||0;return `<g transform="translate(${x},${y-(i===5?80:48)})">${starSvgRow(0,0,m,11)}</g>`}).join('');return s.replace(/<\/svg>$/,add+'</svg>')}}
 {const ra0=R.area;R.area=()=>{ra0();const p=P,a=mapA,b=$('#area [data-act="adv"]');if(b)b.insertAdjacentHTML('afterend',`<div style="text-align:center;margin-top:6px">${starRow(p.stars[STK(a,'adv')]||0)}</div>`);
  let t=0;['adv',0,1,2,3,4,5].forEach(k=>{t+=starN(p,STK(a,k))});const h=$('#area .side .card h3');if(h)h.insertAdjacentHTML('beforeend',` <span class="small" style="color:var(--sun2)">★ ${t}/21</span>`)}}
-{const ms0=mapSVG;mapSVG=function(p){if(URA&&uraOpen(p))return uraMapSVG(p);let s=ms0(p);const add=AREAS.map((f,i)=>{if(!areaOpen(p,i))return '';let t=0;['adv',0,1,2,3,4,5].forEach(k=>{t+=starN(p,STK(i,k))});return `<text x="${f.x}" y="${f.y+100}" text-anchor="middle" font-size="16" font-weight="900" fill="#b77a00" stroke="#fff" stroke-width="5" paint-order="stroke">★ ${t}/21</text>`}).join('');return s.replace(/<g transform="translate\(70,60\)">/,add+'<g transform="translate(70,60)">')}}
+{const ms0=mapSVG;mapSVG=function(p){if(URA&&uraOpen(p))return uraMapSVG(p);let s=ms0(p);const add=AREAS.slice(0,9).map((f,i)=>{if(!areaOpen(p,i))return '';let t=0;['adv',0,1,2,3,4,5].forEach(k=>{t+=starN(p,STK(i,k))});return `<text x="${f.x}" y="${f.y+100}" text-anchor="middle" font-size="16" font-weight="900" fill="#b77a00" stroke="#fff" stroke-width="5" paint-order="stroke">★ ${t}/21</text>`}).join('');return s.replace(/<g transform="translate\(70,60\)">/,add+'<g transform="translate(70,60)">')}}
 {const rm0=R.map;R.map=()=>{const p=P;if(!uraOpen(p))URA=false;rm0();const bar=$('#map .bar .sp');
  if(bar&&uraOpen(p))bar.insertAdjacentHTML('beforebegin',`<button class="btn sm ${URA?'sun':'pur'}" data-act="uraT">${URA?'☀ おもての せかい':'🌙 うらの せかい'}</button>`);
  const tot=starTot(p),nx=SRW.find(([k])=>!p.srw[k]);const side=$('#map .side');
- if(side&&URA){let ta=0;AREAS.forEach((_,a)=>{if(uraAreaOpen(p,a))ta=a});const ub=p.ura.filter(x=>x.b).length;
-  side.innerHTML=`<div class="card ykuc"><h3 style="font-size:24px;margin:0 0 4px">🌙 うらの せかい</h3><p class="small" style="margin:0 0 10px">ひるより むずかしい もんだいと、つよい よるの ぼすが まっているよ。ぼすを たおすと つぎの えりあが ひらくよ（${ub}/${AREAS.length}）。</p><button class="btn go big" style="width:100%" data-act="area" data-v="${ta}">よるの ${AREAS[ta].n}へ</button></div>`}
+ if(side&&URA){let ta=0;AREAS.slice(0,9).forEach((_,a)=>{if(uraAreaOpen(p,a))ta=a});const ub=p.ura.filter(x=>x.b).length;
+  side.innerHTML=`<div class="card ykuc"><h3 style="font-size:24px;margin:0 0 4px">🌙 うらの せかい</h3><p class="small" style="margin:0 0 10px">ひるより むずかしい もんだいと、つよい よるの ぼすが まっているよ。ぼすを たおすと つぎの えりあが ひらくよ（${ub}/9）。</p><button class="btn go big" style="width:100%" data-act="area" data-v="${ta}">よるの ${AREAS[ta].n}へ</button></div>`}
  if(side)side.insertAdjacentHTML('beforeend',`<div class="card"><h3 style="margin:0 0 6px">あつめた ほし <b style="font-size:30px;color:var(--sun2)">${tot}</b><span class="small">/${starMax(p)}</span></h3><p class="small" style="margin:0 0 8px">ぼうけん・たからばこ・なぞとき・ぼすで ほしが とれるよ。<br>★ 6わり せいかい　★ ぜんもん せいかい　★ はやく くりあ</p>${nx?`<p class="small" style="margin:0">あと ${nx[0]-tot}こで ごほうび（${rwText(nx[1])}）</p>`:''}<button class="btn sm" style="margin-top:8px" data-act="srw">ほしの ごほうび</button></div>`)}}
 /* ずかん：いろちがい */
 {const rz0=R.zukan;R.zukan=()=>{const p=P,cur=zkTab;if(cur==='i')zkTab='r';rz0();zkTab=cur;const tabs=$('#zukan .tabs');if(!tabs)return;
@@ -3101,7 +3117,7 @@ function tpSwitch(on,fresh){if(!fresh)save();const keep={};TPSET.forEach(k=>{if(
 function tpMaxAll(p){SUBJ.forEach(s=>{p.st[s]=MAXST;p.fin[s]=1;p.gg[s]=0;p.hh[s]=[];p.hint[s]=0;p.start[s]=Math.min(p.start[s]||1,MAXST)});
  SUBX.forEach(s=>{p.st[s]=MAXX;p.fin[s]=1;p.gg[s]=0;p.hh[s]=[];p.hint[s]=0;p.start[s]=Math.min(p.start[s]||1,MAXX)});
  SUBW.forEach(s=>{p.st[s]=MAXW[s];p.fin[s]=1;p.gg[s]=0;p.hh[s]=[];p.hint[s]=0;p.start[s]=Math.min(p.start[s]||1,MAXW[s])});
- p.tested=true;p.hatched=true;p.ar.forEach(a=>{a.p=a.p.map(()=>1)})}
+ p.tested=true;p.hatched=true;p.ar.forEach((a,i)=>{if(i<9)a.p=a.p.map(()=>1)});p2Open(p)}
 {const rp0=R.parent;R.parent=()=>{rp0();const g=$('#parent .pgrid');if(!g)return;const p=DB.ps[parTab];
  if(TMODE){const h=Array.prototype.find.call(g.querySelectorAll('h3'),x=>x.textContent==='記録のひきこし・控え');
   if(h){h.textContent='記録のひきこし・控え';let n=h.nextElementSibling;while(n&&!(n.dataset&&n.dataset.act==='reset')){const nx=n.nextElementSibling;n.remove();n=nx}
@@ -3112,7 +3128,8 @@ function tpMaxAll(p){SUBJ.forEach(s=>{p.st[s]=MAXST;p.fin[s]=1;p.gg[s]=0;p.hh[s]
   <div class="set"><span>コイン</span><button class="btn sm" data-act="tpCoin">1000枚ふやす</button></div>
   <div class="set"><span>ガチャの無料券</span><button class="btn sm" data-act="tpFree">5枚ふやす</button></div>
   <div class="set"><span>レベル</span><button class="btn sm" data-act="tpLv">5上げる</button></div>
-  <div class="set"><span>ぜんぶひらく</span><button class="btn sm" data-act="tpAll">全段階クリア・ボス全部たおした状態に</button></div>
+  <div class="set"><span>ぜんぶひらく</span><button class="btn sm" data-act="tpAll">小3まで全部クリア（第2部の入り口へ）</button></div>
+  <div class="set"><span>第2部もひらく</span><button class="btn sm" data-act="tpAll2">小6まで全部クリア・ボス全部たおした状態に</button></div>
   <div class="set"><span>今日の時間とガチャ</span><button class="btn sm" data-act="tpToday">0にもどす</button></div>
   <div class="set"><span>テストの日付</span><button class="btn sm" data-act="tpDay">1日すすめる</button></div>
   <p class="small" style="margin:4px 0 0">日付をすすめると、連続日数・ごほうびカレンダー・おかえりボーナス・週末イベント・きょうだいボスの週がわりを試せます（テストの中だけ）。テスト用の1日の時間の上限は60分にしてあり、上の「1日の時間の上限」で15分などに変えられます。</p>
@@ -3133,6 +3150,132 @@ Object.assign(A,{
  tpDay:()=>{if(!TMODE)return;DB.tOff=(+DB.tOff||0)+1;TOFF=DB.tOff;save();tpBadge();toast('テストの日付を '+today()+' にしました');R.parent()},
  tpReset:()=>{if(!TMODE)return;ov('<h2 style="font-size:26px">テストの記録をぜんぶ消しますか？</h2><p>テスト1・テスト2の記録が消えます。子ども2人の記録はそのままです。</p>',[{t:'消す',c:'go',v:1},{t:'やめる'}]).then(v=>{if(!v)return;try{localStorage.removeItem(TPTK)}catch(e){}tpSwitch(true,true);toast('テストを最初からにしました');R.parent()})}
 });
+/* ===== 第2部（小4〜小6）12-12：あたらしい たいりく ===== */
+const P2N=9,P2MAX={m:32,k:32,r:16,h:16};
+function p2On(p){return !!(p&&(p.p2||(p.ar&&p.ar[8]&&p.ar[8].p&&p.ar[8].p[5])))}
+function arFix(p){if(!p)return p;if(!Array.isArray(p.ar))p.ar=[];while(p.ar.length<AREAS.length)p.ar.push({p:[0,0,0,0,0,0],x:{}});return p}
+function mapTop(p){const t=topArea(p);return MAPW===1?Math.max(t,P2N):Math.min(t,P2N-1)}
+STN.m.push('大きな数（億・兆）・がい数','わり算の筆算（÷1けた・÷2けた）','小数のたし算・ひき算・小数×÷整数','分数（帯分数・仮分数・たし算ひき算）','角度・面積・計算のきまり（小4）','小数のかけ算・わり算','倍数と約数・約分と通分','分母のちがう分数・分数と小数','平均・割合（百分率）・単位量あたり','三角形などの面積・体積・図形の角（小5）','分数のかけ算・わり算','比・速さ','円の面積・拡大図と縮図・角柱の体積','文字と式・比例と反比例・場合の数（小6）');
+STN.k.push('4年の漢字を読む①','4年の漢字を読む②','4年の漢字を書く','ことわざ・慣用句','つなぎ言葉・主語と述語・こそあど（小4）','5年の漢字を読む①','5年の漢字を読む②','5年の漢字を書く・同じ読みの漢字','敬語','熟語の組み立て・類義語・対義語（小5）','6年の漢字を読む①','6年の漢字を読む②','6年の漢字を書く','四字熟語・故事成語（小6）');
+STN.r.push('天気と気温・季節と生き物・体のつくり（小4）','電流の働き・空気と水・月と星（小4）','もののあたたまり方・水のすがた・雨水（小4）','天気の変化・植物の発芽と実・動物の誕生（小5）','もののとけ方・電磁石・ふりこ・流れる水（小5）','燃焼・体のつくり・植物・生き物のくらし（小6）','てこ・電気の利用・水よう液・月と太陽・大地（小6）');
+STN.h.push('都道府県と地方・県の特色（小4）','くらしを支える水・ごみ・防災・伝統（小4）','日本の国土・気候・農業・世界の国（小5）','水産業・工業・情報・環境（小5）','日本国憲法・政治のしくみ（小6）','縄文から鎌倉・室町の歴史（小6）','戦国から江戸・明治・現代の歴史（小6）');
+/* 第2部の えりあ（AREAS の 9〜15）の 絵と いろ */
+ACOL.push(['#e9e2c8','#c9b27a'],['#cdeeff','#7fd0e8'],['#efe3cf','#b99a74'],['#ffcfa8','#7a4a3a'],['#28305e','#3d3a6e'],['#5fb3d9','#2f6f9f'],['#3b2a52','#2a1f3d']);
+Object.assign(MDES,{'つむじん':MDES['ぷにゅん'],'すなぼうず':MDES['ころりん'],'たんぶるん':MDES['ふわもこ'],'みずたまん':MDES['ぷにゅん'],'きらりん':MDES['ぴかぼー'],'かっぱっぱ':MDES['くさもっち'],'ほんのむし':MDES['ぬるりん'],'もじもじ':MDES['しゅわわ'],'ふるまきもん':MDES['どんぐらー'],'ほのおん':MDES['ぴょこりん'],'まぐまる':MDES['ころりん'],'てっこつん':MDES['よろいん'],'ほしぴょん':MDES['ぴょこりん'],'ゆめくらげ':MDES['しゅわわ'],'つきまる':MDES['ころりん'],'たこぴん':MDES['かにかに'],'うみへびー':MDES['ぬるりん'],'しんじゅん':MDES['ぷにゅん'],'やみかげ':MDES['かげまる'],'くろよろい':MDES['よろいん'],'まどうし':MDES['もんばん']});
+Object.assign(MCOLS,{'つむじん':['#d6f0e0','#6fae8a'],'すなぼうず':['#e8cf98','#b08a4a'],'たんぶるん':['#e9dcc0','#a08a5a'],'みずたまん':['#9fe6f0','#2f9fb8'],'きらりん':['#e0f7ff','#7ab8e0'],'かっぱっぱ':['#8fdcc0','#3f9a7a'],'ほんのむし':['#d8c4a0','#8a6a3a'],'もじもじ':['#f3e8c8','#a89060'],'ふるまきもん':['#c9a46a','#7a5a2a'],'ほのおん':['#ff8a5c','#c0442a'],'まぐまる':['#ff6b3a','#a8321a'],'てっこつん':['#9aa3b8','#5a6278'],'ほしぴょん':['#ffe27a','#c9a000'],'ゆめくらげ':['#d6c8ff','#8a6cf0'],'つきまる':['#fff6c8','#c8b46a'],'たこぴん':['#ff9ec4','#d0508a'],'うみへびー':['#3fa0a0','#1f6a6a'],'しんじゅん':['#f6f2ff','#a8a0d0'],'やみかげ':['#3a2f5e','#1d1830'],'くろよろい':['#4a4a5e','#24242e'],'まどうし':['#6a3f9a','#3a1f5c']});
+BOSSD.push(
+ /* 嵐のグリフォン */ ()=>`${mSh(80)}${[-1,1].map(s=>`<path d="M${100+s*34} 96Q${100+s*100} 40 ${100+s*96} 120Q${100+s*80} 108 ${100+s*76} 128Q${100+s*62} 116 ${100+s*54} 134z" fill="#f3e6c4" stroke="#a8864a" stroke-width="4" stroke-linejoin="round"/>`).join('')}<path d="M46 186Q38 112 100 104Q162 112 154 186z" fill="#e0b060" stroke="#a0743a" stroke-width="5"/>${mFeet('#c08f3a',[70,130],186)}<circle cx="100" cy="72" r="38" fill="#fff4dc" stroke="#a8864a" stroke-width="5"/><path d="M84 84l16 22 16-22z" fill="#ffb627" stroke="#c07a00" stroke-width="3" stroke-linejoin="round"/>${mE([82,118],66,10,1)}<path d="M70 40l-8-24 22 14M130 40l8-24-22 14" fill="#fff4dc" stroke="#a8864a" stroke-width="4" stroke-linejoin="round"/><g fill="none" stroke="#9fd8ff" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M14 40q20-10 34 4q-20 0-24 14"/><path d="M186 160q-20 10-34-4q20 0 24-14"/></g>`,
+ /* 水晶の魔女 */ ()=>`${mSh(60)}<path d="M44 190L66 100H134L156 190z" fill="#7fd0e8" stroke="#2f8fb0" stroke-width="5" stroke-linejoin="round"/><path d="M100 104v84" stroke="#fff" stroke-width="4" opacity=".6"/><circle cx="100" cy="76" r="32" fill="#e8f8ff" stroke="#7ab8e0" stroke-width="4"/>${mE([88,112],78,8,1)}<path d="M92 94q8 4 16 0" stroke="#2f8fb0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M52 58Q100 -10 148 58Q100 44 52 58z" fill="#3f84d4" stroke="#2a5aa0" stroke-width="4"/><path d="M100 10L112 -2" stroke="#2a5aa0" stroke-width="4"/><path d="M160 190V60" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/>${crystal(160,62,1.4,'#b8f0ff')}<g opacity=".85">${crystal(30,170,1,'#9fe6f0')}${crystal(44,178,.7,'#d6c8ff')}</g>`,
+ /* 知識のスフィンクス */ ()=>`${mSh(84)}<path d="M20 186Q20 130 60 120H150Q186 126 186 186z" fill="#e8c27a" stroke="#a8864a" stroke-width="5"/>${mFeet('#c9a050',[40,170],186)}<path d="M52 128Q40 60 100 40Q160 60 148 128z" fill="#3f84d4" stroke="#2a5aa0" stroke-width="5"/>${[0,1,2,3].map(k=>`<path d="M${58+k*4} ${70+k*16}h${84-k*8}" stroke="#ffcf3a" stroke-width="5"/>`).join('')}<path d="M70 70Q70 120 100 124Q130 120 130 70Q130 50 100 50Q70 50 70 70z" fill="#f0d29a" stroke="#a8864a" stroke-width="4"/>${mE([88,112],84,8,1)}<path d="M90 108q10 6 20 0" stroke="#2b2350" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="128" y="146" width="40" height="30" rx="3" fill="#fff4dc" stroke="#8a5a2b" stroke-width="3"/><path d="M148 146v30M134 156h10M134 164h10M152 156h10M152 164h10" stroke="#8a5a2b" stroke-width="2"/>`,
+ /* 炎の巨人 */ ()=>`${mSh(84)}<path d="M60 40q-10-30 10-38q-2 20 14 26q0-26 22-28q-6 24 12 30q8-20 24-18q-12 16 0 32z" fill="#ffb627" stroke="#e0621a" stroke-width="3"/><rect x="20" y="96" width="34" height="70" rx="14" fill="#a8423a" stroke="#6e2420" stroke-width="5"/><rect x="146" y="96" width="34" height="70" rx="14" fill="#a8423a" stroke="#6e2420" stroke-width="5"/><path d="M48 186L42 100 66 70H134L158 100 152 186z" fill="#c9553a" stroke="#6e2420" stroke-width="6" stroke-linejoin="round"/><path d="M70 120l20 14-10 20M126 112l8 24M100 156l14 16" stroke="#ffcf3a" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="64" y="30" width="72" height="58" rx="16" fill="#c9553a" stroke="#6e2420" stroke-width="6"/>${mE([84,116],56,10,1)}${mM.fang(100,74,16)}<rect x="150" y="150" width="40" height="24" rx="4" fill="#5d5a73" stroke="#2b2350" stroke-width="4"/><path d="M170 150V110" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/>`,
+ /* 星読みの仙人 */ ()=>`${mSh(60)}<path d="M40 190Q44 110 100 100Q156 110 160 190z" fill="#3d3a8e" stroke="#24205c" stroke-width="5"/>${[[64,140],[120,160],[136,124],[82,172]].map(([x,y])=>`<path d="M${x} ${y-7}l2 5 6 1-4 4 1 6-5-3-5 3 1-6-4-4 6-1z" fill="#ffe27a"/>`).join('')}<circle cx="100" cy="74" r="32" fill="#ffe0bd" stroke="#e8b98f" stroke-width="4"/><path d="M70 84Q70 140 100 150Q130 140 130 84Q116 98 100 98Q84 98 70 84z" fill="#fff" stroke="#c9d6f2" stroke-width="3"/><path d="M86 72q4-4 8 0M106 72q4-4 8 0" stroke="#2b2350" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M56 54L100 -4L144 54Q100 40 56 54z" fill="#3d3a8e" stroke="#24205c" stroke-width="4"/><path d="M96 20l4-10 4 10 10 2-8 6 3 10-9-6-9 6 3-10-8-6z" fill="#ffe27a"/><path d="M168 190V70" stroke="#c9853b" stroke-width="6" stroke-linecap="round"/><circle cx="168" cy="62" r="14" fill="#b8a8ff" stroke="#fff" stroke-width="3"/>`,
+ /* 深海のクラーケン */ ()=>`${mSh(90)}${[0,1,2,3,4,5].map(k=>{const x=26+k*30;return `<path d="M${x} 186Q${x+(k%2?16:-16)} 150 ${x+6} 120" stroke="#c9508a" stroke-width="16" fill="none" stroke-linecap="round"/>`}).join('')}<path d="M40 140Q30 20 100 14Q170 20 160 140Q100 160 40 140z" fill="#e0628f" stroke="#a02a5e" stroke-width="6"/>${[[70,50],[130,44],[100,30],[60,96],[140,96]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#ff9ec4"/>`).join('')}${mE([78,122],96,15,1)}<path d="M80 126q20 10 40 0" stroke="#2b2350" stroke-width="5" fill="none" stroke-linecap="round"/>${mGl(100,80,60,60)}`,
+ /* 闇の皇帝 */ ()=>`${mSh(90)}<path d="M14 190Q24 80 100 76Q176 80 186 190Q156 172 130 190Q110 172 100 190Q90 172 70 190Q44 172 14 190z" fill="#2b2350" stroke="#140f26" stroke-width="5"/><path d="M58 96Q100 150 142 96L156 190H44z" fill="#5a1f4e"/><path d="M60 100L100 170L140 100" stroke="#ffcf3a" stroke-width="5" fill="none"/>${[-1,1].map(s=>`<path d="M${100+s*28} 40Q${100+s*80} 20 ${100+s*84} -10Q${100+s*60} 12 ${100+s*36} 22z" fill="#d8d0f0" stroke="#5a4a8a" stroke-width="3"/>`).join('')}<circle cx="100" cy="60" r="36" fill="#4a3f78" stroke="#1d1830" stroke-width="5"/><ellipse cx="84" cy="58" rx="10" ry="7" fill="#ff5b5b"/><ellipse cx="116" cy="58" rx="10" ry="7" fill="#ff5b5b"/><circle cx="86" cy="59" r="3.5" fill="#fff"/><circle cx="118" cy="59" r="3.5" fill="#fff"/><path d="M70 44l20 8M130 44l-20 8" stroke="#140f26" stroke-width="5" stroke-linecap="round"/>${mM.fang(100,78,16)}<path d="M64 26L72 6 86 20 100 0 114 20 128 6 136 26z" fill="#ffcf3a" stroke="#c08f3a" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="16" r="5" fill="#ff5b7a"/><circle cx="100" cy="124" r="14" fill="#8a6cf0" stroke="#ffcf3a" stroke-width="4"/><circle cx="26" cy="100" r="14" fill="#8a6cf0" opacity=".7"/><circle cx="174" cy="100" r="14" fill="#8a6cf0" opacity=".7"/>`);
+/* 地図の アイコン（第2部） */
+function fieldIcon2(i){switch(i){
+ case 9:return `<path d="M-64 30Q-20 10 0 22Q30 8 64 30z" fill="#d8c48a"/><path d="M-40 28L-26 -10L-12 28zM10 28L30 -24L50 28z" fill="#c9a46a" stroke="#a0743a" stroke-width="3" stroke-linejoin="round"/><g fill="none" stroke="#7fb8e0" stroke-width="4" stroke-linecap="round"><path d="M-58 -10q20-10 40 0t30 -6"/><path d="M-30 -30q16-8 30 0t24 -4"/></g><circle cx="-6" cy="16" r="9" fill="#b08a4a"/><path d="M-12 10l12 12M0 10l-12 12" stroke="#7a5a2a" stroke-width="2"/>`;
+ case 10:return `<ellipse cx="0" cy="18" rx="64" ry="22" fill="#7fd0e8" stroke="#2f8fb0" stroke-width="3"/><path d="M-44 18q8-4 16 0M16 24q8-4 16 0" stroke="#fff" stroke-width="2.5" fill="none"/>${crystal(-24,14,1.6,'#d6f4ff')}${crystal(0,10,2.2,'#b8f0ff')}${crystal(26,16,1.4,'#d6c8ff')}`;
+ case 11:return `<ellipse cx="0" cy="28" rx="62" ry="10" fill="#b99a74"/><rect x="-46" y="-8" width="92" height="36" fill="#efe3cf" stroke="#8a6a3a" stroke-width="3"/><path d="M-54 -8L0 -40L54 -8z" fill="#c9a46a" stroke="#8a6a3a" stroke-width="3" stroke-linejoin="round"/>${[-34,-14,6,26].map(x=>`<rect x="${x}" y="-2" width="8" height="30" fill="#d8c4a0" stroke="#8a6a3a" stroke-width="1.5"/>`).join('')}<rect x="-10" y="8" width="20" height="20" rx="3" fill="#3f84d4"/><path d="M-6 12h12M-6 18h12" stroke="#ffcf3a" stroke-width="2"/>`;
+ case 12:return `<path d="M-64 32L-22 -34H22L64 32z" fill="#7a4a3a" stroke="#4a2a20" stroke-width="3" stroke-linejoin="round"/><path d="M-22 -34Q0 -26 22 -34L14 -20Q0 -14 -14 -20z" fill="#ff6b3a"/><path d="M-6 -36q-8-18 4-30q2 16 10 8q6 12-4 22" fill="#ffb627" stroke="#e0621a" stroke-width="2"/><path d="M-10 -16q-14 26 -6 48M10 -16q10 24 4 48" stroke="#ff6b3a" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="30" y="12" width="24" height="16" fill="#5d5a73" stroke="#2b2350" stroke-width="2"/>`;
+ case 13:return `<ellipse cx="0" cy="28" rx="56" ry="10" fill="#3d3a6e"/><rect x="-16" y="-44" width="32" height="72" fill="#5a5aa8" stroke="#2b2a6e" stroke-width="3"/><path d="M-24 -44L0 -66L24 -44z" fill="#8a6cf0" stroke="#2b2a6e" stroke-width="3" stroke-linejoin="round"/><circle cx="0" cy="-20" r="8" fill="#ffe27a"/><rect x="-6" y="10" width="12" height="18" rx="6" fill="#2b2350"/>${[[-44,-40],[40,-50],[-36,-4],[46,-14]].map(([x,y])=>`<path d="M${x} ${y-6}l2 4 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z" fill="#ffe27a"/>`).join('')}`;
+ case 14:return `<ellipse cx="0" cy="18" rx="64" ry="24" fill="#2f6f9f" stroke="#1f4f7a" stroke-width="3"/><path d="M-30 20V-10h60v30" fill="#9fd8e8" stroke="#2f6f9f" stroke-width="3"/><path d="M-36 -10L0 -32L36 -10z" fill="#c8f0ff" stroke="#2f6f9f" stroke-width="3" stroke-linejoin="round"/>${[-22,-8,6,20].map(x=>`<rect x="${x}" y="-10" width="6" height="30" fill="#e8f8ff"/>`).join('')}<g fill="#bfe6ff" opacity=".9"><circle cx="-48" cy="-12" r="4"/><circle cx="-42" cy="-24" r="3"/><circle cx="48" cy="-20" r="4"/></g>`;
+ default:return `<ellipse cx="0" cy="28" rx="62" ry="12" fill="#2a1f3d"/><g stroke="#140f26" stroke-width="3" stroke-linejoin="round"><rect x="-44" y="-14" width="88" height="42" fill="#4a3f78"/><rect x="-52" y="-38" width="22" height="66" fill="#3a2f5e"/><rect x="30" y="-38" width="22" height="66" fill="#3a2f5e"/><rect x="-12" y="-46" width="24" height="40" fill="#3a2f5e"/></g><g fill="#8a2f5e"><path d="M-56 -38l15-20 15 20z"/><path d="M26 -38l15-20 15 20z"/><path d="M-16 -46l16-18 16 18z"/></g><path d="M-8 28v-16a8 8 0 0 1 16 0v16z" fill="#140f26"/><g fill="#ff5b7a">${[[-46,-24],[38,-24],[-4,-30]].map(([x,y])=>`<rect x="${x}" y="${y}" width="6" height="8" rx="3"/>`).join('')}</g>`}}
+/* 戦いの背景（第2部） */
+function fieldArt2(i){switch(i){
+ case 9:return `<path d="M0 120V100Q60 88 120 100Q170 90 200 100V120z" fill="#d8c48a"/><path d="M20 104L46 50L72 104zM130 104L162 40L194 104z" fill="#c9a46a" stroke="#a0743a" stroke-width="2"/><g fill="none" stroke="#9fd8ff" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M10 40q20-8 40 0t36 -4"/><path d="M90 60q16-8 32 0t28 -4"/></g><circle cx="100" cy="108" r="8" fill="#b08a4a"/>`;
+ case 10:return `<path d="M0 120V96Q100 86 200 96V120z" fill="#7fd0e8"/><path d="M14 104q8-4 16 0M150 108q8-4 16 0" stroke="#fff" stroke-width="2.5" fill="none"/>${crystal(40,100,2,'#d6f4ff')}${crystal(64,104,1.2,'#d6c8ff')}${crystal(160,98,2.4,'#b8f0ff')}${crystal(184,104,1.2,'#d6f4ff')}`;
+ case 11:return `<path d="M0 120V100H200V120z" fill="#b99a74"/>${[10,40,140,170].map(x=>`<rect x="${x}" y="30" width="22" height="72" fill="#efe3cf" stroke="#8a6a3a" stroke-width="2"/>${[40,54,68,82].map(y=>`<path d="M${x+3} ${y}h16" stroke="${['#3f84d4','#d9473a','#6fae8a','#c9a46a'][y%4]}" stroke-width="6"/>`).join('')}`).join('')}<path d="M80 100V60h40v40" fill="#d8c4a0" stroke="#8a6a3a" stroke-width="2"/><rect x="90" y="70" width="20" height="14" fill="#fff4dc" stroke="#8a6a3a" stroke-width="1.5"/>`;
+ case 12:return `<path d="M0 120V100H200V120z" fill="#5a3a30"/><path d="M60 102L96 30H112L148 102z" fill="#7a4a3a" stroke="#4a2a20" stroke-width="2"/><path d="M96 30q8 6 16 0l-4 10q-4 3-8 0z" fill="#ff6b3a"/><path d="M98 28q-6-14 4-22q2 10 6 6q4 8-4 16" fill="#ffb627"/><path d="M100 40q-8 30 -4 62M108 40q6 30 4 62" stroke="#ff6b3a" stroke-width="3" fill="none"/><rect x="20" y="86" width="26" height="16" fill="#5d5a73" stroke="#2b2350" stroke-width="2"/><path d="M33 86V70" stroke="#8a5a2b" stroke-width="4"/>`;
+ case 13:return `${[[20,20],[60,40],[150,24],[180,50],[110,14],[36,64]].map(([x,y])=>`<path d="M${x} ${y-5}l1.6 3.4 3.8.6-2.8 2.6.7 3.8-3.3-1.8-3.3 1.8.7-3.8-2.8-2.6 3.8-.6z" fill="#ffe27a"/>`).join('')}<path d="M0 120V104Q100 96 200 104V120z" fill="#3d3a6e"/><rect x="88" y="34" width="24" height="72" fill="#5a5aa8" stroke="#2b2a6e" stroke-width="2"/><path d="M82 34L100 14L118 34z" fill="#8a6cf0"/><circle cx="100" cy="54" r="6" fill="#ffe27a"/><circle cx="160" cy="30" r="12" fill="#fff6c8"/>`;
+ case 14:return `<path d="M0 120V100Q100 92 200 100V120z" fill="#1f4f7a"/><path d="M60 102V64h80v38" fill="#9fd8e8" stroke="#2f6f9f" stroke-width="2"/><path d="M52 64L100 40L148 64z" fill="#c8f0ff" stroke="#2f6f9f" stroke-width="2"/>${[70,88,106,124].map(x=>`<rect x="${x}" y="64" width="6" height="38" fill="#e8f8ff"/>`).join('')}<path d="M20 104q-4-30 6-44M30 104q6-24-2-40M178 104q-6-28 4-40" stroke="#3fa06a" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#bfe6ff">${[[30,40],[40,24],[170,30],[160,50]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g>`;
+ default:return `<path d="M0 120V100H200V120z" fill="#2a1f3d"/><g stroke="#140f26" stroke-width="2"><rect x="40" y="50" width="120" height="52" fill="#4a3f78"/><rect x="26" y="26" width="28" height="76" fill="#3a2f5e"/><rect x="146" y="26" width="28" height="76" fill="#3a2f5e"/><rect x="86" y="16" width="28" height="50" fill="#3a2f5e"/></g><g fill="#8a2f5e"><path d="M22 26l18-22 18 22z"/><path d="M142 26l18-22 18 22z"/><path d="M82 16l18-18 18 18z"/></g><path d="M90 102V80a10 10 0 0 1 20 0v22z" fill="#140f26"/><g fill="#ff5b7a">${[[34,40],[154,40],[96,30]].map(([x,y])=>`<rect x="${x}" y="${y}" width="8" height="10" rx="4"/>`).join('')}</g>`}}
+{const fi0=fieldIcon;fieldIcon=function(i,lock){if(i<P2N)return fi0(i,lock);const s=fieldIcon2(i);return lock?`<g filter="url(#fGray)" opacity=".7">${s}</g>`:s}}
+{const fa0=fieldArt;fieldArt=function(i){return i<P2N?fa0(i):fieldArt2(i)}}
+/* おねがい（第2部） */
+SQ.push(
+ {id:'p2kaze',a:9,v:0,who:'ぼくじょうの そら',ws:'牧場のそら',col:'#9fd8a0',k:'area',subj:'m',g:[10,15],t:'嵐で ひつじが ちらばっちゃった！ 荒野で 算数の 問題を といて、何頭 いるか 数えて',ts:'嵐で、ひつじが散らばっちゃった！荒野で、算数の問題を解いて、数えて。',r:{c:40}},
+ {id:'p2tabi',a:9,v:1,who:'たびびとの ハル',ws:'旅人のハル',col:'#c9a46a',k:'area',subj:'k',g:[10,15],t:'石の ひょうしきの 漢字が 読めないんだ。荒野で 国語の 問題を といて、道を おしえて',ts:'石の標識の漢字が、読めないんだ。荒野で、国語の問題を解いて、道を教えて。',r:{c:40,s:1}},
+ {id:'p2kesshou',a:10,v:0,who:'みずうみの せいれい',ws:'湖の精霊',col:'#7fd0e8',k:'area',subj:'m',g:[12,15],t:'水晶の 重さを 小数で はかりたいの。湖で 算数の 問題を といて 手伝って',ts:'水晶の重さを、小数ではかりたいの。湖で、算数の問題を解いて、手伝って。',r:{c:45}},
+ {id:'p2fune',a:10,v:1,who:'わたしもりの ギン',ws:'渡し守のギン',col:'#3f84d4',k:'deliver',steps:[{a:10,subj:'k',g:[5,10]},{a:9,subj:'m',g:[3,5]}],t:'荒野の ハルに 手紙を とどけたい。湖で 国語の 問題を といて 手紙を 書いたら、荒野へ とどけてね',ts:'荒野のハルに、手紙を届けたい。湖で国語の問題を解いて書いたら、荒野へ届けてね。',r:{c:50,s:1}},
+ {id:'p2hon',a:11,v:0,who:'ししょの フミ',ws:'司書のフミ',col:'#d8c4a0',k:'area',subj:'k',g:[12,15],t:'古い 本の ことわざが かすれて 読めないの。図書館で 国語の 問題を といて よみがえらせて',ts:'古い本の、ことわざがかすれて、読めないの。図書館で、国語の問題を解いて、よみがえらせて。',r:{c:45}},
+ {id:'p2tana',a:11,v:1,who:'ほんだなの ゴーレム',ws:'本棚のゴーレム',col:'#a0743a',k:'area',subj:'m',g:[12,15],t:'本を 同じ 数ずつ 棚に 分けたい。図書館で 算数の 問題を といて 手伝って',ts:'本を、同じ数ずつ、棚に分けたい。図書館で、算数の問題を解いて、手伝って。',r:{c:45,s:1}},
+ {id:'p2kaji',a:12,v:0,who:'かじやの ドン',ws:'鍛冶屋のドン',col:'#c9553a',k:'area',subj:'m',g:[12,15],t:'剣の 長さを 計算で 決めたいんだ。火山で 算数の 問題を といてくれ',ts:'剣の長さを、計算で決めたいんだ。火山で、算数の問題を解いてくれ。',r:{c:50}},
+ {id:'p2tetsu',a:12,v:1,who:'でしの ヒノ',ws:'弟子のヒノ',col:'#ff8a5c',k:'deliver',steps:[{a:12,subj:'k',g:[5,10]},{a:11,subj:'m',g:[3,5]}],t:'親方への おれいの 手紙を 敬語で 書きたいの。火山で 国語の 問題を といて、図書館の フミさんに 見せて',ts:'親方へのお礼の手紙を、敬語で書きたいの。火山で国語の問題を解いて、図書館のフミさんに見せて。',r:{c:55,s:1}},
+ {id:'p2hoshi',a:13,v:0,who:'てんもんがくしゃの ステラ',ws:'天文学者のステラ',col:'#8a6cf0',k:'area',subj:'m',g:[15,15],t:'星までの きょりを 割合で 計算したいの。塔で 算数の 問題を といて',ts:'星までの距離を、割合で計算したいの。塔で、算数の問題を解いて。',r:{c:50}},
+ {id:'p2yume',a:13,v:1,who:'ゆめみる フクロウ',ws:'夢見るフクロウ',col:'#5a5aa8',k:'stumble',g:[10,12],t:'星の 地図の 線が 消えかけて いるよ。にがてな 問題に もう一度 ちょうせん して、線を つなげて！ どこで といても いいよ',ts:'星の地図の線が、消えかけているよ。苦手な問題に、もう一度挑戦して、線をつなげて！どこで解いてもいいよ。',r:{c:50,s:1}},
+ {id:'p2umi',a:14,v:0,who:'にんぎょの マリン',ws:'人魚のマリン',col:'#3fa0a0',k:'area',subj:'k',g:[15,15],t:'神殿の 石の 四字熟語を 読みとけば とびらが 開くの。海底で 国語の 問題を といて',ts:'神殿の石の、四字熟語を読みとけば、扉が開くの。海底で、国語の問題を解いて。',r:{c:55}},
+ {id:'p2kame',a:14,v:1,who:'うみがめの ゲン',ws:'海亀のゲン',col:'#6fae8a',k:'sib',g:[30,40],t:'神殿の 大きな とびらは ひとりでは 動かない。きょうだい ふたりで あわせて 正解を 集めて',ts:'神殿の大きな扉は、ひとりでは動かない。きょうだい二人で、あわせて正解を集めて。',r:{c:60,s:1}},
+ {id:'p2yami',a:15,v:0,who:'ゆうしゃの アキラ',ws:'勇者のアキラ',col:'#ff5b5b',k:'area',subj:'m',g:[15,20],t:'王宮の かべの まほうじんは 比と 速さの あんごうで できている。算数の 問題を といて やぶろう！',ts:'王宮の壁の魔法陣は、比と速さの暗号でできている。算数の問題を解いて、破ろう！',r:{c:60}},
+ {id:'p2hikari',a:15,v:1,who:'ひかりの ようせい',ws:'光の妖精',col:'#ffe27a',k:'area',subj:'k',g:[15,20],t:'やみに のまれた 言葉を とりもどして！ 王宮で 国語の 問題を といてね',ts:'闇にのまれた言葉を、取り戻して！王宮で、国語の問題を解いてね。',r:{c:60,s:1}});
+SQ.slice(-14).forEach(q=>{SQK[q.id]=q});
+/* 第2部が ひらいて いるか */
+function p2Adv(p){SUBJ.forEach(s=>{if(p.fin[s]&&p.st[s]===MAXST){p.fin[s]=0;p.st[s]=MAXST+1;p.gg[s]=0;p.hh[s]=[];p.hint[s]=0}});
+ SUBX.forEach(s=>{if(p.fin[s]&&p.st[s]===MAXX){p.fin[s]=0;p.st[s]=MAXX+1;p.gg[s]=0;p.hh[s]=[];p.hint[s]=0}})}
+function p2Open(p){if(!p)return false;const was=p.p2;p.p2=1;p2Adv(p);p2Load();return !was}
+function p2Mig(p){if(!p)return;if(!Array.isArray(p.ar))p.ar=[];while(p.ar.length<AREAS.length)p.ar.push({p:[0,0,0,0,0,0],x:{}});
+ p.ar.forEach(a=>{if(!a.p)a.p=[0,0,0,0,0,0];if(!a.x)a.x={}});
+ if(p2On(p)){p.p2=1;p2Adv(p)}
+ if(p.p2){ALLS.forEach(s=>{if(p.st[s]>P2MAX[s])p.st[s]=P2MAX[s]})}}
+/* 第2部の もんだいを 読みこむ（第2部に 着いた子が いるときだけ） */
+let P2=null,P2st=0,P2fail=0,MAPW=0;const P2VER='1';
+function p2Load(){if(P2||P2st===1||Date.now()-P2fail<15000)return;P2st=1;
+ const done=()=>{try{if(!window.P2INIT)throw 0;P2=window.P2INIT({ri,pick,shuffle,numCh,strCh,wordCh,frHTML,readK,writeK,xfrom,xbank,KJL,XRB,XRBW,TYPEN});P2st=2;p2VoiceLoad()}catch(e){P2st=0;P2fail=Date.now()}};
+ try{const s=document.createElement('script');s.src='p2/p2.js?v='+P2VER;s.onload=done;s.onerror=()=>{P2st=0;P2fail=Date.now()};document.head.appendChild(s)}catch(e){P2st=0;P2fail=Date.now()}}
+/* 第2部の 録音（voice/p2）を いまの 録音の もくじに たす */
+let P2V=null,P2Vst=0;
+function p2VoiceLoad(){if(P2Vst||!window.fetch)return;P2Vst=1;
+ fetch('voice/p2/index.json?v='+P2VER).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{if(!j||!j.t||!j.p)throw 0;P2V=j;p2VoiceMerge()}).catch(()=>{P2Vst=0})}
+function p2VoiceMerge(){if(!P2V||!VV.idx||VV.idx.p2)return;const n=VV.idx.p.length;
+ P2V.p.forEach(x=>VV.idx.p.push('../p2/'+x));Object.keys(P2V.t).forEach(k=>{if(!VV.idx.t[k]){const e=P2V.t[k];VV.idx.t[k]=[e[0]+n,e[1],e[2]]}});VV.idx.p2=1;
+ try{if(window.PWA&&navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(r=>{if(r&&r.active)r.active.postMessage({t:'vv',base:'voice/p2/',p:P2V.p})}).catch(()=>{})}catch(e){}}
+setInterval(()=>{if(P2V&&VV.idx&&!VV.idx.p2)p2VoiceMerge();else if(P2&&!P2V&&!P2Vst)p2VoiceLoad();else if(!P2&&!P2st&&DB.ps.some(p2On))p2Load()},3000);
+if(DB.ps.some(p2On))p2Load();
+DB.ps.forEach(p2Mig);
+{const m0=mig;mig=function(p){m0(p);p2Mig(p)}}
+function p2Need(s,st){return (s==='m'||s==='k')?st>MAXST:isX(s)?st>MAXX&&!P2:false}
+function p2Gen(s,st,hint){if(isX(s)||!P2){p2Load();return null}
+ const q=s==='m'?P2.genM(st,hint):P2.genK(st,hint);q.s=s;q.subj=s==='m'?'math':'kana';q.st=st;
+ if(s==='m'&&typeof q.ans==='number'&&!q.keep){q.num=1;q.choices=[]}q.glow=!!hint&&!q.num;return q}
+/* 地図：はじまりの たいりく と あたらしい たいりく */
+const wOf=a=>a>=P2N?1:0;
+function map2Deco(){return `<g opacity=".95"><path d="M60 560Q120 520 200 540Q260 500 330 520" stroke="#e8d8a8" stroke-width="6" fill="none" opacity=".6"/>
+ <ellipse cx="330" cy="420" rx="110" ry="60" fill="#8fd8f0" stroke="#5ab0d8" stroke-width="4"/><path d="M270 420q10-6 20 0M350 440q10-6 20 0" stroke="#fff" stroke-width="3" fill="none"/>
+ <path d="M360 230L420 90L480 230z" fill="#8a5a4a" stroke="#5a3a30" stroke-width="4" stroke-linejoin="round"/><path d="M405 95Q420 105 435 95L428 112Q420 116 412 112z" fill="#ff6b3a"/>
+ <path d="M520 360L560 300L600 360z" fill="#b8a8d8" stroke="#8a7ab0" stroke-width="3"/><path d="M640 330L700 250L760 330z" fill="#a898c8" stroke="#8a7ab0" stroke-width="3"/>
+ <path d="M640 540Q700 500 800 520Q860 530 900 570H640z" fill="#2f6f9f" opacity=".55"/>
+ <path d="M800 120Q860 80 940 120Q960 200 940 300Q880 340 800 300Q780 200 800 120z" fill="#4a3f78" opacity=".45"/>
+ ${cloudS(880,110,2.2,'#6a5a8acc')}${cloudS(200,90,2,'#ffffffcc')}${pine(120,300,1.2)}${pine(150,320,1)}${tree(250,520,1.1)}</g>`}
+function mapSVG2(p){const ta=topArea(p),ids=[];for(let i=P2N;i<AREAS.length;i++)ids.push(i);let path='';
+ for(let i=P2N;i<AREAS.length-1;i++){const a=AREAS[i],b=AREAS[i+1];path+=`<path d="M${a.x} ${a.y}Q${(a.x+b.x)/2+(i%2?30:-30)} ${(a.y+b.y)/2+(i%2?-30:30)} ${b.x} ${b.y}" stroke="${i<ta?'#ffcf3a':'rgba(255,255,255,.75)'}" stroke-width="9" stroke-dasharray="4 16" stroke-linecap="round" fill="none"/>`}
+ const nd=ids.map(i=>{const f=AREAS[i],lock=!areaOpen(p,i),beat=p.ar[i].p[5],cur=i===ta,qb=sqBadge(p,i);let t=0;['adv',0,1,2,3,4,5].forEach(k=>{t+=starN(p,STK(i,k))});return `<g data-act="area" data-v="${i}" style="cursor:pointer" transform="translate(${f.x},${f.y})"><g class="${cur?'bob':''}">${fieldIcon(i,lock)}</g>
+  ${lock?'<g transform="translate(0,-4)"><rect x="-14" y="-6" width="28" height="22" rx="5" fill="#8d8aa3"/><path d="M-8 -6v-8a8 8 0 0 1 16 0v8" stroke="#8d8aa3" stroke-width="5" fill="none"/></g>':''}
+  ${beat?'<g transform="translate(44,-34)"><circle r="16" fill="#ffcf3a" stroke="#d89b00" stroke-width="3"/><path d="M-7 0l5 5 9-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></g>':''}
+  ${!lock&&qb?`<g transform="translate(-44,-34)"><circle r="15" fill="${qb==='★'?'#ffcf3a':'#fff'}" stroke="#d89b00" stroke-width="3"/><text y="7" text-anchor="middle" font-size="20" font-weight="900" fill="#2b2350">${qb}</text></g>`:''}
+  ${cur?`<g class="mpin" transform="translate(0,-60)"><path d="M0 26L-16 0a18 18 0 1 1 32 0z" fill="#ff5b5b" stroke="#fff" stroke-width="4"/><circle cy="-6" r="7" fill="#fff"/></g>`:''}
+  <text y="58" text-anchor="middle" font-size="21" font-weight="900" fill="${lock?'#8d8aa3':'#2b2350'}" stroke="#fff" stroke-width="6" paint-order="stroke">${lock?'？？？':f.n}</text>
+  ${lock?'':`<text y="80" text-anchor="middle" font-size="16" font-weight="900" fill="#6c6592" stroke="#fff" stroke-width="5" paint-order="stroke">はた ${p.ar[i].p.filter(Boolean).length}/6</text><text y="100" text-anchor="middle" font-size="16" font-weight="900" fill="#b77a00" stroke="#fff" stroke-width="5" paint-order="stroke">★ ${t}/21</text>`}</g>`}).join('');
+ return `<svg class="mapsvg" viewBox="0 0 1000 600"><defs><radialGradient id="sea2" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#7fb8e8"/><stop offset="1" stop-color="#3a6fb0"/></radialGradient></defs><rect width="1000" height="600" fill="url(#sea2)"/>
+  <g stroke="#fff" stroke-width="3" opacity=".5" fill="none"><path d="M40 90q14-8 28 0t28 0"/><path d="M900 560q14-8 28 0t28 0"/><path d="M60 570q14-8 28 0t28 0"/></g>
+  <path d="M60 520Q20 380 70 250Q100 120 240 90Q400 40 560 90Q700 50 820 80Q970 110 960 270Q990 430 900 520Q800 590 620 560Q480 600 330 570Q160 600 60 520z" fill="#e6dcb0" stroke="#f3e3a8" stroke-width="18" stroke-linejoin="round"/>${map2Deco()}
+  ${path}${nd}
+  <g transform="translate(70,60)"><circle r="34" fill="#fff" opacity=".85"/><path d="M0 -26L6 0L0 26L-6 0z" fill="#ff5b5b"/><text y="-30" text-anchor="middle" font-size="16" font-weight="900" fill="#2b2350">N</text></g></svg>`}
+{const ms1=mapSVG;mapSVG=function(p){if(MAPW===1&&p2On(p)&&!(URA&&uraOpen(p)))return mapSVG2(p);return ms1(p)}}
+{const rm1=R.map;R.map=()=>{const p=P;if(!p2On(p))MAPW=0;rm1();
+ const chip=$('#map .bar .chip');if(chip&&p2On(p)&&!(URA&&uraOpen(p)))chip.textContent=MAPW?'あたらしい たいりく':'はじまりの たいりく';
+ const bar=$('#map .bar .sp');if(bar&&p2On(p))bar.insertAdjacentHTML('beforebegin',`<button class="btn sm ${MAPW?'sun':'go'}" data-act="p2w" data-v="${MAPW?0:1}">${MAPW?'← はじまりの たいりく':'あたらしい たいりく →'}</button>`)}}
+{const am0=A.map;A.map=v=>{if(SCR!=='area'&&SCR!=='map'&&P)MAPW=topArea(P)>=P2N&&p2On(P)?1:0;am0(v)}}
+{const aa0=A.area;A.area=v=>{if(!(URA&&uraOpen(P)))MAPW=wOf(+v);aa0(v)}}
+A.p2w=v=>{MAPW=+v?1:0;URA=false;SFX.pop();say(MAPW?'新しい大陸だよ！':'はじまりの大陸だよ！');R.map()};
+/* 第2部が ひらいた ときの おしらせ */
+{const xr1=xoRun;xoRun=async function(m){if(m!=='p2open')return xr1(m);const p=P;if(!p)return true;p.p2seen=1;save();SFX.open();
+ say('海の向こうに、新しい大陸が見えたよ！ここからは、小学4年生から6年生の冒険だよ！');
+ await ov(`<svg viewBox="-80 -70 160 130" width="200">${fieldIcon(P2N)}</svg><h2>あたらしい たいりくが みえた！</h2><p>うみの むこうに 「だい2ぶ」の ぼうけんが まっているよ。<br>ここからは 小学4年生〜6年生の もんだい。<br>${esc(p.name)}の なかまも、そうびも、ずかんも そのまま いっしょ！</p>`,[{t:'いってみよう',c:'go'}]);return true}}
+/* むかしの きろくで 大魔王を もう たおしていた子には、いちどだけ おしらせ */
+{const rh0=R.home;R.home=()=>{rh0();const p=P;if(p&&p.p2&&!p.p2seen){p.p2seen=1;save();setTimeout(()=>{if(SCR==='home'&&P===p)xoRun('p2open')},900)}}}
+/* テスト用：第2部も ぜんぶ くりあ */
+function tpMaxAll2(p){tpMaxAll(p);p2Open(p);ALLS.forEach(s=>{p.st[s]=P2MAX[s];p.fin[s]=1;p.gg[s]=0;p.hh[s]=[];p.hint[s]=0});p.ar.forEach(a=>{a.p=a.p.map(()=>1)});p.p2seen=1}
+A.tpAll2=()=>{if(!TMODE)return;const p=DB.ps[parTab];if(!p.color){toast('先に子どもの画面で、このテストのキャラクターをつくってください');return}tpMaxAll2(p);save();toast('第2部まで ぜんぶ ひらきました');R.parent()};
+
 
 show('sel');
 {const b=document.getElementById('boot');if(b)b.remove()}
