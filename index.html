@@ -564,6 +564,43 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 #tpb{position:fixed;left:10px;bottom:10px;z-index:45;display:flex;align-items:center;gap:8px;background:#ff7a59;color:#fff;font-weight:900;font-size:15px;padding:5px 6px 5px 14px;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.18);pointer-events:auto}
 #tpb .tpx{background:#fff;color:#c2462a;font-weight:900;font-size:15px;border:0;border-radius:999px;padding:6px 12px;min-height:0}
 .tpcard{border:3px dashed #ff7a59}
+/* なかまの かつやく（12-12） */
+.nkfav{display:inline-block;color:#fff;font-size:11px;font-weight:900;border-radius:999px;padding:1px 8px;margin-top:2px;white-space:nowrap}
+.nkevb{display:inline-block;background:#ffcf3a;color:#6b4a00;font-size:11px;font-weight:900;border-radius:999px;padding:1px 8px;margin-top:2px}
+.nkpw{display:flex;gap:8px;align-items:flex-start;font-weight:700;font-size:15px;padding:4px 0;color:#9d97b8}
+.nkpw b{width:22px;text-align:center;flex:none}
+.nkpw.on{color:var(--ink,#2b2350)}
+.nkpw.on b{color:#3fbf6f}
+.nkpw .small{font-weight:400}
+.nkchip{background:#e3dcff}
+.yknkb .nkm.nkfv svg{filter:drop-shadow(0 0 6px #ffe27a) drop-shadow(0 0 3px #ffcf3a)}
+.nkpop{position:absolute;left:50%;top:-16px;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:900;color:#fff;background:#8a6cf0;border-radius:999px;padding:1px 7px;animation:nkpop 1.3s ease-out forwards;pointer-events:none}
+.nkpop.fv{background:#ff9e2c}.nkpop.gd{background:#2f74d0}
+@keyframes nkpop{0%{opacity:0;transform:translate(-50%,6px)}20%{opacity:1;transform:translate(-50%,-4px)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-14px)}}
+#me{position:relative}
+.nksh{position:absolute;left:50%;top:30%;width:44%;transform:translate(-50%,-50%);animation:nksh 1.6s ease-out forwards;pointer-events:none;z-index:4}
+.nksh svg{display:block;width:100%;height:auto}
+@keyframes nksh{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+.nkgm{color:#2f74d0}
+.dots i.nkg{background:#7cc4ff;box-shadow:0 0 0 3px #2f74d0 inset}
+.ch.nkx{opacity:.18;text-decoration:line-through}
+.nkhm{margin:8px 0 0;font-weight:900;color:#6247c9;font-size:20px}
+.zc.nks svg{filter:brightness(0);opacity:.22}
+.nkevo{position:relative;width:200px;height:200px;margin:0 auto}
+.nkevo>div{position:absolute;inset:0}
+.nkevo svg{width:100%;height:100%}
+.nkevo .a{animation:nkeva 2.2s ease-in forwards}
+.nkevo .b{opacity:0;animation:nkevb 2.2s ease-out forwards}
+@keyframes nkeva{0%,30%{opacity:1;filter:none}55%{opacity:1;filter:brightness(3)}70%,100%{opacity:0;filter:brightness(3)}}
+@keyframes nkevb{0%,55%{opacity:0;transform:scale(.6)}75%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+.kroom .knk{position:absolute;width:13%;animation:khop 1.6s ease-in-out infinite}
+.kroom .knk.tap{cursor:pointer}
+.kroom .knk svg{display:block;width:100%;height:auto}
+.kroom .knk.hop{animation:ykhop .6s}
+.kroom .knb{position:absolute;z-index:5;max-width:44%;background:#fff;color:#2b2350;border-radius:16px;padding:6px 10px;font-weight:700;font-size:15px;line-height:1.35;box-shadow:0 3px 0 rgba(0,0,0,.15);border:3px solid #8a6cf0;animation:nkpopb .25s ease-out}
+.kroom .knb b{display:block;font-size:12px;color:#8a6cf0}
+@keyframes nkpopb{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.kroom .knk,.nkevo .a,.nkevo .b,.nksh{animation:none}.nkevo .a{opacity:0}.nkevo .b{opacity:1}}
 </style>
 </head>
 <body>
@@ -969,7 +1006,7 @@ function sayDev(t,force){vvHush();if((!DB.voice&&!force)||!('speechSynthesis' in
   if(ss.speaking||ss.pending){ss.cancel();setTimeout(()=>{try{ss.speak(u)}catch(e){}},90)}else ss.speak(u)}catch(e){}}
 
 /* ---------- 録音の声（VOICEVOX:春日部つむぎ）：前もって作った音声を鳴らす。ない文は端末の声 ---------- */
-const VV={idx:null,st:0,fail:0,pk:{},pw:{},buf:{},bufK:[],rng:{},tok:0,ss:[],base:'voice/v7/',name:'春日部つむぎ'};
+const VV={idx:null,st:0,fail:0,pk:{},pw:{},buf:{},bufK:[],rng:{},tok:0,ss:[],base:'voice/v8/',name:'春日部つむぎ'};
 /* 数の入った文は、数の読み（せん・ひゃく…）と文の部品に分けて、録音をつなげて鳴らす */
 /* 数の入った文を、録音の部品（数＋助数詞／ことば）に分ける */
 const VVCT=['キロメートル','キログラム','ミリリットル','デシリットル','メートル','リットル','センチ','グラム','ミリ','キロ','km','mm','cm','kg','mL','dL','m','g','L','番目','分の','時','分','秒','個','本','枚','台','人','冊','円','羽','回','日','列','きゃく','ふくろ','はこ','くみ','さら','まい','にん','だい','さつ','えん','ほん','ぽん','ぼん','こ','わ'];
@@ -3276,6 +3313,141 @@ A.p2w=v=>{MAPW=+v?1:0;URA=false;SFX.pop();say(MAPW?'新しい大陸だよ！':'�
 function tpMaxAll2(p){tpMaxAll(p);p2Open(p);ALLS.forEach(s=>{p.st[s]=P2MAX[s];p.fin[s]=1;p.gg[s]=0;p.hh[s]=[];p.hint[s]=0});p.ar.forEach(a=>{a.p=a.p.map(()=>1)});p.p2seen=1}
 A.tpAll2=()=>{if(!TMODE)return;const p=DB.ps[parTab];if(!p.color){toast('先に子どもの画面で、このテストのキャラクターをつくってください');return}tpMaxAll2(p);save();toast('第2部まで ぜんぶ ひらきました');R.parent()};
 
+
+/* ---------- なかまの かつやく（12-12）：ぼすせんの たすけ・とくいな きょうか・しんか・むげんの とう・ひみつきち ---------- */
+const NKFC={m:'#4aa3ff',k:'#ff6b8a',r:'#3fbf6f',h:'#ffa63a'},NKFL={m:'さ',k:'こ',r:'り',h:'しゃ'},NKFN={m:'さんすう',k:'こくご',r:'りか',h:'しゃかい'};
+/* とくいな きょうか（もんすたーごとに きまる。いろちがいは もとの もんすたーと おなじ） */
+function nkFav(n){const b=nkBase(n);let i=ZK_M.indexOf(b);if(i<0){i=0;for(const c of b)i+=c.charCodeAt(0)}return ALLS[i%4]}
+const nkEvo=(p,n)=>!!(p&&p.nk&&p.nk[n]&&p.nk[n].lv>=NKMAX);
+let NKQ=null;
+/* しんかした すがた：はね・ひかりの わ・とくいの しるし */
+function nkEvoSVG(n){const f=nkFav(n),c=NKFC[f],inner=nkSVG0(n).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
+ const wing=`<path d="M46 104Q2 74 -2 26Q22 44 36 36Q30 62 50 72Q40 84 58 96z" fill="#fff" stroke="${c}" stroke-width="5" stroke-linejoin="round"/><path d="M20 52Q30 70 44 80" stroke="${c}" stroke-width="3" fill="none" opacity=".6"/>`;
+ return `<svg viewBox="-12 -24 224 232"><circle cx="100" cy="108" r="102" fill="${c}" opacity=".16"/><circle cx="100" cy="108" r="84" fill="${c}" opacity=".12"/>
+ <g>${wing}</g><g transform="translate(200,0) scale(-1,1)">${wing}</g><g>${inner}</g>
+ <ellipse cx="100" cy="-8" rx="34" ry="9" fill="none" stroke="#ffcf3a" stroke-width="7"/><ellipse cx="100" cy="-8" rx="34" ry="9" fill="none" stroke="#fff6b0" stroke-width="2"/>
+ ${[[14,8],[188,14],[6,160],[194,150]].map(([x,y],k)=>`<g class="twk" style="animation-delay:${k*.3}s">${STARP(x,y,9,'#fff6b0','#ffcf3a')}</g>`).join('')}
+ <g transform="translate(178,182)"><circle r="21" fill="${c}" stroke="#fff" stroke-width="4"/><text y="${f==='h'?6:7}" text-anchor="middle" font-size="${f==='h'?15:21}" font-weight="900" fill="#fff">${NKFL[f]}</text></g></svg>`}
+const nkSVG0=nkSVG;
+function nkArt(p,n){return nkEvo(p,n)?nkEvoSVG(n):nkSVG0(n)}
+nkSVG=function(n){return nkArt(P,n)};
+const nkFavChip=n=>{const f=nkFav(n);return `<span class="nkfav" style="background:${NKFC[f]}">とくい：${NKFN[f]}</span>`};
+/* なかまの ちから（つれている なかまの れべるの ごうけい） */
+function nkHelp(p){const pw=nkPow(p),on=p.pt.length>0;return {pw,h:on?1:0,hn:pw>=15?2:1,g:!on?0:pw>=24?2:pw>=6?1:0,tw:pw>=12?1:0,twc:Math.min(3,Math.floor(pw/8))}}
+const NKBOSS={boss:1,uboss:1};
+/* そだつ：とくいな きょうかで せいかい すると 3ばい。れべる 10で しんか */
+nkGain=function(p){const ups=[],q=NKQ;p.pt.forEach(n=>{const k=p.nk[n];if(!k||k.lv>=NKMAX)return;k.x+=q&&q.s===nkFav(n)?3:1;
+ while(k.lv<NKMAX&&k.x>=nkNeed(k.lv)){k.x-=nkNeed(k.lv);k.lv++;if(k.lv>=NKMAX){k.x=0;if(B)(B.nkev||(B.nkev=[])).push(n)}else if(ups.indexOf(n)<0)ups.push(n)}});return ups};
+/* たたかいの はじめ：ぼすせんの たすけ、とうの はーと */
+{const exS1=exStart;exStart=function(o){exS1(o);if(!B)return;B.nkh=null;B.nkg=[];
+ if(NKBOSS[B.kind]&&!B.co&&P&&P.pt.length){const h=nkHelp(P);B.nkh={h:h.h,hn:h.hn,g:h.g}}
+ if(B.kind==='tower'&&P&&P.pt.length){const h=nkHelp(P);B.allow+=h.tw;B.nktw=h}}}
+/* こたえた あと：とくいの しるし、かばう */
+function nkPop(i,t,cls){const w=$('#yknkb');if(!w)return;const e=w.querySelectorAll('.nkm')[i];if(!e)return;e.classList.remove('hop');void e.offsetWidth;e.classList.add('hop');const c=document.createElement('b');c.className='nkpop '+(cls||'');c.textContent=t;e.appendChild(c);setTimeout(()=>c.remove(),1300)}
+{const an2=answer;answer=function(k){if(!B||B.lock||!B.q)return an2(k);const q=B.q;if(q.num&&B.pin==='')return an2(k);const c0=B.res.length;
+ NKQ=q;try{an2(k)}finally{NKQ=null}if(!B||B.res.length===c0)return;const ok=B.res[c0];
+ if(ok&&P&&P.pt.length&&!B.co&&B.kind!=='test')P.pt.forEach((n,i)=>{if(nkFav(n)===q.s&&P.nk[n]&&P.nk[n].lv<NKMAX)setTimeout(()=>nkPop(i,'とくい！','fv'),250)});
+ if(!ok&&B.nkh&&B.nkh.g>0){B.nkh.g--;B.nkg.push(c0);const who=P.pt.slice().sort((a,b)=>P.nk[b].lv-P.nk[a].lv)[0];
+  setTimeout(()=>{if(SCR!=='battle')return;const msg=$('#msg');if(msg)msg.insertAdjacentHTML('beforeend',`<br><b class="nkgm">🛡 ${esc(who)}が かばって くれた！</b>`);
+   const me=$('#me');if(me){const s=document.createElement('div');s.className='nksh';s.innerHTML=`<svg viewBox="0 0 100 110"><path d="M50 6L90 20V54Q90 88 50 104Q10 88 10 54V20z" fill="#7cc4ff" stroke="#2f74d0" stroke-width="7" stroke-linejoin="round"/><path d="M50 20L76 30V54Q76 78 50 90z" fill="#fff" opacity=".45"/></svg>`;me.appendChild(s);setTimeout(()=>s.remove(),1600)}
+   nkPop(Math.max(0,P.pt.indexOf(who)),'まもる！','gd');SFX.up();const d=document.querySelectorAll('.dots i')[c0];if(d)d.classList.add('nkg')},500)}}}
+/* ひんと：まちがいの こたえを けす（かずを いれる もんだいは さいしょの すうじ） */
+function nkHintApply(){const q=B&&B.q;if(!q)return;
+ if(q.num&&q.nkh){const m=$('#nkhm');if(!m){const b=$('#battle .qbox');if(b)b.insertAdjacentHTML('beforeend',`<p class="nkhm" id="nkhm">🤝 ${q.nkh}</p>`)}}
+ if(q.nkx)document.querySelectorAll('.ch').forEach((b,j)=>{if(q.nkx.indexOf(j)>=0){b.classList.add('dim','nkx');b.disabled=true;b.removeAttribute('data-act')}})}
+function nkHintBtn(){if(!B||!B.nkh||B.lock)return '';const q=B.q;const can=B.nkh.h>0&&!q.nkx&&!q.nkh&&(q.num||q.choices&&q.choices.length>2);
+ return can?`<button class="btn sm pur" data-act="nkhint">🤝 なかまの ひんと</button>`:''}
+/* たたかいの がめん */
+{const rb1=R.battle;R.battle=()=>{rb1();if(!B||!B.q)return;const q=B.q;
+ if(B.nkh){const bar=$('#battle .bar .sp');if(bar)bar.insertAdjacentHTML('beforebegin',`<span class="chip nkchip">🤝 ひんと ${B.nkh.h}${B.nkh.g||B.nkg.length?` 🛡 ${B.nkh.g}`:''}</span>`);
+  const ag=$('#battle [data-act="again"]');const hb=nkHintBtn();if(ag&&hb)ag.insertAdjacentHTML('afterend',hb);nkHintApply();
+  (B.nkg||[]).forEach(i=>{const d=document.querySelectorAll('.dots i')[i];if(d)d.classList.add('nkg')})}
+ if(P&&P.pt.length&&!B.co&&B.kind!=='test'){const els=document.querySelectorAll('#yknkb .nkm');P.pt.forEach((n,i)=>{if(els[i]&&nkFav(n)===q.s)els[i].classList.add('nkfv')})}
+ if(B.kind==='tower'&&B.nktw&&B.nktw.tw){const t=$('#ykmiss');if(t)t.title='なかまの ちから'}}}
+/* おわり：かばって もらった もんだいは、ほしと よるの ぼすの はんていで せいかいと おなじに かぞえる */
+{const eb2=endBattle;endBattle=function(){if(!B||B.co)return eb2();const p=P;
+ if(B.nkg&&B.nkg.length&&NKBOSS[B.kind]){const r0=B.res;B.res=r0.map((v,i)=>v||B.nkg.indexOf(i)>=0);try{eb2()}finally{if(B)B.res=r0}}else eb2();
+ if(!B)return;
+ if(B.kind==='tower'&&!B.tfail&&B.nktw&&B.nktw.twc){const c=B.nktw.twc;p.coins+=c;B.coin+=c;B.nktwc=c}
+ (B.nkev||[]).forEach(n=>B.msgs.push('nk2:ev:'+n));B.nkev=[];save()}}
+{const rr1=R.result;R.result=()=>{rr1();if(!B||B.co)return;const row=(t,v)=>`<div class="rrow" style="color:var(--pur,#6247c9)"><span>${t}</span><b>${v}</b></div>`;
+ const h=$('#result .card .rrow:last-of-type');let add='';
+ if(B.nkg&&B.nkg.length)add+=row('🛡 なかまが かばって くれた',B.nkg.length+'かい');
+ if(B.nktwc)add+=row('🤝 なかまの こいん','+'+B.nktwc);
+ if(add){const rs=document.querySelectorAll('#result .card .rrow');const l=rs[rs.length-1];if(l)l.insertAdjacentHTML('afterend',add)}}}
+/* しんかの おしらせ */
+async function nkEvoOv(p,n){const k=p.nk[n];if(!k||k.ev)return;k.ev=1;save();SFX.reveal&&SFX.reveal();
+ await ov(`<div class="nkevo"><div class="a">${nkSVG0(n)}</div><div class="b">${nkEvoSVG(n)}</div></div><h2>${esc(n)}が しんか した！</h2><p>れべる 10の かがやく すがたに なったよ。${nkFavChip(n)}<br>ずかんの「なかまの すがた」に のったよ。</p>`,[{t:'やったー！',c:'go'}]);SFX.fanfare()}
+{const xr2=xoRun;xoRun=async function(m){if(typeof m!=='string'||m.indexOf('nk2:')!==0)return xr2(m);const p=P;if(!p)return true;
+ if(m.indexOf('nk2:ev:')===0){const n=m.slice(7);if(p.nk[n]&&!p.nk[n].ev){say('仲間が、進化したよ！');await nkEvoOv(p,n)}return true}
+ if(m==='nk2:new'){SFX.open();say('仲間が、もっと活躍するよ！');await ov(`<div class="burst" style="max-width:200px;margin:0 auto">${ZK_M[0]?nkEvoSVG(ZK_M[0]):''}</div><h2>なかまが もっと かつやく するよ！</h2><p style="text-align:left;line-height:1.8">🤝 <b>ぼすせん</b>：なかまが ひんとを くれて、まちがいを かばって くれる<br>🌟 <b>とくいな きょうか</b>：とくいな きょうかで せいかい すると 3ばい そだつ<br>👑 <b>しんか</b>：れべる 10で かがやく すがたに<br>🗼 <b>むげんの とう</b>：はーとと こいんが ふえる<br>🏠 <b>ひみつきち</b>：なかまが あそんでいるよ。はなしかけてみよう</p>`,[{t:'わかった',c:'go'}]);return true}
+ return true}}
+/* おうち：はじめての おしらせ・まえから れべる 10の なかま */
+{const rh2=R.home;R.home=()=>{rh2();const p=P;if(!p||!p.tested||!p.yf)return;
+ const ev=Object.keys(p.nk||{}).filter(n=>p.nk[n].lv>=NKMAX&&!p.nk[n].ev);const nw=!p.yf.nk2;if(!nw&&!ev.length)return;p.yf.nk2=1;save();
+ setTimeout(async()=>{if(SCR!=='home'||P!==p)return;if(nw)await xoRun('nk2:new');for(const n of ev){if(SCR!=='home'||P!==p)break;await xoRun('nk2:ev:'+n)}},1300)}}
+/* なかまの へや */
+function nkPowCard(p){const h=nkHelp(p),pw=h.pw,ln=(on,t,need)=>`<div class="nkpw${on?' on':''}"><b>${on?'✓':'🔒'}</b><span>${t}${on?'':`<span class="small">（ごうけい Lv ${need}で）</span>`}</span></div>`;
+ return `<div class="card"><h3 style="margin:0 0 6px">なかまの ちから <span class="small">つれている なかまの れべるの ごうけい <b style="font-size:22px">${pw}</b></span></h3>
+ ${ln(p.pt.length>0,'ぼすせんで ひんとを 1かい（まちがいを '+(pw>=15?'2つ':'1つ')+' けす）',1)}
+ ${ln(pw>=15,'ひんとで まちがいを 2つ けす',15)}
+ ${ln(pw>=6,'ぼすせんで まちがいを 1かい かばう',6)}
+ ${ln(pw>=24,'かばうが 2かいに',24)}
+ ${ln(pw>=12,'むげんの とうで はーとが 1つ ふえる',12)}
+ ${ln(pw>=8,'むげんの とうで 1かいごとに こいん +'+Math.max(1,h.twc),8)}
+ <p class="small" style="margin:6px 0 0">とくいな きょうかで せいかい すると、その なかまは 3ばい そだつよ。れべる 10で しんか！</p></div>`}
+{const rn1=R.nakama;R.nakama=()=>{rn1();const p=P;
+ document.querySelectorAll('#nakama .yknk').forEach(b=>{const n=b.dataset.v;if(!p.nk[n])return;const sp=b.querySelector('.small');if(sp)sp.insertAdjacentHTML('afterend',nkFavChip(n)+(nkEvo(p,n)?'<span class="nkevb">しんか</span>':''))});
+ document.querySelectorAll('#nakama .ykpt>div').forEach((d,i)=>{const n=p.pt[i];if(n&&p.nk[n])d.insertAdjacentHTML('beforeend',nkFavChip(n))});
+ const c=$('#nakama .card');if(c)c.insertAdjacentHTML('afterend',nkPowCard(p))}}
+/* むげんの とう */
+{const rt1=R.tower;R.tower=()=>{rt1();const p=P,h=nkHelp(p);const s=$('#tower .side .card');if(!s)return;
+ s.insertAdjacentHTML('beforeend',`<div class="nkpw${p.pt.length?' on':''}" style="margin-top:8px"><b>🤝</b><span>${p.pt.length?`なかまの ちから（ごうけい Lv ${h.pw}）：${h.tw?'はーと +1、':''}${h.twc?`1かいごとに こいん +${h.twc}`:''}${!h.tw&&!h.twc?'ごうけい Lv 8から こいんが ふえるよ':''}`:'なかまを つれて いくと、はーとや こいんが ふえるよ'}</span></div>`)}}
+/* ずかん：なかまの すがた */
+{const rz1=R.zukan;R.zukan=()=>{const p=P,cur=zkTab;if(cur==='nk')zkTab='r';rz1();zkTab=cur;const tabs=$('#zukan .tabs');if(!tabs)return;
+ const ev=b=>[b,'いろちがい '+b].filter(n=>nkEvo(p,n)),cnt=ZK_M.filter(b=>ev(b).length).length;
+ tabs.insertAdjacentHTML('beforeend',`<button class="btn sm ${cur==='nk'?'cur':''}" data-act="zkt" data-v="nk">👑 なかまの すがた ${cnt}/${ZK_M.length}</button>`);
+ if(cur!=='nk')return;tabs.querySelectorAll('.btn').forEach(b=>{if(b.dataset.v!=='nk')b.classList.remove('cur')});const card=tabs.parentNode;while(tabs.nextSibling)card.removeChild(tabs.nextSibling);
+ const cell=b=>{const e=ev(b),own=[b,'いろちがい '+b].filter(n=>p.nk[n]).sort((x,y)=>p.nk[y].lv-p.nk[x].lv)[0];
+  if(e.length)return `<div class="zc">${nkEvoSVG(e[0])}<span class="n">かがやく ${esc(nkBase(e[0]))}</span>${nkFavChip(b)}</div>`;
+  if(own)return `<div class="zc">${nkSVG0(own)}<span class="n">${esc(own)}</span><span class="small">Lv ${p.nk[own].lv}/10</span></div>`;
+  return `<div class="zc nks">${foeSVG(b)}<span class="n">？？？</span></div>`};
+ card.insertAdjacentHTML('beforeend',`<div class="xp" style="margin:0 0 12px"><i style="width:${cnt/ZK_M.length*100}%;background:linear-gradient(90deg,#ffcf3a,#ff9ec4)"></i></div><p class="small" style="margin:0 0 8px">なかまを れべる 10まで そだてると、かがやく すがたに しんか するよ。</p><div class="zkg">${ZK_M.map(cell).join('')}</div>`)}}
+/* ひみつきち：なかまが すんでいる */
+const NKSPOT=[[2,62],[14,71],[66,68]];
+function nkHome(p){if(!p||!p.nk)return [];const all=Object.keys(p.nk),pt=(p.pt||[]).filter(n=>p.nk[n]);return pt.concat(all.filter(n=>pt.indexOf(n)<0).sort((a,b)=>p.nk[b].lv-p.nk[a].lv)).slice(0,3)}
+{const kr1=kRoomSVG;kRoomSVG=function(p,o){let s=kr1(p,o);o=o||{};const ns=nkHome(p);if(!ns.length)return s;
+ const add=ns.map((n,i)=>`<div class="knk${o.ro?'':' tap'}" style="left:${NKSPOT[i][0]}%;top:${NKSPOT[i][1]}%;animation-delay:${i*.5}s" ${o.ro?'':`data-act="nktalk" data-v="${esc(n)}"`}>${nkArt(p,n)}</div>`).join('');
+ return s.replace(/<\/div>$/,add+'</div>')}}
+const NKTL={
+ g:[['きょうも いっしょに がんばろうね！','今日も、いっしょにがんばろうね！'],['ここ、すごく いごこちが いいよ。','ここ、すごく居心地がいいよ。'],['つぎの ぼうけん、たのしみだな！','次の冒険、楽しみだな！'],['まちがえても だいじょうぶ。ちょうせんが だいじ！','間違えても大丈夫。挑戦が大事！'],['いっしょに いると ちからが わいてくるよ。','いっしょにいると、力がわいてくるよ。'],['ぼすなんか こわくないよ！','ボスなんか、こわくないよ！'],['また あそびに きてね！','また遊びに来てね！'],['きょうは どんな もんだいが でるかな？','今日は、どんな問題が出るかな？']],
+ m:[['かずの もんだい、だいすき！','数の問題、大好き！'],['さんすうで せいかい すると、ぐんぐん そだつよ！','算数で正解すると、ぐんぐん育つよ！']],
+ k:[['ことばの もんだい、だいすき！','言葉の問題、大好き！'],['こくごで せいかい すると、ぐんぐん そだつよ！','国語で正解すると、ぐんぐん育つよ！']],
+ r:[['しぜんの ふしぎ、だいすき！','自然のふしぎ、大好き！'],['りかで せいかい すると、ぐんぐん そだつよ！','理科で正解すると、ぐんぐん育つよ！']],
+ h:[['まちの ひみつ、だいすき！','町のひみつ、大好き！'],['しゃかいで せいかい すると、ぐんぐん そだつよ！','社会で正解すると、ぐんぐん育つよ！']],
+ lo:[['もっと つよく なりたいな。','もっと強くなりたいな。']],mid:[['だいぶ つよく なったでしょ？','だいぶ強くなったでしょ？']],
+ nine:[['もうすこしで しんか できそう！','もう少しで、進化できそう！']],
+ ev:[['しんかして ちからが みなぎってる！','進化して、力がみなぎってる！'],['ぼすせんでも まかせてね！','ボス戦でも、まかせてね！']],
+ out:[['こんどは ぼうけんに つれていってね。','今度は、冒険に連れて行ってね。']],
+ am:[['おはよう！ きょうも がんばろう！','おはよう！今日もがんばろう！']],pm:[['こんばんは！ きょうも おつかれさま。','こんばんは！今日もおつかれさま。']],
+ gift:['はい、おみやげ！ こいんを どうぞ。','はい、おみやげ！コインをどうぞ。']};
+function nkLine(p,n){const k=p.nk[n],h=new Date().getHours(),pool=[].concat(NKTL.g,NKTL[nkFav(n)]);
+ if(k.lv>=NKMAX)pool.push(...NKTL.ev,...NKTL.ev);else if(k.lv>=9)pool.push(...NKTL.nine,...NKTL.nine);else if(k.lv>=5)pool.push(...NKTL.mid);else pool.push(...NKTL.lo);
+ if(p.pt.indexOf(n)<0)pool.push(...NKTL.out,...NKTL.out);if(h>=5&&h<11)pool.push(...NKTL.am);if(h>=17)pool.push(...NKTL.pm);
+ let l=pick(pool);if(pool.length>1&&p.nkl&&l[0]===p.nkl)l=pick(pool.filter(x=>x[0]!==p.nkl));return l}
+A.nktalk=v=>{const p=P;if(!p||!p.nk||!p.nk[v]||SCR!=='kichi')return;const t=today();if(!p.nkt||p.nkt.d!==t)p.nkt={d:t,n:{}};
+ let l,gift=false;if(!p.nkt.n[v]){p.nkt.n[v]=1;gift=true;l=NKTL.gift;p.coins+=2}else l=nkLine(p,v);p.nkl=l[0];save();
+ const i=nkHome(p).indexOf(v),room=$('#kichi .kroom');if(!room||i<0)return;room.querySelectorAll('.knb').forEach(e=>e.remove());
+ const el=room.querySelectorAll('.knk')[i];if(el){el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop')}
+ const b=document.createElement('div');b.className='knb'+(i===2?' r':'');b.style.left=(NKSPOT[i][0]+(i===2?-14:2))+'%';b.style.top=Math.max(2,NKSPOT[i][1]-22)+'%';b.innerHTML=`<b>${esc(v)}</b>${esc(l[0])}${gift?'<span class="small"> ＋こいん 2</span>':''}`;room.appendChild(b);setTimeout(()=>b.remove(),4200);
+ if(gift)SFX.coin();say(l[1])};
+{const rk1=R.kichi;R.kichi=()=>{rk1();const p=P,ns=nkHome(p);const c=document.querySelectorAll('#kichi .kside .card')[1];if(!c||!ns.length)return;
+ c.insertAdjacentHTML('beforeend',`<p class="small" style="margin:6px 0 0">🤝 なかまが ${ns.length}たい すんでいるよ。おすと はなしかけられるよ（1にちに 1かい おみやげ）。</p>`)}}
+A.nkhint=()=>{if(!B||B.lock||!B.nkh||B.nkh.h<=0||SCR!=='battle')return;const q=B.q;if(!q||q.nkx||q.nkh)return;
+ if(q.num){const a=String(q.ans);q.nkh=`こたえは ${a.length}けた。さいしょの すうじは ${a[0]}`}
+ else{const w=[];q.choices.forEach((c,j)=>{if(c.val!==q.ans)w.push(j)});const n=Math.min(B.nkh.hn,q.choices.length-2,w.length);if(n<1)return;q.nkx=shuffle(w).slice(0,n)}
+ B.nkh.h--;const hb=$('#battle [data-act="nkhint"]');if(hb)hb.remove();const ch=$('#battle .nkchip');if(ch)ch.textContent=`🤝 ひんと ${B.nkh.h}${B.nkh.g||B.nkg.length?` 🛡 ${B.nkh.g}`:''}`;
+ nkHintApply();nkPop(Math.floor(Math.random()*P.pt.length),'ひんと！','fv');SFX.reveal?SFX.reveal():SFX.pop();say('仲間のヒントだよ！')};
 
 show('sel');
 {const b=document.getElementById('boot');if(b)b.remove()}
