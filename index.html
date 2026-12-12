@@ -206,7 +206,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 .ob.qm{display:grid;place-items:center;font-size:40px;font-weight:900;color:var(--pur);border:4px dashed var(--pur);border-radius:14px}
 .objs.pt .ob{width:48px;height:48px}.objs.pt{max-width:320px}
 .emo{font-size:clamp(80px,11vw,120px);line-height:1.1}
-.kh{color:#d9473a;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.kh{color:#d9473a;font-weight:900}
 .sent{font-size:clamp(26px,3.4vw,36px);font-weight:900;margin:4px 0}
 .npin{font-size:48px;font-weight:900;min-height:70px;background:var(--panel);border-radius:20px;text-align:center;box-shadow:0 6px 0 var(--line);letter-spacing:.06em}
 .npin.okp{background:var(--ok);color:#fff}.npin.ngp{background:#ede6ff;color:var(--pur)}
@@ -953,7 +953,7 @@ function sayDev(t,force){vvHush();if((!DB.voice&&!force)||!('speechSynthesis' in
   if(ss.speaking||ss.pending){ss.cancel();setTimeout(()=>{try{ss.speak(u)}catch(e){}},90)}else ss.speak(u)}catch(e){}}
 
 /* ---------- 録音の声（VOICEVOX:春日部つむぎ）：前もって作った音声を鳴らす。ない文は端末の声 ---------- */
-const VV={idx:null,st:0,fail:0,pk:{},pw:{},buf:{},bufK:[],rng:{},tok:0,ss:[],base:'voice/v5/',name:'春日部つむぎ'};
+const VV={idx:null,st:0,fail:0,pk:{},pw:{},buf:{},bufK:[],rng:{},tok:0,ss:[],base:'voice/v6/',name:'春日部つむぎ'};
 /* 数の入った文は、数の読み（せん・ひゃく…）と文の部品に分けて、録音をつなげて鳴らす */
 /* 数の入った文を、録音の部品（数＋助数詞／ことば）に分ける */
 const VVCT=['キロメートル','キログラム','ミリリットル','デシリットル','メートル','リットル','センチ','グラム','ミリ','キロ','km','mm','cm','kg','mL','dL','m','g','L','番目','分の','時','分','秒','個','本','枚','台','人','冊','円','羽','回','日','列','きゃく','ふくろ','はこ','くみ','さら','まい','にん','だい','さつ','えん','ほん','ぽん','ぼん','こ','わ'];
@@ -1779,7 +1779,7 @@ function ekMis(t){const a=t.split(''),r=Math.random(),idx=()=>{let i;do{i=Math.f
 const ekLow=t=>t.toLowerCase();
 const ekIsWord=t=>EKALL.some(x=>ekLow(x.en)===ekLow(t));
 function ekChoiceJa(w,st){return w.p&&st<=6?{html:`<span class="xc">${ekPic(w.p,46)}<span class="pl">${ekEsc(w.ja)}</span></span>`,val:w.ja}:{label:w.ja,val:w.ja,word:1}}
-function genE(st,hint){
+function genEn(st,hint){
  let pool=ekOf(st);if(st>1&&Math.random()<.2)pool=EKALL.filter(w=>w.st<st&&w.st>=st-3);
  const w=ekRnd(pool),n=st<=3?3:4,jaS=w.ja.replace(/（[^）]*）/g,'');
  const can={listen:!!w.p,pic:!!w.p&&w.p.indexOf('n:')!==0};
@@ -1820,7 +1820,7 @@ function genF(st,hint){
  if(t==='flag'){const ty=sim?'f_sim':'f_flag';
   return ekQ(ty,`「${nm}」の こっきは どれ？`,`${nm}の国旗は、どれかな？`,'',{html:`<span class="ekf">${flagSVG(x.c,150)}</span>`,val:x.k},wr.map(y=>({html:`<span class="ekf">${flagSVG(y.c,150)}</span>`,val:y.k})),{n,cols:n===4?2:0,ansT:nm,ansS:nm,wk:x.c})}
  return ekQ(sim?'f_sim':'f_name','この こっきは どこの くに？','この国旗は、どこの国かな？',`<div class="ekfbig">${flagSVG(x.c,210)}</div>`,{label:nm,val:x.k,word:1},wr.map(y=>({label:fName(y,st),val:y.k,word:1})),{n,ansT:nm,ansS:nm,wk:x.c})}
-function genW(s,st,hint){const q=s==='e'?genE(st,hint):genF(st,hint);q.lv=Math.min(18,st+2);q.rd=s==='f'&&st<=3?1:0;
+function genW(s,st,hint){const q=s==='e'?genEn(st,hint):genF(st,hint);q.lv=Math.min(18,st+2);q.rd=s==='f'&&st<=3?1:0;
  if(hint&&q.choices.length>3){const keep=q.choices.filter(c=>c.val===q.ans).concat(ekShuf(q.choices.filter(c=>c.val!==q.ans)).slice(0,2));q.choices=ekShuf(keep);q.cols=0}return q}
 /* ---------- ぼうけん ---------- */
 let B=null,retryQ=[];

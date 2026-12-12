@@ -1,5 +1,5 @@
 // まなびの ぼうけん: ネットがなくても動くための仕組み
-const V='manabi-ef2eba8984';
+const V='manabi-dc625aa529';
 const VC='manabi-voice-v2'; // 録音の声（アプリを更新しても消さない。v1の分もv2から使うので残す）
 const VKEEP=['manabi-voice-v1',VC,'manabi-fonts'];
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
